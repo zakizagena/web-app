@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#065F46">
+<meta name="description" content="Tilawah Tracking: catat bacaan Al-Qur'an, hitung ayat, halaman, dan juz otomatis.">
+<title>Tilawah Tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23065F46'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23fff'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#FAF9F6;--card:#FFFFFF;--green:#065F46;--green-soft:#E6F2EE;--gold:#B45309;--gold-soft:#FBF1E4;--text:#1F2937;--muted:#6B7280;--line:#ECE9E1;--danger:#B91C1C;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
+header.top h1{font-size:20px;margin:0;font-weight:800;color:var(--green);letter-spacing:-.2px}
+header.top small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.badge{background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(6,95,70,.04),0 6px 18px rgba(6,95,70,.04)}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:700}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.row{display:grid;grid-template-columns:1fr 92px;gap:10px;margin-bottom:12px}
+select,input[type=number],input[type=text],input[type=date]{width:100%;font:inherit;font-weight:500;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;outline:none;min-height:46px}
+select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.sep{height:1px;background:var(--line);margin:4px 0 14px}
+.result{background:linear-gradient(160deg,var(--green) 0%,#04473a 100%);color:#fff;border:0}
+.result .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result .k{font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.result .v{font-size:26px;font-weight:800;line-height:1.15}
+.result .v small{font-size:13px;font-weight:600;opacity:.85}
+.result .wide{grid-column:1/-1;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.result .wide .v{font-size:16px}
+.err{color:#FECACA;font-weight:600;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px;min-height:50px;cursor:pointer;background:var(--green);color:#fff;transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold)}.btn.ghost{background:var(--green-soft);color:var(--green)}.btn[disabled]{opacity:.45}
+.btn.sm{width:auto;min-height:36px;padding:8px 12px;font-size:13px;border-radius:10px}
+.log{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.log:first-of-type{border-top:0}
+.log .ic{width:40px;height:40px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.log .m{flex:1;min-width:0}.log .m b{display:block;font-size:14px}.log .m span{color:var(--muted);font-size:12px}
+.x{background:none;border:0;color:var(--muted);font-size:20px;padding:6px;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:18px 0;font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.seg button{font:inherit;font-weight:700;border:0;background:none;padding:10px;border-radius:9px;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--green);color:#fff}
+.clock{font-size:56px;font-weight:800;text-align:center;color:var(--green);letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:6px 0 14px}
+.clock.fin{color:var(--gold)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.chip{font:inherit;font-weight:600;font-size:13px;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip.on{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+.btns{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat .k{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.stat .v{font-size:24px;font-weight:800;color:var(--green)}.stat .v.g{color:var(--gold)}.stat .v small{font-size:12px;color:var(--muted);font-weight:600}
+.bar{height:10px;background:var(--green-soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#10B981);border-radius:99px;transition:width .4s}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:6px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--muted);gap:4px}
+.chart i{width:100%;background:var(--green);border-radius:6px 6px 2px 2px;min-height:3px;opacity:.9}
+.chart div.hit i{background:var(--gold)}.chart div.t span:last-child{color:var(--green);font-weight:800}
+.note{font-size:11.5px;color:var(--muted);margin-top:10px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+nav.bottom .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:560px}
+nav.bottom button{font:inherit;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:14px;color:var(--muted);font-size:11.5px;font-weight:600;cursor:pointer;min-height:54px}
+nav.bottom button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom button.on{color:var(--green);background:var(--green-soft)}
+section.view{display:none}section.view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.last{background:linear-gradient(160deg,#FFFFFF 40%,var(--gold-soft));border-color:#F0DFC8}
+.last .lk{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px}
+.last .ln{font-size:22px;font-weight:800;color:var(--green);margin:2px 0 10px;line-height:1.2}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--green)}
+.last .when{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+.combo{position:relative}
+.cl{position:absolute;left:0;width:calc(100% + 102px);top:calc(100% + 4px);z-index:15;max-height:250px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px rgba(6,95,70,.16);padding:4px;overscroll-behavior:contain}
+.cl[hidden]{display:none}
+.co{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer;font-weight:600}
+.co span{width:28px;color:var(--gold);font-weight:800;font-size:12px}
+.co em{margin-left:auto;font-style:normal;color:var(--muted);font-size:11.5px;font-weight:500}
+.co:hover,.co.on{background:var(--green-soft)}
+.cn{padding:12px;color:var(--muted);text-align:center;font-size:13px}
+input.bad{border-color:var(--danger)!important;box-shadow:0 0 0 3px #FEE2E2!important}
+.hint{font-size:12px;color:var(--gold);font-weight:600;margin-top:6px;min-height:16px}
+.pvk{font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+.pv{font-size:18px;font-weight:600;line-height:1.4}.pv b{font-weight:800;font-size:24px}
+.pvs{margin-top:8px;font-size:12.5px;opacity:.85}
+.sum{background:var(--green-soft);color:var(--green);font-weight:700;font-size:12.5px;padding:8px 12px;border-radius:10px;margin-bottom:6px}
+details summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:13px;padding:12px 0 4px}
+details[hidden]{display:none}
+.mini{position:fixed;top:0;left:0;right:0;z-index:25;background:var(--green);color:#fff;padding-top:env(safe-area-inset-top,0px);box-shadow:0 4px 16px rgba(6,95,70,.25)}
+.mini[hidden]{display:none}
+.mini .in{display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:8px 14px}
+.mini .go{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;font:inherit;text-align:left;cursor:pointer;padding:0;min-height:40px}
+.mini .go span{font-size:11px;opacity:.85;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.mini .go b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.mini .act{font:inherit;font-weight:700;font-size:13px;border:0;border-radius:10px;padding:8px 14px;background:var(--gold);color:#fff;cursor:pointer;min-height:36px}
+body.hasMini{padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+.sess{text-align:center;font-size:13px;font-weight:600;color:var(--muted);min-height:20px;margin:-6px 0 12px}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.chip[disabled],.seg button[disabled],input[disabled]{opacity:.5;cursor:not-allowed}
+.seg.three{grid-template-columns:repeat(3,1fr);margin-bottom:10px}
+.plabel{font-size:12.5px;color:var(--muted);font-weight:600;margin:0 2px 12px}
+.khbig{margin:6px 0 12px}.khbig b{font-size:28px;color:var(--green);font-weight:800}.khbig span{color:var(--muted);font-size:13px;font-weight:600;margin-left:6px}
+.cap{font-size:12px;font-weight:600;margin:12px 0 6px}
+.acts{display:grid;gap:10px}.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.wa{background:#128C7E}
+</style>
+</head>
+<body>
+<div class="mini" id="mini" hidden><div class="in"><button class="go" id="miniGo" aria-label="Buka Timer"><span id="miniMode">Timer</span><b id="miniClock">00:00:00</b></button><button class="act" id="miniAct">Jeda</button></div></div>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Tilawah Tracking</h1><small id="hijriDate"></small></div>
+    <span class="badge" id="streakBadge">🔥 0 hari</span>
+  </header>
+
+  <!-- CATAT -->
+  <section class="view on" id="v-catat">
+    <div class="card last" id="lastCard"></div>
+    <div class="card">
+      <h2>Mulai membaca dari</h2>
+      <label class="lbl">Surah &amp; ayat awal</label>
+      <div class="row"><div class="combo" id="c1"></div><input type="number" id="a1" inputmode="numeric" min="1" value="1" aria-label="Ayat awal"></div>
+      <div class="sep"></div>
+      <h2>Selesai di</h2>
+      <label class="lbl">Surah &amp; ayat akhir</label>
+      <div class="row"><div class="combo" id="c2"></div><input type="number" id="a2" inputmode="numeric" min="1" value="7" aria-label="Ayat akhir"></div>
+      <div class="sep"></div>
+      <label class="lbl" for="dur">Durasi baca (menit)</label>
+      <input type="number" id="dur" inputmode="numeric" min="0" max="1440" placeholder="Opsional, isi manual atau dari Timer">
+      <div class="hint" id="durHint"></div>
+    </div>
+    <div class="card result" id="result" aria-live="polite"></div>
+    <button class="btn gold" id="saveBtn" style="margin-bottom:14px">Simpan Tilawah</button>
+    <div class="card">
+      <h2>Riwayat hari ini</h2>
+      <div class="sum" id="todaySum"></div>
+      <div id="logList"></div>
+      <details id="oldWrap" hidden><summary>Riwayat sebelumnya (<span id="oldCount">0</span>)</summary><div id="oldList"></div></details>
+    </div>
+  </section>
+
+  <!-- TIMER -->
+  <section class="view" id="v-timer">
+    <div class="card">
+      <div class="seg" role="tablist"><button class="on" id="modeSw">Stopwatch</button><button id="modeCd">Timer</button></div>
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="sess" id="sessInfo"></div>
+      <div id="cdSet" style="display:none">
+        <div class="presets" id="presets"></div>
+        <div class="row" style="grid-template-columns:1fr 1fr"><div><label class="lbl" for="cdMin">Menit</label><input type="number" id="cdMin" inputmode="numeric" min="1" max="600" value="15"></div><div><label class="lbl" for="cdSec">Detik</label><input type="number" id="cdSec" inputmode="numeric" min="0" max="59" value="0"></div></div>
+      </div>
+      <div class="btns"><button class="btn" id="goBtn">Mulai</button><button class="btn gold" id="endBtn">Selesai</button><button class="btn ghost" id="resetBtn">Reset</button></div>
+      <button class="btn gold" id="saveTime" style="margin-top:10px" disabled>Catat Hasil Tilawah →</button>
+      <div class="tools"><button class="chip" id="pipBtn">🪟 Mengambang (PiP)</button><button class="chip" id="soundBtn">🔔 Coba suara</button></div>
+      <p class="note" id="wakeTxt" style="text-align:center"></p>
+      <p class="note">Saat sesi berjalan dan Anda pindah tab, mini bar akan menempel di atas layar. Tombol Selesai menghentikan sesi, lalu "Catat Hasil Tilawah" membawa durasinya ke form. Waktu dihitung dari jam perangkat sehingga tetap akurat.</p>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="view" id="v-stat">
+    <div class="seg three" id="pSeg"><button data-p="day">Hari Ini</button><button data-p="week" class="on">Pekan Ini</button><button data-p="month">Bulan Ini</button></div>
+    <div class="plabel" id="pLabel"></div>
+    <div class="stats" id="statGrid"></div>
+    <div class="card"><h2>Halaman per hari <span style="color:var(--muted);font-weight:500;font-size:12px">(7 hari terakhir)</span></h2><div class="chart" id="chart"></div><p class="note" id="chartNote"></p></div>
+    <div class="card"><h2>🌙 Target Khatam Ramadhan</h2>
+      <div class="row" style="grid-template-columns:1fr 1fr;margin-bottom:6px">
+        <div><label class="lbl" for="khN">Khatam dalam 30 hari</label><input type="number" id="khN" inputmode="numeric" min="1" max="30" step="1"></div>
+        <div><label class="lbl" for="khS">Mulai (1 Ramadhan)</label><input type="date" id="khS"></div>
+      </div>
+      <div class="khbig" id="khBig"></div>
+      <div class="cap" id="khTxt"></div><div class="bar"><i id="khBar" style="width:0"></i></div>
+      <div class="cap" id="khTodayTxt"></div><div class="bar"><i id="khTodayBar" style="width:0"></i></div>
+      <p class="note" id="khNote"></p>
+    </div>
+    <div class="card"><h2>Bagikan &amp; cadangkan</h2>
+      <div class="acts">
+        <button class="btn wa" id="waBtn">Salin Laporan untuk WhatsApp</button>
+        <div class="acts2"><button class="btn ghost" id="expBtn">Export Backup JSON</button><button class="btn ghost" id="impBtn">Import Backup JSON</button></div>
+        <input type="file" id="impFile" accept="application/json,.json" hidden>
+      </div>
+      <p class="note">Laporan mengikuti periode yang sedang dipilih. Import menggabungkan data (tanpa duplikat); untuk menimpa, hapus semua data dulu.</p>
+    </div>
+    <button class="btn ghost" id="resetAll">Hapus semua data</button>
+  </section>
+</div>
+
+<nav class="bottom" aria-label="Navigasi utama"><div class="in">
+  <button class="on" data-v="catat"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M9 8h6M9 12h4"/></svg>Catat Tilawah</button>
+  <button data-v="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Timer &amp; Stopwatch</button>
+  <button data-v="stat"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== DATABASE AL-QUR'AN (Mushaf Madinah, riwayat Hafs, 6.236 ayat, 604 halaman, 30 juz) ===== */
+const SURAH_NAMES=["Al-Fatihah", "Al-Baqarah", "Ali 'Imran", "An-Nisa'", "Al-Ma'idah", "Al-An'am", "Al-A'raf", "Al-Anfal", "At-Taubah", "Yunus", "Hud", "Yusuf", "Ar-Ra'd", "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra'", "Al-Kahf", "Maryam", "Taha", "Al-Anbiya'", "Al-Hajj", "Al-Mu'minun", "An-Nur", "Al-Furqan", "Asy-Syu'ara'", "An-Naml", "Al-Qasas", "Al-'Ankabut", "Ar-Rum", "Luqman", "As-Sajdah", "Al-Ahzab", "Saba'", "Fatir", "Ya Sin", "As-Saffat", "Sad", "Az-Zumar", "Gafir", "Fussilat", "Asy-Syura", "Az-Zukhruf", "Ad-Dukhan", "Al-Jasiyah", "Al-Ahqaf", "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf", "Az-Zariyat", "At-Tur", "An-Najm", "Al-Qamar", "Ar-Rahman", "Al-Waqi'ah", "Al-Hadid", "Al-Mujadilah", "Al-Hasyr", "Al-Mumtahanah", "As-Saff", "Al-Jumu'ah", "Al-Munafiqun", "At-Tagabun", "At-Talaq", "At-Tahrim", "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Ma'arij", "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddassir", "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba'", "An-Nazi'at", "'Abasa", "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Insyiqaq", "Al-Buruj", "At-Tariq", "Al-A'la", "Al-Gasyiyah", "Al-Fajr", "Al-Balad", "Asy-Syams", "Al-Lail", "Ad-Duha", "Asy-Syarh", "At-Tin", "Al-'Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-'Adiyat", "Al-Qari'ah", "At-Takasur", "Al-'Asr", "Al-Humazah", "Al-Fil", "Quraisy", "Al-Ma'un", "Al-Kausar", "Al-Kafirun", "An-Nasr", "Al-Lahab", "Al-Ikhlas", "Al-Falaq", "An-Nas"];
+/* jumlah ayat tiap surah (indeks 0 = surah 1) */
+const SURAH_AYAT=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+/* ID ayat absolut (1..6236) pada ayat PERTAMA tiap halaman mushaf (indeks 0 = halaman 1) */
+const PAGE_START=[1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,746,752,759,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,921,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4918,4942,4969,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5287,5314,5332,5358,5386,5415,5430,5448,5461,5476,5495,5513,5543,5571,5597,5617,5642,5673,5703,5728,5759,5801,5830,5855,5883,5910,5932,5964,5994,6017,6044,6073,6099,6126,6138,6156,6177,6194,6208,6222];
+/* ID ayat absolut pada ayat PERTAMA tiap juz (indeks 0 = juz 1) */
+const JUZ_START=[1,149,260,386,517,641,751,900,1042,1201,1328,1479,1649,1803,2030,2215,2484,2674,2876,3215,3386,3564,3733,4090,4265,4511,4706,5105,5242,5673];
+
+const TOTAL_AYAT=6236,TOTAL_PAGES=604;
+const SURAH_OFFSET=[0];SURAH_AYAT.forEach((n,i)=>SURAH_OFFSET.push(SURAH_OFFSET[i]+n)); // offset[s-1] = jumlah ayat sebelum surah s
+
+const absId=(s,a)=>SURAH_OFFSET[s-1]+a;
+function surahAyahOf(id){let lo=0,hi=113;while(lo<hi){const m=(lo+hi+1)>>1;if(SURAH_OFFSET[m]<id)lo=m;else hi=m-1}return{s:lo+1,a:id-SURAH_OFFSET[lo]}}
+function pageOf(id){let lo=0,hi=603;while(lo<hi){const m=(lo+hi+1)>>1;if(PAGE_START[m]<=id)lo=m;else hi=m-1}return lo+1}
+function juzOf(id){let lo=0,hi=29;while(lo<hi){const m=(lo+hi+1)>>1;if(JUZ_START[m]<=id)lo=m;else hi=m-1}return lo+1}
+/* posisi kontinu pada mushaf (0..604). Setiap halaman dibagi rata menurut jumlah ayat di halaman itu */
+function pageSpan(p){const s=PAGE_START[p-1],e=p<604?PAGE_START[p]:TOTAL_AYAT+1;return{s,n:e-s}}
+function posStart(id){const p=pageOf(id),{s,n}=pageSpan(p);return p-1+(id-s)/n}
+function posEnd(id){const p=pageOf(id),{s,n}=pageSpan(p);return p-1+(id-s+1)/n}
+
+function calcRange(s1,a1,s2,a2){
+  if(a1<1||a1>SURAH_AYAT[s1-1])return{bad:'a1',err:`Ayat awal ${SURAH_NAMES[s1-1]} harus antara 1–${SURAH_AYAT[s1-1]}`};
+  if(a2<1||a2>SURAH_AYAT[s2-1])return{bad:'a2',err:`Ayat akhir ${SURAH_NAMES[s2-1]} harus antara 1–${SURAH_AYAT[s2-1]}`};
+  const i1=absId(s1,a1),i2=absId(s2,a2);
+  if(i2<i1)return{bad:'a2',err:s1===s2?`Ayat akhir (${a2}) tidak boleh lebih kecil dari ayat awal (${a1})`:`Surah akhir (${SURAH_NAMES[s2-1]}) berada sebelum surah awal (${SURAH_NAMES[s1-1]})`};
+  return{i1,i2,ayat:i2-i1+1,pages:Math.round((posEnd(i2)-posStart(i1))*100)/100,p1:pageOf(i1),p2:pageOf(i2),j1:juzOf(i1),j2:juzOf(i2),s1,a1,s2,a2}
+}
+
+/* ===== UTIL ===== */
+const $=id=>document.getElementById(id);
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('id-ID',{maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
+
+/* ===== PENYIMPANAN ===== */
+const KEY='tilawah-tracking.v1';
+const newDB=()=>({logs:[],sessions:[],goal:5,pendingMin:0,kh:{n:1,start:dayKey(Date.now())}});
+let DB=newDB();
+try{const r=localStorage.getItem(KEY);if(r)DB=Object.assign(DB,JSON.parse(r))}catch(e){}
+if(!Array.isArray(DB.logs))DB.logs=[];if(!Array.isArray(DB.sessions))DB.sessions=[];
+if(!DB.kh||!/^\d{4}-\d{2}-\d{2}$/.test(DB.kh.start||''))DB.kh={n:1,start:dayKey(Date.now())};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Penyimpanan lokal tidak tersedia')}};
+
+/* ===== NAVIGASI ===== */
+let curTab='catat';
+function goTab(v){
+  curTab=v;
+  document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  if(v==='stat')renderStats();paint();window.scrollTo({top:0});
+}
+document.querySelectorAll('nav.bottom button').forEach(b=>b.onclick=()=>goTab(b.dataset.v));
+
+/* ===== TAB CATAT ===== */
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+/* Combobox surah dengan pencarian cepat: ketik nama (mis. "baqarah", "yasin") atau nomor */
+function makeCombo(el,onPick){
+  el.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cari surah / nomor…" aria-label="Cari surah"><div class="cl" hidden></div>';
+  const inp=el.firstChild,list=el.lastChild;let val=1;
+  const label=n=>n+'. '+SURAH_NAMES[n-1];
+  function render(q){
+    const k=norm(q),dig=/^\d+$/.test(k),it=[];
+    for(let n=1;n<=114;n++){if(!k||(dig?String(n).startsWith(k):norm(SURAH_NAMES[n-1]).includes(k)))it.push(n)}
+    list.innerHTML=it.length?it.map(n=>`<div class="co${n===val?' on':''}" role="option" data-n="${n}"><span>${n}</span>${esc(SURAH_NAMES[n-1])}<em>${SURAH_AYAT[n-1]} ayat</em></div>`).join(''):'<div class="cn">Surah tidak ditemukan</div>';
+    list.hidden=false;
+  }
+  function pick(n){val=n;inp.value=label(n);list.hidden=true;inp.blur();onPick(n)}
+  inp.addEventListener('focus',()=>{inp.select();render('');const o=list.querySelector('.on');if(o)list.scrollTop=Math.max(0,o.offsetTop-70)});
+  inp.addEventListener('input',()=>render(inp.value));
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const o=list.querySelector('.co');if(o)pick(+o.dataset.n)}else if(e.key==='Escape')inp.blur()});
+  inp.addEventListener('blur',()=>setTimeout(()=>{list.hidden=true;inp.value=label(val)},250));
+  list.addEventListener('mousedown',e=>e.preventDefault());
+  list.addEventListener('click',e=>{const o=e.target.closest('.co');if(o)pick(+o.dataset.n)});
+  inp.value=label(1);
+  return{get:()=>val,set:n=>{val=n;inp.value=label(n)}};
+}
+let cur=null;
+const C1=makeCombo($('c1'),n=>{$('a1').value=1;C2.set(n);$('a2').value=SURAH_AYAT[n-1];recalc()});
+const C2=makeCombo($('c2'),n=>{$('a2').value=SURAH_AYAT[n-1];recalc()});
+
+const rngText=l=>l.s1===l.s2?(l.a1===l.a2?`${SURAH_NAMES[l.s1-1]} ${l.a1}`:`${SURAH_NAMES[l.s1-1]} ${l.a1}–${l.a2}`):`${SURAH_NAMES[l.s1-1]} ${l.a1} → ${SURAH_NAMES[l.s2-1]} ${l.a2}`;
+const nextOf=l=>{const i=absId(l.s2,l.a2);return i<TOTAL_AYAT?surahAyahOf(i+1):{s:1,a:1,khatam:true}};
+function applyNext(n){C1.set(n.s);$('a1').value=n.a;C2.set(n.s);$('a2').value=SURAH_AYAT[n.s-1];recalc()}
+
+function showHint(){$('durHint').textContent=(DB.pendingMin&&+$('dur').value===DB.pendingMin)?'⏱ Terisi otomatis dari sesi Timer, bisa diubah manual':''}
+function recalc(){
+  const s1=C1.get(),s2=C2.get(),a1=parseInt($('a1').value)||0,a2=parseInt($('a2').value)||0,dur=parseInt($('dur').value)||0;
+  $('a1').max=SURAH_AYAT[s1-1];$('a2').max=SURAH_AYAT[s2-1];
+  const r=calcRange(s1,a1,s2,a2);cur=r.err?null:r;
+  $('a1').classList.toggle('bad',r.bad==='a1');$('a2').classList.toggle('bad',r.bad==='a2');
+  $('saveBtn').disabled=!cur;
+  $('result').innerHTML=r.err?`<div class="pvk">Pratinjau langsung</div><div class="err">${esc(r.err)}</div>`:
+   `<div class="pvk">Pratinjau langsung</div><div class="pv">Total: <b>${fmt(r.ayat)}</b> Ayat | <b>${fmt(r.pages)}</b> Halaman | Juz <b>${r.j1===r.j2?r.j1:r.j1+'–'+r.j2}</b></div>
+   <div class="pvs">Hal. mushaf ${r.p1===r.p2?r.p1:r.p1+' → '+r.p2} · ${esc(rngText(r))}${dur?' · '+dur+' menit':''}</div>`;
+}
+['a1','a2'].forEach(id=>$(id).addEventListener('input',recalc));
+$('dur').addEventListener('input',()=>{recalc();showHint()});
+
+$('saveBtn').onclick=()=>{
+  if(!cur)return;
+  const dur=Math.min(1440,Math.max(0,parseInt($('dur').value)||0));
+  DB.logs.unshift({id:Date.now(),ts:Date.now(),s1:cur.s1,a1:cur.a1,s2:cur.s2,a2:cur.a2,ayat:cur.ayat,pages:cur.pages,p1:cur.p1,p2:cur.p2,j1:cur.j1,j2:cur.j2,dur});
+  DB.pendingMin=0;save();
+  $('dur').value='';showHint();
+  applyNext(nextOf(DB.logs[0]));   /* form otomatis lanjut ke ayat berikutnya */
+  renderLogs();renderHeader();toast('Tilawah tersimpan ✓');
+};
+
+const when=t=>{const d=new Date(t),tm=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});return dayKey(t)===dayKey(Date.now())?'Hari ini, '+tm:d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+', '+tm};
+function renderLast(){
+  const l=DB.logs[0],el=$('lastCard');
+  if(!l){el.innerHTML='<div class="lk" style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px">Bacaan terakhir</div><div class="empty" style="padding:10px 0 0">Belum ada bacaan tercatat. Isi form di bawah untuk memulai 🌙</div>';return}
+  const i2=absId(l.s2,l.a2),n=nextOf(l);
+  el.innerHTML=`<div class="lk">Bacaan terakhir</div><div class="ln">${esc(SURAH_NAMES[l.s2-1])} : ${l.a2}</div>
+   <div class="tags"><span>Ayat ${l.a2}</span><span>Halaman ${pageOf(i2)}</span><span>Juz ${juzOf(i2)}</span></div>
+   <div class="when">${when(l.ts)}</div>
+   <button class="btn" id="contBtn">${n.khatam?'Khatam 🎉 Mulai lagi dari Al-Fatihah 1':'Lanjutkan dari Ayat Berikutnya <span style="opacity:.8;font-weight:600">('+esc(SURAH_NAMES[n.s-1])+' '+n.a+')</span>'}</button>`;
+  $('contBtn').onclick=()=>{applyNext(n);goTab('catat');$('c1').scrollIntoView({behavior:'smooth',block:'center'});toast('Form terisi dari '+SURAH_NAMES[n.s-1]+' '+n.a)};
+}
+function itemHtml(l,withDate){
+  const d=new Date(l.ts),tm=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),w=withDate?d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+' · ':'';
+  return`<div class="log"><div class="ic">${fmt(l.pages)}</div><div class="m"><b>${esc(rngText(l))}</b><span>${l.ayat} ayat · Juz ${l.j1===l.j2?l.j1:l.j1+'–'+l.j2} · ${w}${tm}${l.dur?' · '+l.dur+' mnt':''}</span></div><button class="x" data-del="${l.id}" aria-label="Hapus catatan">×</button></div>`;
+}
+function delLog(id){
+  const l=DB.logs.find(x=>x.id==id);if(!l)return;
+  if(!confirm('Hapus catatan "'+rngText(l)+'"?'))return;
+  DB.logs=DB.logs.filter(x=>x.id!=id);save();renderLogs();renderHeader();toast('Catatan dihapus');
+}
+function renderLogs(){
+  const today=dayKey(Date.now()),T=DB.logs.filter(l=>dayKey(l.ts)===today),O=DB.logs.filter(l=>dayKey(l.ts)!==today).slice(0,30);
+  const ta=T.reduce((a,l)=>a+l.ayat,0),tp=T.reduce((a,l)=>a+l.pages,0),tm=T.reduce((a,l)=>a+(l.dur||0),0);
+  $('todaySum').textContent=T.length?`${T.length} sesi · ${ta.toLocaleString('id-ID')} ayat · ${fmt(tp)} halaman${tm?' · '+tm+' menit':''}`:'Belum ada sesi hari ini';
+  $('logList').innerHTML=T.length?T.map(l=>itemHtml(l,false)).join(''):'<div class="empty">Belum ada catatan hari ini. Pilih rentang bacaan lalu simpan.</div>';
+  $('oldWrap').hidden=!O.length;$('oldCount').textContent=O.length;$('oldList').innerHTML=O.map(l=>itemHtml(l,true)).join('');
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLog(b.dataset.del));
+  renderLast();
+}
+
+/* ===== TIMER & STOPWATCH ===== */
+let mode='sw',running=false,startAt=0,acc=0,iv=null,cdTotal=900000,ended=false;
+let audioCtx=null,wake=null,pip=null;
+const pad=n=>String(n).padStart(2,'0');
+const hmsDown=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
+const hmsUp=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
+const elapsed=()=>acc+(running?Date.now()-startAt:0);
+const active=()=>running||acc>0||ended;
+function readCd(){cdTotal=((parseInt($('cdMin').value)||0)*60+Math.min(59,parseInt($('cdSec').value)||0))*1000}
+function clockText(){
+  const e=elapsed();
+  if(mode==='cd'&&!ended)return hmsDown(cdTotal-e);
+  if(mode==='cd'&&e>=cdTotal)return '00:00:00';
+  return hmsUp(e);
+}
+function durText(ms){const s=Math.round(ms/1000),m=Math.floor(s/60);return m>=60?`${Math.floor(m/60)} jam ${m%60} menit`:(m?`${m} menit ${s%60} detik`:`${s} detik`)}
+
+/* --- audio lembut (Web Audio API, tanpa file) --- */
+function unlockAudio(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}}
+function chime(){
+  unlockAudio();if(!audioCtx)return;const c=audioCtx,t0=c.currentTime+.05;
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
+    const o=c.createOscillator(),g=c.createGain(),s=t0+i*.5;
+    o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.16,s+.05);g.gain.exponentialRampToValueAtTime(.0001,s+1.8);
+    o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+1.9);
+  });
+}
+
+/* --- Screen Wake Lock --- */
+function paintWake(){$('wakeTxt').textContent=!('wakeLock' in navigator)?'Browser ini tidak mendukung penahan layar (Wake Lock).':(wake?'☀️ Layar tetap menyala selama sesi berjalan':'')}
+async function requestWake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null;paintWake()})}}catch(e){wake=null}paintWake()}
+function releaseWake(){if(wake){const w=wake;wake=null;w.release().catch(()=>{})}paintWake()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&running)requestWake()});
+
+/* --- tampilan: kartu timer, mini bar, judul tab, PiP --- */
+function paint(){
+  const e=elapsed(),txt=clockText(),on=active();
+  $('clock').textContent=txt;$('clock').classList.toggle('fin',ended);
+  $('sessInfo').textContent=ended?'Sesi selesai · '+durText(e):running?'Sedang berjalan…':(acc>0?'Dijeda':'');
+  $('goBtn').textContent=running?'Jeda':(acc>0&&!ended?'Lanjut':'Mulai');
+  $('endBtn').disabled=ended||e<1000;
+  $('saveTime').disabled=!(ended&&e>=1000);
+  ['cdMin','cdSec','modeSw','modeCd'].forEach(id=>$(id).disabled=on);
+  $('presets').querySelectorAll('.chip').forEach(c=>c.disabled=on);
+  const show=on&&curTab!=='timer';
+  $('mini').hidden=!show;document.body.classList.toggle('hasMini',show);
+  $('miniMode').textContent=(mode==='sw'?'Stopwatch':'Timer')+(ended?' · Selesai':(running?'':' · Dijeda'));
+  $('miniClock').textContent=txt;
+  $('miniAct').textContent=ended?'Catat':(running?'Jeda':'Lanjut');
+  document.title=on?txt+' · Tilawah Tracking':'Tilawah Tracking';
+  if(pip){try{const d=pip.document;d.getElementById('pt').textContent=txt;d.getElementById('pm').textContent=(mode==='sw'?'Stopwatch':'Timer')+(ended?' · Selesai':(running?'':' · Dijeda'));d.getElementById('pb').textContent=ended?'Catat':(running?'Jeda':(acc>0?'Lanjut':'Mulai'));d.getElementById('pe').disabled=ended||e<1000}catch(err){}}
+  $('pipBtn').textContent=pip?'🪟 Tutup PiP':'🪟 Mengambang (PiP)';
+}
+function tick(){if(mode==='cd'&&running&&elapsed()>=cdTotal){finish(true);return}paint()}
+function finish(natural){
+  if(running){acc+=Date.now()-startAt;running=false}
+  clearInterval(iv);if(natural)acc=cdTotal;
+  ended=true;releaseWake();
+  if(natural){chime();if(navigator.vibrate)navigator.vibrate([300,150,300]);toast('Waktu habis 🌙')}
+  paint();
+}
+function resetState(){running=false;ended=false;clearInterval(iv);acc=0;releaseWake();if(mode==='cd')readCd();paint()}
+function toggleRun(){
+  if(ended)resetState();
+  if(running){acc+=Date.now()-startAt;running=false;clearInterval(iv);releaseWake()}
+  else{
+    if(mode==='cd'&&acc===0){readCd();if(cdTotal<=0){toast('Atur durasi dulu');return}}
+    unlockAudio();startAt=Date.now();running=true;iv=setInterval(tick,250);requestWake();
+  }
+  paint();
+}
+function recordSession(){
+  const sec=Math.round(elapsed()/1000);if(sec<1)return;
+  const min=Math.max(1,Math.round(sec/60));
+  DB.pendingMin=min;save();resetState();
+  $('dur').value=min;showHint();recalc();goTab('catat');
+  toast('Durasi '+min+' menit terisi di form ✓');
+}
+$('goBtn').onclick=toggleRun;
+$('endBtn').onclick=()=>{if(!ended&&elapsed()>=1000)finish(false)};
+$('resetBtn').onclick=()=>{if(ended&&elapsed()>=60000&&!confirm('Reset tanpa mencatat hasil tilawah?'))return;resetState()};
+$('saveTime').onclick=recordSession;
+$('miniGo').onclick=()=>goTab('timer');
+$('miniAct').onclick=()=>{ended?recordSession():toggleRun()};
+$('soundBtn').onclick=chime;
+function setMode(m){mode=m;$('modeSw').classList.toggle('on',m==='sw');$('modeCd').classList.toggle('on',m==='cd');$('cdSet').style.display=m==='cd'?'block':'none';resetState()}
+$('modeSw').onclick=()=>{if(!active())setMode('sw')};$('modeCd').onclick=()=>{if(!active())setMode('cd')};
+$('presets').innerHTML=[10,15,30,45,60].map(m=>`<button class="chip${m===15?' on':''}" data-m="${m}">${m} mnt</button>`).join('');
+$('presets').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(active())return;$('cdMin').value=c.dataset.m;$('cdSec').value=0;$('presets').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));readCd();paint()});
+['cdMin','cdSec'].forEach(id=>$(id).addEventListener('input',()=>{if(active())return;$('presets').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.m===$('cdMin').value&&(parseInt($('cdSec').value)||0)===0));readCd();paint()}));
+
+/* --- Document Picture-in-Picture --- */
+const pipOK='documentPictureInPicture' in window;
+async function togglePip(){
+  if(pip){pip.close();return}
+  if(!pipOK){toast('PiP butuh Chrome/Edge desktop terbaru');return}
+  try{
+    pip=await documentPictureInPicture.requestWindow({width:300,height:170});
+    const d=pip.document,st=d.createElement('style');
+    st.textContent="body{margin:0;background:#065F46;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:8px}.m{font-size:12px;opacity:.8;letter-spacing:.5px;text-transform:uppercase}.t{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}.b{display:flex;gap:8px}button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:#B45309;color:#fff}button.g{background:rgba(255,255,255,.2)}button:disabled{opacity:.5}";
+    d.head.appendChild(st);
+    d.body.innerHTML='<div class="m" id="pm"></div><div class="t" id="pt">00:00:00</div><div class="b"><button id="pb">Mulai</button><button class="g" id="pe">Selesai</button></div>';
+    d.getElementById('pb').onclick=()=>{ended?recordSession():toggleRun()};
+    d.getElementById('pe').onclick=()=>{if(!ended&&elapsed()>=1000)finish(false)};
+    pip.addEventListener('pagehide',()=>{pip=null;paint()});
+    paint();
+  }catch(e){pip=null;toast('PiP tidak bisa dibuka')}
+}
+$('pipBtn').onclick=togglePip;
+if(!pipOK){$('pipBtn').title='Browser ini belum mendukung Document PiP'}
+
+/* ===== STATISTIK ===== */
+function streak(){
+  const days=new Set(DB.logs.map(l=>dayKey(l.ts)));let n=0,d=new Date();
+  if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);
+  while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n;
+}
+function renderHeader(){$('streakBadge').textContent='🔥 '+streak()+' hari'}
+let period='week';
+const PDAYS={day:1,week:7,month:30},PLBL={day:'Hari Ini',week:'Pekan Ini (7 Hari)',month:'Bulan Ini (30 Hari)'};
+const day0=(off=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-off);return d.getTime()};
+const sumP=a=>a.reduce((x,l)=>x+l.pages,0);
+const minTxt=m=>m>=60?`${Math.floor(m/60)} j ${m%60} m`:`${m} m`;
+const minHtml=m=>m>=60?`${Math.floor(m/60)}<small> j </small>${m%60}<small> m</small>`:`${m}<small> m</small>`;
+const fmtD=(t,y)=>new Date(t).toLocaleDateString('id-ID',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
+function periodStats(p){
+  const st=day0(PDAYS[p]-1),L=DB.logs.filter(l=>l.ts>=st),S=DB.sessions.filter(s=>s.ts>=st);
+  return{st,sesi:L.length,pages:sumP(L),ayat:L.reduce((a,l)=>a+l.ayat,0),min:Math.round(L.reduce((a,l)=>a+(l.dur||0),0)+S.reduce((a,s)=>a+s.sec,0)/60)};
+}
+function khInfo(){
+  const n=Math.max(1,Math.min(30,Math.round(+DB.kh.n)||1)),total=n*TOTAL_PAGES,daily=total/30;
+  const st=new Date(DB.kh.start+'T00:00:00').getTime(),valid=!isNaN(st);
+  let done=0,dayNo=0,left=0,need=0;
+  if(valid){
+    const e=new Date(st);e.setDate(e.getDate()+30);
+    done=sumP(DB.logs.filter(l=>l.ts>=st&&l.ts<e.getTime()));
+    dayNo=Math.round((day0(0)-st)/864e5)+1;
+    if(dayNo>=1&&dayNo<=30){left=30-dayNo+1;need=Math.max(0,(total-done)/left)}
+  }
+  return{n,total,daily,valid,done,pct:Math.min(100,done/total*100),dayNo,left,need};
+}
+function renderKh(){
+  const K=khInfo(),todayP=sumP(DB.logs.filter(l=>dayKey(l.ts)===dayKey(Date.now())));
+  $('khBig').innerHTML=`<b>${fmt(K.daily)}</b> halaman/hari <span>≈ ${fmt(K.daily/20)} juz/hari</span>`;
+  let status='Pilih tanggal mulai';
+  if(K.valid)status=K.dayNo<1?`dimulai ${1-K.dayNo} hari lagi`:K.dayNo>30?'periode 30 hari telah berakhir':`hari ke-${K.dayNo} dari 30`;
+  $('khTxt').textContent=`Progres: ${fmt(K.done)} / ${fmt(K.total)} halaman (${fmt(K.pct)}%) · ${status}`;
+  $('khBar').style.width=K.pct+'%';
+  $('khTodayTxt').textContent=`Hari ini: ${fmt(todayP)} / ${fmt(K.daily)} halaman`;
+  $('khTodayBar').style.width=Math.min(100,todayP/K.daily*100)+'%';
+  $('khNote').textContent=K.left>0?(K.need>0?`Sisa ${K.left} hari (termasuk hari ini): butuh ${fmt(K.need)} halaman/hari agar target tercapai.`:'Target khatam sudah tercapai, alhamdulillah 🎉'):'1 khatam = 604 halaman Mushaf Madinah. Target harian = (khatam × 604) ÷ 30.';
+}
+function renderStats(){
+  document.querySelectorAll('#pSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===period));
+  const P=periodStats(period),now=Date.now();
+  $('pLabel').textContent=`${PLBL[period]} · ${period==='day'?fmtD(now,1):fmtD(P.st)+' – '+fmtD(now,1)} · 🔥 Streak ${streak()} hari`;
+  $('statGrid').innerHTML=`<div class="stat"><div class="k">Total menit</div><div class="v g">${minHtml(P.min)}</div></div>
+   <div class="stat"><div class="k">Total ayat</div><div class="v">${P.ayat.toLocaleString('id-ID')}</div></div>
+   <div class="stat"><div class="k">Total halaman</div><div class="v">${fmt(P.pages)}</div></div>
+   <div class="stat"><div class="k">Konversi juz</div><div class="v g">${fmt(P.pages/20)}<small> juz</small></div></div>`;
+  const daily=khInfo().daily,days=[];for(let i=6;i>=0;i--)days.push(day0(i));
+  const vals=days.map(d=>sumP(DB.logs.filter(l=>dayKey(l.ts)===dayKey(d)))),mx=Math.max(1,...vals);
+  $('chart').innerHTML=days.map((d,i)=>`<div class="${i===6?'t':''}${vals[i]>=daily?' hit':''}"><span>${vals[i]?fmt(vals[i]):''}</span><i style="height:${vals[i]/mx*80}%"></i><span>${new Date(d).toLocaleDateString('id-ID',{weekday:'short'})}</span></div>`).join('');
+  $('chartNote').textContent=`Batang emas = mencapai target harian khatam (${fmt(daily)} halaman).`;
+  if(document.activeElement!==$('khN'))$('khN').value=khInfo().n;
+  $('khS').value=DB.kh.start;
+  renderKh();
+}
+$('pSeg').onclick=e=>{const b=e.target.closest('button');if(b){period=b.dataset.p;renderStats()}};
+$('khN').addEventListener('input',()=>{const v=parseInt($('khN').value);if(v>=1&&v<=30){DB.kh.n=v;save();renderStats()}});
+$('khS').addEventListener('change',()=>{if($('khS').value){DB.kh.start=$('khS').value;save();renderStats()}});
+
+/* --- Laporan WhatsApp --- */
+function buildReport(){
+  const P=periodStats(period),K=khInfo(),l=DB.logs[0],now=Date.now();
+  const L=['*Laporan Tilawah* 📖',`Periode: ${PLBL[period]} (${period==='day'?fmtD(now,1):fmtD(P.st)+' – '+fmtD(now,1)})`,'',
+   `⏱ Waktu: ${minTxt(P.min)}`,`📜 Ayat: ${P.ayat.toLocaleString('id-ID')}`,`📄 Halaman: ${fmt(P.pages)} (≈ ${fmt(P.pages/20)} Juz)`,`🔥 Streak: ${streak()} hari`,'',
+   `🌙 Target khatam ${K.n}x/30 hari: ${fmt(K.pct)}% (${fmt(K.done)}/${fmt(K.total)} halaman)`];
+  if(l){const i=absId(l.s2,l.a2);L.push(`📍 Terakhir: ${SURAH_NAMES[l.s2-1]} ayat ${l.a2} (Juz ${juzOf(i)}, hal. ${pageOf(i)})`)}
+  L.push('','_Semoga Allah menerima amal kita. Aamiin_ 🤲','_Tilawah Tracking_');
+  return L.join('\n');
+}
+async function copyText(s){
+  try{await navigator.clipboard.writeText(s);return true}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=s;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}
+}
+$('waBtn').onclick=async()=>{const s=buildReport();if(await copyText(s))toast('Laporan disalin, tinggal tempel di WhatsApp ✓');else prompt('Salin teks laporan ini:',s)};
+
+/* --- Export / Import JSON --- */
+$('expBtn').onclick=()=>{
+  const payload={app:'tilawah-tracking',version:1,exportedAt:new Date().toISOString(),data:DB};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  a.download='tilawah-backup-'+dayKey(Date.now())+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Backup diunduh ✓');
+};
+function cleanLog(l){
+  if(!l||typeof l!=='object')return null;
+  if(![l.s1,l.a1,l.s2,l.a2,l.ts].every(v=>typeof v==='number'&&isFinite(v)))return null;
+  if(l.s1<1||l.s1>114||l.s2<1||l.s2>114)return null;
+  const r=calcRange(l.s1|0,l.a1|0,l.s2|0,l.a2|0);if(r.err)return null;
+  return{id:(typeof l.id==='number'&&isFinite(l.id))?l.id:l.ts,ts:l.ts,s1:r.s1,a1:r.a1,s2:r.s2,a2:r.a2,ayat:r.ayat,pages:r.pages,p1:r.p1,p2:r.p2,j1:r.j1,j2:r.j2,dur:Math.min(1440,Math.max(0,Math.round(+l.dur)||0))};
+}
+$('impBtn').onclick=()=>$('impFile').click();
+$('impFile').addEventListener('change',()=>{
+  const f=$('impFile').files[0];if(!f)return;
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const o=JSON.parse(fr.result),d=o&&o.data?o.data:o;
+      if(!d||!Array.isArray(d.logs))throw new Error('format');
+      const have=new Set(DB.logs.map(x=>x.id));let add=0,skip=0;
+      d.logs.forEach(x=>{const c=cleanLog(x);if(!c){skip++;return}if(have.has(c.id))return;have.add(c.id);DB.logs.push(c);add++});
+      DB.logs.sort((a,b)=>b.ts-a.ts);
+      (Array.isArray(d.sessions)?d.sessions:[]).forEach(s=>{if(s&&typeof s.ts==='number'&&typeof s.sec==='number'&&s.sec>0&&!DB.sessions.some(z=>z.ts===s.ts&&z.sec===s.sec))DB.sessions.push({ts:s.ts,sec:s.sec})});
+      if(d.kh&&+d.kh.n>=1&&/^\d{4}-\d{2}-\d{2}$/.test(d.kh.start||''))DB.kh={n:Math.min(30,Math.round(+d.kh.n)),start:d.kh.start};
+      save();renderLogs();renderHeader();renderStats();
+      toast(`Import selesai: ${add} catatan baru${skip?`, ${skip} dilewati`:''}`);
+    }catch(e){toast('File backup tidak valid')}
+    $('impFile').value='';
+  };
+  fr.readAsText(f);
+});
+$('resetAll').onclick=()=>{if(confirm('Hapus SEMUA catatan tilawah, sesi, dan target? Tindakan ini tidak bisa dibatalkan. (Disarankan export backup dulu.)')){DB=newDB();save();$('dur').value='';showHint();recalc();renderLogs();renderStats();renderHeader();toast('Data dihapus')}};
+
+/* ===== PWA: manifest inline (service worker butuh file terpisah, lihat catatan) ===== */
+(function(){try{
+  const svg="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='#065F46'/><text x='256' y='340' font-size='260' text-anchor='middle'>📖</text></svg>");
+  const m={name:'Tilawah Tracking',short_name:'Tilawah',start_url:'./',display:'standalone',background_color:'#FAF9F6',theme_color:'#065F46',icons:[{src:svg,sizes:'512x512',type:'image/svg+xml',purpose:'any'}]};
+  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}catch(e){}})();
+
+/* ===== INIT ===== */
+try{$('hijriDate').textContent=new Intl.DateTimeFormat('id-ID-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){$('hijriDate').textContent=new Date().toLocaleDateString('id-ID',{dateStyle:'long'})}
+if(DB.pendingMin)$('dur').value=DB.pendingMin;
+showHint();recalc();renderLogs();renderHeader();setMode('sw');
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); /* minta browser menyimpan data secara permanen */
+</script>
+</body>
+</html>

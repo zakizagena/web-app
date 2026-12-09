@@ -1,8 +1,9 @@
 {
-  "name": "Tilawah Tracking — Ramadhan",
+  "name": "Tilawah Tracking",
   "short_name": "Tilawah",
-  "description": "Aplikasi pencatat progres tilawah Al-Qur'an harian, timer, stopwatch, dan target khatam Ramadhan.",
-  "start_url": "./index.html",
+  "description": "Catat tilawah Al-Qur'an: ayat, halaman, juz, timer, dan statistik.",
+  "lang": "id",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -13,13 +14,19 @@
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

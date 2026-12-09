@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#065F46">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tilawah">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="description" content="Tilawah Tracking: catat bacaan Al-Qur'an, hitung ayat, halaman, dan juz otomatis.">
 <title>Tilawah Tracking</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +20,10 @@
 :root{--bg:#FAF9F6;--card:#FFFFFF;--green:#065F46;--green-soft:#E6F2EE;--gold:#B45309;--gold-soft:#FBF1E4;--text:#1F2937;--muted:#6B7280;--line:#ECE9E1;--danger:#B91C1C;--r:18px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5}
-body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:560px;margin:0 auto;padding:16px}
-header.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
+header.top{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
+body.hasMini header.top{padding-top:4px}
 header.top h1{font-size:20px;margin:0;font-weight:800;color:var(--green);letter-spacing:-.2px}
 header.top small{display:block;color:var(--muted);font-weight:500;font-size:12px}
 .badge{background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px}
@@ -568,13 +575,8 @@ $('impFile').addEventListener('change',()=>{
 });
 $('resetAll').onclick=()=>{if(confirm('Hapus SEMUA catatan tilawah, sesi, dan target? Tindakan ini tidak bisa dibatalkan. (Disarankan export backup dulu.)')){DB=newDB();save();$('dur').value='';showHint();recalc();renderLogs();renderStats();renderHeader();toast('Data dihapus')}};
 
-/* ===== PWA: manifest inline (service worker butuh file terpisah, lihat catatan) ===== */
-(function(){try{
-  const svg="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='#065F46'/><text x='256' y='340' font-size='260' text-anchor='middle'>📖</text></svg>");
-  const m={name:'Tilawah Tracking',short_name:'Tilawah',start_url:'./',display:'standalone',background_color:'#FAF9F6',theme_color:'#065F46',icons:[{src:svg,sizes:'512x512',type:'image/svg+xml',purpose:'any'}]};
-  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
-  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-}catch(e){}})();
+/* ===== PWA: manifest.json + service worker (opsional, jika sw.js tersedia) ===== */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 /* ===== INIT ===== */
 try{$('hijriDate').textContent=new Intl.DateTimeFormat('id-ID-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){$('hijriDate').textContent=new Date().toLocaleDateString('id-ID',{dateStyle:'long'})}

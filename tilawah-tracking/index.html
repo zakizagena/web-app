@@ -14,8 +14,7 @@
 <title>Tilawah Tracking</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23065F46'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23fff'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#FAF9F6;--card:#FFFFFF;--green:#065F46;--green-soft:#E6F2EE;--gold:#B45309;--gold-soft:#FBF1E4;--text:#1F2937;--muted:#6B7280;--line:#ECE9E1;--danger:#B91C1C;--r:18px}
@@ -73,7 +72,7 @@ select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--gr
 .chart div.hit i{background:var(--gold)}.chart div.t span:last-child{color:var(--green);font-weight:800}
 .note{font-size:11.5px;color:var(--muted);margin-top:10px}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
-nav.bottom .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:560px}
+nav.bottom .in{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:560px}
 nav.bottom button{font:inherit;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:14px;color:var(--muted);font-size:11.5px;font-weight:600;cursor:pointer;min-height:54px}
 nav.bottom button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.bottom button.on{color:var(--green);background:var(--green-soft)}
@@ -135,6 +134,8 @@ body.hasMini{padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 .ld i{position:absolute;top:0;bottom:0;left:-35%;width:35%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:3px;animation:ldm 1.1s ease-in-out infinite}
 @keyframes ldm{to{left:100%}}
 body.gateOn{overflow:hidden}
+.mbadge{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:85;background:var(--gold-soft);color:var(--gold);border:1px solid #F0DFC8;border-top:0;border-radius:0 0 10px 10px;padding:1px 10px;font-size:10px;font-weight:800;letter-spacing:.2px;white-space:nowrap;pointer-events:none;padding-top:calc(1px + env(safe-area-inset-top,0px))}
+.mbadge[hidden]{display:none}
 .gate{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px calc(24px + env(safe-area-inset-bottom,0px))}
 .gate[hidden]{display:none}
 .gin{max-width:420px;margin:0 auto}
@@ -153,13 +154,81 @@ input.pin{letter-spacing:10px;text-align:center;font-size:22px;font-weight:700}
 @keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .gmsg{font-size:13px;font-weight:600;color:var(--danger);min-height:18px;margin-top:8px}
 .gmid{display:flex;flex-direction:column;align-items:center;gap:14px;padding:34px 0;color:var(--muted);font-weight:600;font-size:13px;text-align:center}
+/* ===== v3: waktu baca, kalender, periode, profil, adab, sheet ===== */
+input[type=time]{width:100%;font:inherit;font-weight:500;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;outline:none;min-height:46px}
+input[type=time]:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+input[readonly]{opacity:.7}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.whint{font-size:12px;font-weight:600;color:var(--green);margin-top:8px;min-height:16px}
+.whint.warn{color:var(--gold)}
+.whint.bad{color:var(--danger)}
+.seg.four{grid-template-columns:repeat(4,1fr);margin-bottom:10px}
+.seg.four button{font-size:12.5px;padding:10px 4px}
+.seg.two{grid-template-columns:1fr 1fr;margin-bottom:10px}
+.cus{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.cus[hidden]{display:none}
+.cus .g3{display:grid;grid-template-columns:68px 1fr 88px;gap:8px;margin-bottom:10px}
+.chart{height:150px}
+.chart.dense{gap:3px}
+.chart.dense div{font-size:9px}
+.chart span.lb{white-space:nowrap}
+.chart div.t span.lb{color:var(--green);font-weight:800}
+.chart span.l2{opacity:.7;font-size:9px;white-space:nowrap}
+.chip2{font:inherit;font-size:12px;font-weight:700;color:var(--green);background:var(--green-soft);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:36px}
+.btn.sm{font-size:13px;padding:10px 14px;min-height:40px}
+.avx{display:inline-grid;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green);font-weight:800;flex:none;overflow:hidden}
+.avx img,.prof .av img{width:100%;height:100%;object-fit:cover;display:block}
+.avx.s{width:22px;height:22px;font-size:11px}
+.avx.xl{width:84px;height:84px;font-size:34px}
+.prof .av{overflow:hidden}
+#syc{width:22px}
+.acct{padding:4px 10px 4px 5px}
+.photo-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.phb{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.sheet{position:fixed;inset:0;z-index:90;background:rgba(17,24,39,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sh{width:100%;max-width:560px;background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto;animation:in .25s ease}
+.sh h2{margin:0 0 8px;font-size:17px;color:var(--green)}
+.sh ol{padding-left:20px;margin:8px 0 14px;font-size:14px}
+.sh li{margin-bottom:6px}
+nav.bottom button{justify-content:flex-start;text-align:center;line-height:1.2;font-size:11px;padding:8px 2px}
+.adab-h{font-size:20px;font-weight:800;color:var(--green);margin:6px 2px 4px;letter-spacing:-.2px}
+.adab-sec{font-size:16.5px;font-weight:800;color:var(--green);margin:24px 2px 4px}
+.adab .sub{color:var(--muted);font-size:13px;margin:0 2px 10px;font-style:italic}
+.adab-sub{font-size:14px;color:var(--gold);margin:14px 0 6px}
+.adab>p{font-size:14px;margin:8px 2px}
+.adab>blockquote{margin:10px 0}
+details.ad{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:0 1px 2px rgba(6,95,70,.04),0 6px 18px rgba(6,95,70,.04)}
+details.ad>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;color:var(--green);font-size:14.5px;display:flex;gap:10px;align-items:center;justify-content:space-between;line-height:1.35}
+details.ad>summary::-webkit-details-marker{display:none}
+details.ad>summary::after{content:'+';font-size:20px;font-weight:600;color:var(--gold);flex:none;line-height:1}
+details.ad[open]>summary::after{content:'−'}
+.adb{padding:0 16px 14px;font-size:14px}
+.adb p{margin:8px 0}
+.adb ul,.adb ol{margin:6px 0 8px;padding-left:20px}
+.adb li{margin-bottom:5px}
+.adb .adl{font-size:11.5px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.4px;margin:16px 0 2px}
+.adab blockquote,.adb blockquote{margin:8px 0;padding:10px 14px;background:var(--green-soft);border-radius:12px}
+.adab blockquote p,.adb blockquote p{margin:6px 0;font-size:13.5px}
+.ar{font-family:'Amiri','Scheherazade New','Noto Naskh Arabic',serif;font-size:21px!important;line-height:2;text-align:right;direction:rtl;color:var(--green)}
+.adab-end{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 4px}
+/* ===== v4: format tanggal, koreksi hijriah, footer ===== */
+.dfield{position:relative}
+.dfield .dshow{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:500;font-size:16px;color:var(--text)}
+.dfield .dshow::after{content:'📅';font-size:14px}
+.dfield:focus-within .dshow{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.dfield input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0}
+#hijriDate{cursor:pointer;border-bottom:1px dotted var(--muted)}
+.hadj{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.hadj .hv{text-align:center;font-weight:800;color:var(--green);font-size:15px}
+.appfoot{text-align:center;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.3px;margin:22px 0 4px}
 </style>
 </head>
 <body>
 <div class="mini" id="mini" hidden><div class="in"><button class="go" id="miniGo" aria-label="Buka Timer"><span id="miniMode">Timer</span><b id="miniClock">00:00:00</b></button><button class="act" id="miniAct">Jeda</button></div></div>
 <div class="wrap">
   <header class="top">
-    <div><h1>Tilawah Tracking</h1><small id="hijriDate"></small></div>
+    <div><h1>Tilawah Tracking</h1><small id="hijriDate" role="button" tabindex="0" title="Ketuk untuk koreksi tanggal Hijriah"></small></div>
     <div class="hr"><span class="badge" id="streakBadge">🔥 0 hari</span><button class="acct" id="acctBtn" aria-label="Ganti Akun"><span id="syc">☁️</span><b id="acctName">…</b><span class="gx">· Ganti Akun</span></button></div>
   </header>
 
@@ -175,9 +244,14 @@ input.pin{letter-spacing:10px;text-align:center;font-size:22px;font-weight:700}
       <label class="lbl">Surah &amp; ayat akhir</label>
       <div class="row"><div class="combo" id="c2"></div><input type="number" id="a2" inputmode="numeric" min="1" value="7" aria-label="Ayat akhir"></div>
       <div class="sep"></div>
+      <label class="lbl" for="wDate">Tanggal membaca</label>
+      <div class="dfield"><div class="dshow"></div><input type="date" id="wDate" aria-label="Tanggal membaca"></div>
+      <div class="row2"><div><label class="lbl" for="wStart">Jam mulai</label><input type="time" id="wStart"></div><div><label class="lbl" for="wEnd">Jam selesai</label><input type="time" id="wEnd"></div></div>
       <label class="lbl" for="dur">Durasi baca (menit)</label>
       <input type="number" id="dur" inputmode="numeric" min="0" max="1440" placeholder="Opsional, isi manual atau dari Timer">
       <div class="hint" id="durHint"></div>
+      <div class="whint" id="whenHint"></div>
+      <p class="note" style="margin:8px 0 0">Lupa mencatat? Ubah tanggal dan jam untuk mengisi bacaan yang sudah lewat. Isi jam mulai dan jam selesai, atau cukup durasi saja. Kosongkan jam untuk memakai waktu sekarang.</p>
     </div>
     <div class="card result" id="result" aria-live="polite"></div>
     <button class="btn gold" id="saveBtn" style="margin-bottom:14px">Simpan Tilawah</button>
@@ -192,7 +266,7 @@ input.pin{letter-spacing:10px;text-align:center;font-size:22px;font-weight:700}
   <!-- TIMER -->
   <section class="view" id="v-timer">
     <div class="card">
-      <div class="seg" role="tablist"><button class="on" id="modeSw">Stopwatch</button><button id="modeCd">Timer</button></div>
+      <div class="seg" role="tablist"><button class="on" id="modeCd">Timer</button><button id="modeSw">Stopwatch</button></div>
       <div class="clock" id="clock">00:00:00</div>
       <div class="sess" id="sessInfo"></div>
       <div id="cdSet" style="display:none">
@@ -209,39 +283,362 @@ input.pin{letter-spacing:10px;text-align:center;font-size:22px;font-weight:700}
 
   <!-- STATISTIK -->
   <section class="view" id="v-stat">
-    <div class="seg three" id="pSeg"><button data-p="day">Hari Ini</button><button data-p="week" class="on">Pekan Ini</button><button data-p="month">Bulan Ini</button></div>
+    <div id="calWrap"><div class="seg two" id="calSeg"><button data-c="m" class="on">📅 Masehi</button><button data-c="h">🌙 Hijriah</button></div><button class="chip2" id="hAdjBtn" style="margin:-2px 0 10px">✎ Koreksi tanggal Hijriah</button></div>
+    <div class="seg four" id="pSeg"><button data-p="day">Hari Ini</button><button data-p="week" class="on">Pekan Ini</button><button data-p="month" id="pMonth">Bulan Ini</button><button data-p="custom">Periode</button></div>
+    <div class="cus" id="cusBox" hidden></div>
     <div class="plabel" id="pLabel"></div>
     <div class="stats" id="statGrid"></div>
-    <div class="card"><h2>Halaman per hari <span style="color:var(--muted);font-weight:500;font-size:12px">(7 hari terakhir)</span></h2><div class="chart" id="chart"></div><p class="note" id="chartNote"></p></div>
+    <div class="card"><h2><span id="chartTitle">Halaman per hari</span> <span id="chartSub" style="color:var(--muted);font-weight:500;font-size:12px"></span></h2><div class="chart" id="chart"></div><p class="note" id="chartNote"></p></div>
     <div class="card"><h2>🌙 Target Khatam Ramadhan</h2>
       <div class="row" style="grid-template-columns:1fr 1fr;margin-bottom:6px">
         <div><label class="lbl" for="khN">Khatam dalam 30 hari</label><input type="number" id="khN" inputmode="numeric" min="1" max="30" step="1"></div>
-        <div><label class="lbl" for="khS">Mulai (1 Ramadhan)</label><input type="date" id="khS"></div>
+        <div><label class="lbl" for="khS">Mulai (1 Ramadhan)</label><div class="dfield"><div class="dshow"></div><input type="date" id="khS" aria-label="Tanggal mulai"></div><div class="note" id="khSAlt" style="margin:6px 0 0"></div></div>
       </div>
+      <button class="chip2" id="khRam" style="margin-bottom:12px">🌙 Atur ke 1 Ramadan terdekat</button>
       <div class="khbig" id="khBig"></div>
       <div class="cap" id="khTxt"></div><div class="bar"><i id="khBar" style="width:0"></i></div>
       <div class="cap" id="khTodayTxt"></div><div class="bar"><i id="khTodayBar" style="width:0"></i></div>
       <p class="note" id="khNote"></p>
     </div>
-    <div class="card"><h2>Bagikan &amp; cadangkan</h2>
+    <div class="card"><h2>Bagikan &amp; pasang aplikasi</h2>
       <div class="acts">
         <button class="btn wa" id="waBtn">Salin Laporan untuk WhatsApp</button>
-        <div class="acts2"><button class="btn ghost" id="expBtn">Export Backup JSON</button><button class="btn ghost" id="impBtn">Import Backup JSON</button></div>
-        <input type="file" id="impFile" accept="application/json,.json" hidden>
+        <div class="acts2"><button class="btn ghost" id="instBtn">📲 Pasang di Layar Utama</button><button class="btn ghost" id="shareBtn">🔗 Bagikan Aplikasi</button></div>
       </div>
-      <p class="note">Laporan mengikuti periode yang sedang dipilih. Import menggabungkan data (tanpa duplikat); untuk menimpa, hapus semua data dulu.</p>
+      <p class="note">Laporan mengikuti periode yang sedang dipilih. Pasang aplikasi agar terbuka seperti aplikasi biasa di HP, tablet, atau komputer, dan bagikan tautannya ke keluarga dan teman.</p>
     </div>
     <button class="btn ghost" id="resetAll">Hapus semua data</button>
   </section>
+
+  <!-- ADAB TILAWAH -->
+  <section class="view adab" id="v-adab">
+<h2 class="adab-h">📖 Adab Tilawah Al-Qur'an</h2>
+<h3 class="adab-sec">Muqaddimah</h3>
+<p>Al-Qur’an adalah Kalamullah yang diturunkan kepada Nabi Muhammad ﷺ sebagai petunjuk bagi manusia, rahmat bagi orang-orang beriman, dan pedoman menuju keselamatan dunia dan akhirat. Membacanya merupakan ibadah yang agung. Namun, hubungan seorang Muslim dengan Al-Qur’an tidak semestinya diukur hanya dari jumlah halaman yang diselesaikan atau seberapa cepat ia mengkhatamkannya. Tilawah yang berkualitas dibangun di atas keikhlasan, bacaan yang benar, hati yang berusaha khusyuk, tadabbur terhadap ayat-ayatnya, dan kesungguhan untuk mengamalkan petunjuknya.</p>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ</p><p>“Ini adalah sebuah Kitab yang Kami turunkan kepadamu penuh dengan berkah supaya mereka memperhatikan ayat-ayatnya dan supaya orang-orang yang mempunyai pikiran mendapat pelajaran.”<br> <b>QS. Shad: 29</b></p></blockquote>
+<p>Imam Abu Bakar Al-Ajurri dalam <i>Akhlaq Ahlil Qur'an</i> menekankan bahwa pembaca Al-Qur’an hendaknya menghiasi dirinya dengan akhlak yang sesuai dengan petunjuk Kitabullah. Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> juga membahas adab lahir dan batin dalam membaca serta memuliakan Al-Qur’an. Oleh karena itu, Tilawah Tracker hendaknya menjadi sarana untuk menjaga kesinambungan bacaan sekaligus membantu seorang Muslim memperbaiki kualitas interaksinya dengan Kalamullah.</p>
+<h3 class="adab-sec">1️⃣ Adab Sebelum Tilawah</h3>
+<p class="sub"><i>Persiapan Lahir dan Batin</i></p>
+<details class="ad"><summary>1. Meluruskan Niat dan Mengikhlaskan Ibadah</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Ikhlas merupakan fondasi seluruh ibadah. Seorang Muslim membaca Al-Qur’an untuk beribadah kepada Allah ﷻ, mengharap pahala dan keridaan-Nya, mencari petunjuk, serta memperbaiki keadaan dirinya. Membaca Al-Qur’an untuk mendapatkan pujian manusia atau menjadikan ibadah sebagai sarana pamer merupakan perkara yang harus diwaspadai.</p>
+<p>Memiliki suara yang indah, mengikuti target tilawah, atau membagikan pencapaian bacaan tidak otomatis berarti riya'. Penilaiannya berkaitan dengan niat dan tujuan. Yang terlarang ialah menjadikan pujian manusia sebagai tujuan ibadah.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ</p><p>“Padahal mereka hanya diperintah menyembah Allah dengan ikhlas menaati-Nya semata-mata karena menjalankan agama.”<br> <b>QS. Al-Bayyinah: 5</b></p></blockquote>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</p><p>“Sesungguhnya amal-amal itu bergantung pada niatnya.”</p></blockquote>
+<p><b>Takhrij:</b> HR. Al-Bukhari no. 1 dan Muslim no. 1907, dari Umar bin Al-Khaththab رضي الله عنه.</p>
+<p>Imam An-Nawawi menjelaskan pentingnya menjaga niat dan adab pembawa Al-Qur’an dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i>. Prinsip ikhlas juga menjadi dasar pembahasan amal dalam <i>Riyadhus Shalihin</i>.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Sebelum membaca, hadirkan niat beribadah kepada Allah ﷻ.</li><li>Jangan menjadikan jumlah halaman sebagai ukuran tunggal keberhasilan.</li><li>Jika muncul keinginan untuk dipuji, periksa kembali niat dan luruskan tujuan.</li><li>Gunakan pencatatan tilawah sebagai sarana evaluasi diri, bukan untuk merendahkan orang yang bacaannya lebih sedikit.</li></ul>
+</div></details>
+<details class="ad"><summary>2. Bersuci dan Memahami Perbedaan Mushaf Fisik dengan Aplikasi Digital</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Berwudhu sebelum membaca Al-Qur’an merupakan adab yang dianjurkan dan bentuk penghormatan terhadap Kalamullah. Membaca Al-Qur’an tanpa wudhu dari hafalan diperbolehkan menurut pendapat mayoritas ulama selama seseorang tidak berada dalam keadaan junub.</p>
+<p>Adapun menyentuh mushaf fisik secara langsung ketika berhadats kecil, jumhur ulama mensyaratkan kesucian dari hadats. Mereka berdalil dengan atsar dan penafsiran terhadap ayat tentang kesucian mushaf. Sementara itu, layar ponsel yang menampilkan ayat Al-Qur’an tidak dihukumi sama persis dengan mushaf fisik oleh banyak ulama kontemporer karena teks digital muncul dan menghilang pada layar. Karena itu, menyentuh ponsel untuk membaca aplikasi Al-Qur’an ketika tidak berwudhu pada dasarnya diperbolehkan menurut pendapat tersebut.</p>
+<p>Untuk hadats besar, terdapat perbedaan pembahasan hukum membaca Al-Qur’an, khususnya bagi orang yang junub. Pendapat mayoritas ulama melarang orang junub membaca Al-Qur’an sampai mandi wajib, berdasarkan riwayat yang digunakan dalam pembahasan fikih. Perincian dalil dan derajat sebagian riwayat tersebut perlu dibedakan dari hadits-hadits sahih yang secara tegas membahas adab tilawah.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">لَا يَمَسُّهُ إِلَّا الْمُطَهَّرُونَ</p><p>“Tidak ada yang menyentuhnya selain hamba-hamba yang disucikan.”<br> <b>QS. Al-Waqi'ah: 79</b></p></blockquote>
+<p>Ayat ini memiliki pembahasan tafsir mengenai <i>Kitab yang terpelihara</i> dan makna pihak yang disucikan. Karena itu, ayat tersebut tidak boleh digunakan sendirian tanpa menjelaskan perbedaan tafsir dan istidlal fikih.</p>
+<p>Dalam surat yang diriwayatkan dari Nabi ﷺ kepada Amr bin Hazm terdapat redaksi bahwa mushaf tidak disentuh kecuali oleh orang yang suci. Riwayat ini digunakan oleh banyak fuqaha sebagai dalil, tetapi pembahasan sanad dan kekuatan jalur-jalurnya perlu diperhatikan.</p>
+<p><b>Rujukan fikih:</b> Imam An-Nawawi, <i>At-Tibyan fi Adabi Hamalatil Qur'an</i>; Syaikh Abdul Aziz bin Baz, <i>Majmu' Fatawa wa Maqalat Mutanawwi'ah</i>; Syaikh Muhammad bin Shalih Al-Utsaimin, <i>Fatawa Nur 'alad Darb</i>.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Usahakan berwudhu sebelum membaca mushaf fisik.</li><li>Jika tidak berwudhu, membaca dari hafalan tetap diperbolehkan selama tidak berada dalam keadaan yang memiliki larangan khusus.</li><li>Untuk membaca aplikasi Al-Qur’an di ponsel, wudhu tetap merupakan adab yang baik, tetapi tidak perlu menganggap layar digital identik sepenuhnya dengan mushaf fisik.</li><li>Jika berada dalam keadaan junub, dahulukan mandi wajib sebelum membaca Al-Qur’an menurut pendapat mayoritas ulama.</li></ul>
+</div></details>
+<details class="ad"><summary>3. Membersihkan Mulut Sebelum Tilawah</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Membersihkan mulut sebelum membaca Al-Qur’an merupakan adab yang dianjurkan. Siwak membantu menjaga kebersihan mulut dan kesegaran napas, terlebih ketika seseorang hendak membaca Kalamullah dengan suara yang jelas.</p>
+<p>Hukum bersiwak pada asalnya sunnah yang sangat dianjurkan dalam berbagai keadaan, termasuk ketika hendak beribadah. Namun, tidak tepat menetapkan bahwa setiap tilawah harus didahului siwak sebagai kewajiban khusus.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">لَوْلَا أَنْ أَشُقَّ عَلَى أُمَّتِي لَأَمَرْتُهُمْ بِالسِّوَاكِ عِنْدَ كُلِّ صَلَاةٍ</p><p>“Seandainya tidak memberatkan umatku, niscaya aku perintahkan mereka bersiwak setiap kali hendak shalat.”</p></blockquote>
+<p><b>Takhrij:</b> HR. Al-Bukhari no. 887 dan Muslim no. 252, dari Abu Hurairah رضي الله عنه.</p>
+<p>Imam An-Nawawi membahas anjuran membersihkan mulut ketika membaca Al-Qur’an dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i>.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Bersiwak atau menyikat gigi sebelum tilawah jika memungkinkan.</li><li>Menjaga kebersihan mulut, terutama setelah makan.</li><li>Tidak menunda tilawah hanya karena tidak memiliki siwak.</li></ul>
+</div></details>
+<details class="ad"><summary>4. Memilih Tempat yang Bersih dan Kondusif</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Membaca Al-Qur’an di tempat yang bersih, terhormat, dan memungkinkan konsentrasi merupakan adab yang baik. Masjid dan ruang yang tenang di rumah dapat menjadi pilihan. Menghadap kiblat juga termasuk adab yang dianjurkan apabila mudah dilakukan, tetapi bukan syarat sah tilawah.</p>
+<p>Tidak terdapat dalil sahih yang menetapkan bahwa membaca Al-Qur’an hanya boleh di tempat khusus atau bahwa setiap bacaan wajib dilakukan dengan menghadap kiblat.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">فِي بُيُوتٍ أَذِنَ اللَّهُ أَنْ تُرْفَعَ وَيُذْكَرَ فِيهَا اسْمُهُ</p><p>“Di rumah-rumah yang telah diperintahkan Allah untuk dimuliakan dan disebut nama-Nya di dalamnya.”<br> <b>QS. An-Nur: 36</b></p></blockquote>
+<p>Ayat tersebut berbicara tentang rumah-rumah Allah, termasuk masjid, dan tidak membatasi tilawah hanya di sana.</p>
+<p>Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> membahas tempat dan keadaan yang patut diperhatikan ketika membaca Al-Qur’an.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Pilih tempat yang bersih dan memungkinkan membaca dengan tenang.</li><li>Jauhkan gangguan yang tidak diperlukan.</li><li>Jika memungkinkan, menghadap kiblat sebagai bentuk adab, tanpa menganggapnya kewajiban.</li><li>Tetap membaca Al-Qur’an ketika berada di tempat lain yang bersih dan layak.</li></ul>
+</div></details>
+<details class="ad"><summary>5. Membaca Ta'awudz dan Basmalah</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Sebelum membaca Al-Qur’an, disyariatkan membaca ta'awudz untuk memohon perlindungan kepada Allah ﷻ dari godaan setan. Basmalah dibaca pada awal surah selain Surah At-Taubah dalam praktik bacaan yang lazim menurut mushaf dan qira'at yang umum digunakan.</p>
+<p>Para ulama membahas hukum ta'awudz dan basmalah dengan rincian tersendiri dalam ilmu qira'at. Karena itu, keduanya hendaknya diamalkan sesuai tuntunan bacaan yang dipelajari, bukan dijadikan alasan untuk menyalahkan praktik yang memiliki dasar ilmiah.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">فَإِذَا قَرَأْتَ الْقُرْآنَ فَاسْتَعِذْ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</p><p>“Apabila engkau membaca Al-Qur’an, mohonlah perlindungan kepada Allah dari setan yang terkutuk.”<br> <b>QS. An-Nahl: 98</b></p></blockquote>
+<p>Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> dan Imam As-Suyuthi dalam <i>Al-Itqan fi 'Ulumil Qur'an</i> membahas adab serta ketentuan yang berkaitan dengan bacaan Al-Qur’an.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Awali tilawah dengan membaca <i>A'udzu billahi minasy-syaithanir-rajim</i>.</li><li>Baca basmalah ketika memulai surah, kecuali Surah At-Taubah.</li><li>Jika melanjutkan bacaan dari tengah surah, basmalah tidak harus diulang pada setiap kali mulai membaca.</li></ul>
+</div></details>
+<h3 class="adab-sec">2️⃣ Adab Selama Tilawah</h3>
+<p class="sub"><i>Saat Berinteraksi dengan Ayat-Ayat Al-Qur'an</i></p>
+<details class="ad"><summary>1. Membaca dengan Tartil dan Memperbaiki Tajwid</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Tartil adalah membaca Al-Qur’an dengan tenang, teratur, jelas, dan tidak tergesa-gesa. Seorang Muslim hendaknya berusaha melafalkan huruf dari makhrajnya, memperhatikan sifat huruf, serta memenuhi kaidah tajwid yang diperlukan agar bacaan tetap benar.</p>
+<p>Membaca secara tartil merupakan tuntunan Al-Qur’an. Mempelajari dan menerapkan kaidah yang diperlukan untuk menjaga ketepatan bacaan merupakan kewajiban sesuai kemampuan dan rincian hukum yang dijelaskan para ulama. Tidak semua kesalahan memiliki tingkat hukum yang sama; kesalahan yang mengubah makna atau merusak huruf harus lebih diwaspadai.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</p><p>“Dan bacalah Al-Qur’an itu dengan perlahan-lahan.”<br> <b>QS. Al-Muzzammil: 4</b></p></blockquote>
+<p>Allah ﷻ juga berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">وَقُرْآنًا فَرَقْنَاهُ لِتَقْرَأَهُ عَلَى النَّاسِ عَلَىٰ مُكْثٍ</p><p>“Dan Al-Qur’an itu telah Kami turunkan secara berangsur-angsur agar engkau membacakannya kepada manusia secara perlahan-lahan.”<br> <b>QS. Al-Isra': 106</b></p></blockquote>
+<p>Imam Al-Ajurri dalam <i>Akhlaq Ahlil Qur'an</i> membahas sikap yang semestinya dimiliki pembaca Al-Qur’an. Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> juga menekankan pentingnya menjaga bacaan dan menghindari ketergesa-gesaan yang merusak pelafalan.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Baca dengan tempo yang memungkinkan setiap huruf dilafalkan secara benar.</li><li>Pelajari tajwid secara bertahap bersama guru yang kompeten.</li><li>Jika melakukan kesalahan, perbaiki dengan tenang dan lanjutkan bacaan.</li><li>Jangan memaksakan target halaman hingga mengorbankan ketepatan bacaan.</li></ul>
+</div></details>
+<details class="ad"><summary>2. Menghadirkan Hati dan Mentadabburi Makna</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Tadabbur berarti merenungkan makna ayat, memahami pesan yang dikandungnya, serta mengambil pelajaran untuk memperbaiki keyakinan, ibadah, dan akhlak. Membaca Al-Qur’an dengan berusaha menghadirkan hati merupakan adab yang agung.</p>
+<p>Pikiran yang sesekali melayang tidak otomatis membatalkan tilawah. Yang perlu dilakukan ialah mengembalikan perhatian kepada bacaan dan berusaha memahami pesan ayat sesuai kemampuan. Tadabbur tidak berarti bebas menafsirkan ayat berdasarkan perasaan pribadi; pemahaman harus mengikuti bahasa Arab, konteks ayat, penjelasan Rasulullah ﷺ, dan tafsir para ulama yang tepercaya.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا</p><p>“Maka tidakkah mereka menghayati Al-Qur’an, ataukah hati mereka sudah terkunci?”<br> <b>QS. Muhammad: 24</b></p></blockquote>
+<p>Allah ﷻ juga berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ</p><p>“Maka tidakkah mereka memperhatikan Al-Qur’an?”<br> <b>QS. An-Nisa': 82</b></p></blockquote>
+<p>Imam Ibnul Qayyim dalam <i>Al-Fawa'id</i> membahas pengaruh pemahaman dan perenungan terhadap kehidupan hati. Syaikh Khalid bin Utsman As-Sabt dalam <i>Qawa'id At-Tadabbur Al-Amtsal li Kitabillah</i> menjelaskan kaidah-kaidah yang membantu pembaca merenungi Al-Qur’an secara benar.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Baca terjemahan atau tafsir ringkas apabila belum memahami bahasa Arab.</li><li>Setelah membaca beberapa ayat, tanyakan kepada diri sendiri pelajaran apa yang benar-benar ditunjukkan oleh ayat tersebut.</li><li>Catat satu pelajaran yang memiliki dasar tafsir yang jelas.</li><li>Hubungkan pemahaman ayat dengan tindakan nyata tanpa membuat penafsiran baru yang tidak berdalil.</li></ul>
+</div></details>
+<details class="ad"><summary>3. Memperindah Suara Tanpa Berlebihan</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Memperindah suara ketika membaca Al-Qur’an merupakan amalan yang dianjurkan. Suara yang baik dapat membantu pembaca dan pendengar lebih memperhatikan bacaan. Namun, keindahan suara harus tetap mengikuti kaidah bacaan dan tidak boleh mengakibatkan perubahan huruf, harakat, atau makna.</p>
+<p>Melagukan bacaan secara wajar berbeda dengan memaksakan nada yang merusak tajwid. Tidak setiap penggunaan irama otomatis tercela, dan tidak setiap suara yang indah menunjukkan kualitas bacaan yang lebih tinggi. Ukuran utamanya ialah ketepatan bacaan dan ketaatan kepada tuntunan.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">لَيْسَ مِنَّا مَنْ لَمْ يَتَغَنَّ بِالْقُرْآنِ</p><p>“Bukan termasuk golongan kami orang yang tidak memperindah bacaan Al-Qur’an.”</p></blockquote>
+<p><b>Takhrij:</b> HR. Al-Bukhari no. 7527, dari Abu Hurairah رضي الله عنه. Redaksi dan penjelasan makna <i>yataghanna</i> dibahas oleh para ulama; di antaranya bermakna memperindah suara ketika membaca.</p>
+<p>Dalam hadits lain, Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">زَيِّنُوا الْقُرْآنَ بِأَصْوَاتِكُمْ</p><p>“Hiasilah Al-Qur’an dengan suara-suara kalian.”</p></blockquote>
+<p><b>Takhrij:</b> HR. Abu Dawud no. 1468, An-Nasa'i no. 1015, dan Ibnu Majah no. 1342; hadits ini dinilai sahih oleh sejumlah ahli hadits, termasuk Al-Albani.</p>
+<p>Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> membahas anjuran memperindah suara dan batas-batasnya.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Perindah suara secara alami tanpa memaksakan jangkauan nada.</li><li>Utamakan makhraj, sifat huruf, dan ketepatan tajwid.</li><li>Jangan mengubah panjang-pendek bacaan hanya demi irama.</li><li>Dengarkan bacaan qari yang terpercaya untuk memperbaiki pelafalan, bukan sekadar meniru melodinya.</li></ul>
+</div></details>
+<details class="ad"><summary>4. Berinteraksi dengan Ayat melalui Tasbih, Doa, Isti'adzah, dan Sujud Tilawah</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Tilawah bukan sekadar melafalkan rangkaian huruf. Ketika membaca ayat yang memuat tasbih, permohonan, ancaman, rahmat, atau ayat sajdah, seorang Muslim dianjurkan meresponsnya sesuai tuntunan yang diriwayatkan.</p>
+<p>Dalam shalat malam, Rasulullah ﷺ memberikan contoh berhenti pada ayat tertentu untuk bertasbih, memohon, atau berlindung. Sujud tilawah disyariatkan ketika membaca atau mendengarkan ayat sajdah, dengan perincian hukum yang dibahas para fuqaha.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Dari Hudzaifah bin Al-Yaman رضي الله عنه, ia menceritakan shalat malam bersama Rasulullah ﷺ. Ketika membaca ayat tasbih, beliau bertasbih; ketika melewati ayat permohonan, beliau memohon; dan ketika melewati ayat perlindungan, beliau berlindung.</p>
+<p><b>Takhrij:</b> HR. Muslim no. 772.</p>
+<p>Hadits ini menjadi dasar bahwa interaksi dengan ayat melalui doa dan tasbih memiliki tuntunan dari Nabi ﷺ.</p>
+<p>Tentang sujud tilawah, Ibnu Umar رضي الله عنهما meriwayatkan bahwa Nabi ﷺ membaca Al-Qur’an dan membaca surah yang mengandung ayat sajdah, kemudian beliau bersujud dan para sahabat turut bersujud.</p>
+<p><b>Takhrij:</b> HR. Al-Bukhari no. 1075 dan Muslim no. 575, dengan perincian redaksi dalam riwayat masing-masing.</p>
+<p>Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> membahas adab berinteraksi dengan ayat serta sujud tilawah.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Ketika membaca ayat yang memerintahkan tasbih, bertasbihlah sesuai tuntunan.</li><li>Ketika membaca ayat tentang rahmat, berdoalah memohon karunia Allah ﷻ.</li><li>Ketika membaca ayat tentang azab, berlindunglah kepada Allah ﷻ.</li><li>Ketika membaca ayat sajdah, lakukan sujud tilawah sesuai ketentuan fikih yang dipelajari.</li><li>Jangan menetapkan lafaz atau ritual khusus pada setiap ayat tanpa dasar yang jelas.</li></ul>
+</div></details>
+<details class="ad"><summary>5. Berusaha Khusyuk, Menghadirkan Rasa Takut dan Harap</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Seorang pembaca Al-Qur’an hendaknya berusaha menghadirkan rasa takut kepada Allah ﷻ, berharap rahmat-Nya, dan menyadari kekurangan dirinya. Khusyuk tidak selalu ditandai dengan air mata. Ada orang yang menangis ketika membaca Al-Qur’an, ada yang tersentuh tanpa menangis, dan ada pula yang memerlukan waktu untuk melatih kepekaan hatinya.</p>
+<p>Menangis bukan syarat sah tilawah. Yang dituntut ialah kesungguhan hati untuk menerima petunjuk, mengambil peringatan, dan memperbaiki diri.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">إِنَّمَا الْمُؤْمِنُونَ الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ</p><p>“Sesungguhnya orang-orang yang beriman ialah mereka yang apabila disebut nama Allah, gemetarlah hati mereka.”<br> <b>QS. Al-Anfal: 2</b></p></blockquote>
+<p>Allah ﷻ juga berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">وَيَخِرُّونَ لِلْأَذْقَانِ يَبْكُونَ وَيَزِيدُهُمْ خُشُوعًا</p><p>“Dan mereka menyungkurkan wajah sambil menangis dan Al-Qur’an itu menambah kekhusyukan mereka.”<br> <b>QS. Al-Isra': 109</b></p></blockquote>
+<p>Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> membahas anjuran menangis ketika membaca Al-Qur’an dan menghadirkan kekhusyukan. Anjuran ini tidak berarti seseorang harus memaksakan tangisan atau menganggap orang yang tidak menangis pasti keras hatinya.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Bacalah ayat ancaman dengan mengingat kebutuhan diri terhadap ampunan Allah ﷻ.</li><li>Bacalah ayat rahmat dengan menghadirkan harapan kepada-Nya.</li><li>Jika belum menangis, jangan berpura-pura atau memaksakan ekspresi.</li><li>Perbanyak doa agar hati dilembutkan dan diberi kemampuan menerima petunjuk.</li></ul>
+</div></details>
+<details class="ad"><summary>6. Menjaga Kehormatan dan Konsentrasi Selama Tilawah</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Membaca Al-Qur’an hendaknya dilakukan dengan kesungguhan dan penghormatan. Menghindari obrolan yang tidak perlu, senda gurau yang mengganggu kekhusyukan, dan tindakan yang meremehkan bacaan merupakan bagian dari adab tilawah.</p>
+<p>Meskipun demikian, berbicara ketika diperlukan tidak otomatis terlarang. Seseorang boleh menghentikan bacaan untuk menjawab kebutuhan penting, termasuk menjawab salam atau berbicara ketika terdapat keperluan. Adab yang baik ialah menghentikan bacaan pada tempat yang sesuai jika memungkinkan.</p>
+<p>Ketika menguap, dianjurkan menahan atau menutup mulut sesuai tuntunan. Tidak ada dasar untuk menyatakan bahwa setiap kali menguap seseorang wajib mengulang bacaan sebelumnya.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ</p><p>“Sesungguhnya Allah mencintai apabila salah seorang di antara kalian melakukan suatu pekerjaan, ia melakukannya dengan baik.”</p></blockquote>
+<p>Riwayat ini sering beredar dalam pembahasan keutamaan kesungguhan, tetapi derajat dan jalur periwayatannya diperselisihkan. Karena itu, riwayat tersebut tidak dijadikan landasan utama pada poin ini.</p>
+<p>Landasan yang lebih langsung adalah perintah membaca dengan tartil dalam <b>QS. Al-Muzzammil: 4</b>, serta pembahasan adab tilawah oleh Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i>.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Matikan notifikasi yang tidak diperlukan selama sesi tilawah.</li><li>Hindari percakapan yang dapat ditunda sampai bacaan selesai.</li><li>Jika ada kebutuhan penting, berhentilah dengan tenang dan lanjutkan kembali setelah selesai.</li><li>Apabila menguap, tutup mulut dan tunggu hingga nyaman untuk meneruskan bacaan.</li></ul>
+</div></details>
+<h3 class="adab-sec">3️⃣ Adab Setelah Tilawah</h3>
+<p class="sub"><i>Penutup dan Tindak Lanjut</i></p>
+<details class="ad"><summary>1. Menghentikan Bacaan pada Tempat yang Tepat</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Ketika mengakhiri sesi tilawah, sebaiknya pembaca berhenti pada akhir ayat atau tempat waqaf yang sesuai dengan makna. Tujuannya ialah menjaga keutuhan pemahaman dan menghindari pemutusan bacaan yang menimbulkan kesan makna keliru.</p>
+<p>Namun, tidak setiap akhir ayat selalu menjadi tempat berhenti terbaik dalam seluruh konteks. Ilmu waqaf dan ibtida' memiliki kaidah tersendiri yang perlu dipelajari. Jika terpaksa berhenti karena napas, batuk, atau keperluan lain, seseorang dapat berhenti lalu mengulang dari tempat yang tepat ketika melanjutkan.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</p><p>“Dan bacalah Al-Qur’an itu dengan perlahan-lahan.”<br> <b>QS. Al-Muzzammil: 4</b></p></blockquote>
+<p>Ayat ini menjadi dasar umum untuk menjaga ketertiban bacaan. Adapun kaidah teknis waqaf dan ibtida' dibahas dalam ilmu qira'at dan ulumul Qur'an, termasuk oleh Imam As-Suyuthi dalam <i>Al-Itqan fi 'Ulumil Qur'an</i>.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Pilih akhir ayat atau tanda waqaf yang sesuai sebelum mengakhiri sesi.</li><li>Pelajari tanda waqaf dalam mushaf yang digunakan.</li><li>Jika terpaksa berhenti di tengah kalimat, lanjutkan kembali dari bagian yang menjaga keutuhan makna.</li></ul>
+</div></details>
+<details class="ad"><summary>2. Hukum Mengucapkan “Shadaqallahul 'Azhim” Setelah Tilawah</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Ucapan <i>Shadaqallahul 'Azhim</i> berarti “Mahabenar Allah Yang Mahaagung.” Maknanya benar, dan mengucapkan kalimat yang benar pada keadaan yang sesuai pada dasarnya diperbolehkan.</p>
+<p>Namun, menetapkan ucapan tersebut sebagai ritual khusus yang selalu dilakukan setiap kali selesai tilawah, dengan keyakinan bahwa Nabi ﷺ mensyariatkannya secara khusus, memerlukan dalil. Tidak terdapat riwayat sahih yang secara tegas menetapkan kebiasaan tersebut sebagai penutup wajib atau sunnah khusus setiap sesi tilawah.</p>
+<p>Perlu dibedakan antara mengucapkan kalimat yang benar secara umum dan mengkhususkan suatu ucapan sebagai ritual ibadah yang terus-menerus. Penilaian terhadap kebiasaan ini memiliki rincian dalam fatwa ulama. Karena itu, tidak tepat pula menjadikan perbedaan praktik tersebut sebagai alasan untuk saling mencela.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">قُلْ صَدَقَ اللَّهُ</p><p>“Katakanlah, ‘Mahabenar Allah.’”<br> <b>QS. Ali 'Imran: 95</b></p></blockquote>
+<p>Ayat tersebut menetapkan kebenaran firman Allah ﷻ, tetapi tidak secara khusus memerintahkan ucapan itu setiap selesai membaca Al-Qur’an.</p>
+<p>Syaikh Abdul Aziz bin Baz membahas persoalan mengkhususkan ucapan <i>Shadaqallahul 'Azhim</i> setelah tilawah dalam kumpulan fatwanya, <i>Majmu' Fatawa wa Maqalat Mutanawwi'ah</i>. Pembahasan ini juga dikenal dalam fatwa Lajnah Da'imah mengenai kebiasaan menutup bacaan dengan ucapan tersebut.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Tidak perlu menganggap ucapan tersebut sebagai kewajiban setelah tilawah.</li><li>Hindari menetapkan ritual khusus tanpa dasar yang sahih.</li><li>Jika mengucapkannya sebagai pernyataan umum tentang kebenaran Allah ﷻ, jangan otomatis menyamakan setiap keadaan dengan ritual yang disyariatkan secara khusus.</li><li>Utamakan mengakhiri sesi dengan tenang, menjaga mushaf, dan melanjutkan amal berdasarkan petunjuk yang telah dibaca.</li></ul>
+</div></details>
+<details class="ad"><summary>3. Berdoa Setelah Khatam Al-Qur'an</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Menyelesaikan seluruh Al-Qur’an merupakan nikmat besar. Seorang Muslim dapat memanjatkan doa agar tilawahnya diterima, diberi kemampuan mengamalkan Al-Qur’an, mendapatkan ampunan, dan memperoleh kebaikan dunia serta akhirat.</p>
+<p>Terdapat atsar dari Anas bin Malik رضي الله عنه mengenai berkumpulnya keluarga ketika beliau mengkhatamkan Al-Qur’an dan berdoa. Atsar ini menjadi dasar yang dibahas oleh sebagian ulama tentang keutamaan berdoa pada kesempatan khatam. Namun, rincian hukum, bentuk pelaksanaan, dan apakah suatu tata cara tertentu dianjurkan secara khusus perlu dibedakan dari doa secara umum.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Diriwayatkan dari Qatadah bahwa ketika Anas bin Malik رضي الله عنه mengkhatamkan Al-Qur’an, beliau mengumpulkan keluarganya dan berdoa.</p>
+<p><b>Takhrij:</b> Atsar ini diriwayatkan oleh Ad-Darimi dalam <i>Sunan Ad-Darimi</i>, pada pembahasan keutamaan Al-Qur’an. Ini merupakan atsar tentang praktik seorang sahabat, bukan hadits marfu' yang secara langsung memerintahkan seluruh umat melakukan tata cara yang sama.</p>
+<p>Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> membahas doa ketika khatam dan atsar para salaf mengenai hal tersebut.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Setelah khatam, panjatkan doa dengan isi yang baik dan sesuai syariat.</li><li>Mohon agar Al-Qur’an menjadi petunjuk dan hujah yang membela, bukan hujah yang memberatkan diri.</li><li>Boleh mengajak keluarga untuk berdoa bersama tanpa meyakini bahwa suatu susunan atau acara tertentu wajib dilakukan.</li><li>Jangan menganggap doa dengan satu redaksi tertentu sebagai satu-satunya doa khatam yang sah.</li></ul>
+</div></details>
+<details class="ad"><summary>4. Menjaga Kemuliaan Mushaf</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Mushaf hendaknya diperlakukan dengan hormat dan dijaga dari kotoran, kerusakan, serta perlakuan yang merendahkan. Meletakkannya di tempat yang bersih dan aman merupakan bentuk pemuliaan terhadap Kalamullah.</p>
+<p>Menutup mushaf setelah selesai membaca merupakan kebiasaan yang baik untuk menjaganya dari debu dan kerusakan. Meletakkannya di tempat yang lebih tinggi dan terhormat juga termasuk adab. Namun, tidak tepat menetapkan bahwa setiap mushaf wajib diletakkan pada ketinggian tertentu tanpa dalil khusus.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">وَمَنْ يُعَظِّمْ شَعَائِرَ اللَّهِ فَإِنَّهَا مِنْ تَقْوَى الْقُلُوبِ</p><p>“Barang siapa mengagungkan syiar-syiar Allah, maka sesungguhnya hal itu timbul dari ketakwaan hati.”<br> <b>QS. Al-Hajj: 32</b></p></blockquote>
+<p>Ayat tersebut menjelaskan prinsip umum pengagungan terhadap syiar Allah. Penerapannya pada penjagaan mushaf dibahas dalam karya-karya adab Al-Qur’an, termasuk <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> karya Imam An-Nawawi.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Tutup mushaf setelah selesai jika hal itu membantu menjaganya.</li><li>Letakkan di tempat bersih dan aman.</li><li>Hindari menaruh benda kotor atau barang yang tidak pantas di atasnya.</li><li>Simpan mushaf agar tidak mudah terinjak, terkena air, atau rusak.</li></ul>
+</div></details>
+<details class="ad"><summary>5. Mengamalkan dan Mendakwahkan Petunjuk Al-Qur'an</summary><div class="adb">
+<h5 class="adl">Penjelasan adab dan hukumnya</h5>
+<p>Tujuan membaca Al-Qur’an bukan hanya menyelesaikan bacaan, melainkan juga menerima petunjuk dan mengamalkannya. Seorang Muslim hendaknya berusaha membenahi akidah, ibadah, akhlak, dan hubungannya dengan sesama berdasarkan petunjuk Al-Qur’an dan Sunnah.</p>
+<p>Mengamalkan Al-Qur’an tidak berarti setiap pembaca harus langsung menguasai seluruh kandungannya. Yang dituntut ialah belajar secara bertahap, menjalankan kewajiban yang telah diketahui, meninggalkan larangan yang dipahami, dan merujuk kepada ulama ketika menghadapi persoalan yang belum dimengerti.</p>
+<p>Mendakwahkan Al-Qur’an juga harus dilakukan dengan ilmu, kebijaksanaan, dan tanggung jawab. Jangan menyampaikan tafsir atau hukum hanya berdasarkan pemahaman pribadi yang belum terverifikasi.</p>
+<h5 class="adl">Dalil dan rujukan</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">يَا أَيُّهَا الَّذِينَ آمَنُوا لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ</p><p>“Wahai orang-orang yang beriman! Mengapa kamu mengatakan sesuatu yang tidak kamu kerjakan?”<br> <b>QS. Ash-Shaff: 2</b></p></blockquote>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p><p>“Sebaik-baik kalian adalah orang yang mempelajari Al-Qur’an dan mengajarkannya.”</p></blockquote>
+<p><b>Takhrij:</b> HR. Al-Bukhari no. 5027, dari Utsman bin Affan رضي الله عنه.</p>
+<p>Imam Al-Ajurri dalam <i>Akhlaq Ahlil Qur'an</i> membahas kewajiban moral pembawa Al-Qur’an untuk menghiasi dirinya dengan akhlak yang sesuai dengan petunjuknya. Hadits di atas menunjukkan keutamaan mempelajari dan mengajarkan Al-Qur’an, sedangkan kewajiban mengamalkan setiap ketentuan mengikuti hukum dan kemampuan yang dijelaskan syariat.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Catat satu pelajaran dari tilawah yang dapat diamalkan.</li><li>Perbaiki satu kebiasaan buruk secara bertahap.</li><li>Pelajari ayat melalui tafsir yang dapat dipertanggungjawabkan.</li><li>Ajarkan bacaan dan pemahaman Al-Qur’an sesuai ilmu yang dimiliki.</li><li>Jadikan keberhasilan tilawah sebagai dorongan memperbaiki kehidupan, bukan sekadar pencapaian angka.</li></ul>
+</div></details>
+<h3 class="adab-sec">4️⃣ Keutamaan Tilawah Al-Qur'an</h3>
+<p class="sub"><i>Fadhilah Berdasarkan Dalil yang Dapat Dipertanggungjawabkan</i></p>
+<details class="ad"><summary>1. Perniagaan yang Tidak Pernah Merugi</summary><div class="adb">
+<h5 class="adl">Penjelasan keutamaan</h5>
+<p>Allah ﷻ menjanjikan karunia kepada orang-orang yang membaca Kitab-Nya, mendirikan shalat, dan menginfakkan rezeki yang diberikan kepada mereka. Ayat ini menggambarkan amal orang beriman sebagai perniagaan yang diharapkan tidak merugi, karena mereka mengharap balasan dari Allah ﷻ.</p>
+<p>Keutamaan ini tidak berarti seseorang boleh mengabaikan kewajiban lain dengan alasan rajin membaca Al-Qur’an. Tilawah merupakan bagian dari ketaatan yang seharusnya berjalan bersama pelaksanaan kewajiban dan penjauhan larangan.</p>
+<h5 class="adl">Dalil</h5>
+<p>Allah ﷻ berfirman:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">إِنَّ الَّذِينَ يَتْلُونَ كِتَابَ اللَّهِ وَأَقَامُوا الصَّلَاةَ وَأَنْفَقُوا مِمَّا رَزَقْنَاهُمْ سِرًّا وَعَلَانِيَةً يَرْجُونَ تِجَارَةً لَنْ تَبُورَ ۝ لِيُوَفِّيَهُمْ أُجُورَهُمْ وَيَزِيدَهُمْ مِنْ فَضْلِهِ إِنَّهُ غَفُورٌ شَكُورٌ</p><p>“Sesungguhnya orang-orang yang selalu membaca Kitab Allah, mendirikan shalat, dan menginfakkan sebagian rezeki yang Kami anugerahkan kepada mereka, secara sembunyi-sembunyi maupun terang-terangan, mereka itu mengharapkan perdagangan yang tidak akan merugi, agar Allah menyempurnakan pahalanya kepada mereka dan menambah karunia-Nya. Sungguh, Allah Maha Pengampun, Maha Mensyukuri.”<br> <b>QS. Fathir: 29–30</b></p></blockquote>
+<p>Imam Ibnu Katsir dalam <i>Tafsir Al-Qur'an Al-'Azhim</i> menjelaskan ayat ini dalam konteks orang-orang yang mengerjakan amal ketaatan dan mengharapkan balasan Allah ﷻ.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Jadwalkan tilawah harian sesuai kemampuan.</li><li>Jaga shalat dan kewajiban lain bersama tilawah.</li><li>Niatkan bacaan sebagai ibadah, bukan sekadar mengejar angka.</li><li>Syukuri kesempatan membaca dan mohon agar amal diterima.</li></ul>
+</div></details>
+<details class="ad"><summary>2. Pahala Sepuluh Kebaikan untuk Setiap Huruf</summary><div class="adb">
+<h5 class="adl">Penjelasan keutamaan</h5>
+<p>Di antara keutamaan tilawah ialah pahala besar yang Allah ﷻ berikan bahkan untuk bacaan huruf demi huruf. Hadits berikut menjelaskan bahwa satu huruf dari Kitab Allah bernilai satu kebaikan dan satu kebaikan dilipatgandakan sepuluh kali.</p>
+<p>Pahala tersebut merupakan karunia Allah ﷻ. Hadits ini tidak berarti bahwa setiap huruf pasti menghasilkan jumlah pahala yang dapat dipastikan manusia dalam semua keadaan, karena penerimaan amal dan balasan akhirnya berada dalam ilmu Allah ﷻ.</p>
+<h5 class="adl">Dalil</h5>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا، لَا أَقُولُ الم حَرْفٌ، وَلَكِنْ أَلِفٌ حَرْفٌ وَلَامٌ حَرْفٌ وَمِيمٌ حَرْفٌ</p><p>“Barang siapa membaca satu huruf dari Kitab Allah, baginya satu kebaikan, dan satu kebaikan dilipatgandakan menjadi sepuluh. Aku tidak mengatakan bahwa Alif Lam Mim adalah satu huruf, tetapi Alif satu huruf, Lam satu huruf, dan Mim satu huruf.”</p></blockquote>
+<p><b>Takhrij:</b> HR. At-Tirmidzi no. 2910, dari Abdullah bin Mas'ud رضي الله عنه. At-Tirmidzi menilainya sebagai hadits hasan sahih gharib. Hadits ini diterima sebagai landasan keutamaan membaca Al-Qur’an.</p>
+<h5 class="adl">Penjelasan ulama</h5>
+<p>Hadits ini menunjukkan luasnya karunia Allah ﷻ dalam ibadah tilawah. Pembaca yang baru belajar pun memiliki kesempatan meraih pahala, selama berusaha membaca dengan benar dan ikhlas.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Pertahankan tilawah meskipun hanya beberapa ayat setiap hari.</li><li>Jangan merasa sia-sia ketika membaca perlahan.</li><li>Gunakan target huruf atau halaman sebagai motivasi, bukan sebagai pengganti niat ikhlas.</li><li>Ajarkan anak-anak untuk mencintai Al-Qur’an sejak dini.</li></ul>
+</div></details>
+<details class="ad"><summary>3. Al-Qur'an Memberi Syafaat pada Hari Kiamat</summary><div class="adb">
+<h5 class="adl">Penjelasan keutamaan</h5>
+<p>Al-Qur’an akan datang sebagai pemberi syafaat bagi para pembacanya dengan izin Allah ﷻ. Syafaat bukan hak yang berdiri sendiri, melainkan terjadi sesuai kehendak dan izin Allah ﷻ.</p>
+<p>Hadits ini memotivasi seorang Muslim agar membaca Al-Qur’an secara rutin, mempelajarinya, dan mengamalkan petunjuknya.</p>
+<h5 class="adl">Dalil</h5>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">اقْرَؤُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ</p><p>“Bacalah Al-Qur’an, karena sesungguhnya ia akan datang pada Hari Kiamat sebagai pemberi syafaat bagi para pembacanya.”</p></blockquote>
+<p><b>Takhrij:</b> HR. Muslim no. 804, dari Abu Umamah Al-Bahili رضي الله عنه.</p>
+<h5 class="adl">Penjelasan ulama</h5>
+<p>Imam An-Nawawi dalam <i>Al-Minhaj fi Syarh Shahih Muslim bin Al-Hajjaj</i> menjelaskan hadits-hadits dalam bab keutamaan membaca Al-Qur’an dan anjuran untuk terus menjaganya.</p>
+<p>Syafaat Al-Qur’an hendaknya menjadi motivasi untuk membangun hubungan yang sungguh-sungguh dengannya, bukan alasan untuk merasa aman dari kewajiban agama.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Jaga hubungan dengan Al-Qur’an sepanjang tahun.</li><li>Jangan membatasi tilawah hanya pada Ramadan.</li><li>Pelajari kandungan ayat dan berusaha mengamalkannya.</li><li>Mohon kepada Allah ﷻ agar Al-Qur’an menjadi hujah yang membela diri pada Hari Kiamat.</li></ul>
+</div></details>
+<details class="ad"><summary>4. Kedudukan Mulia bagi yang Mahir dan Pahala bagi yang Bersusah Payah</summary><div class="adb">
+<h5 class="adl">Penjelasan keutamaan</h5>
+<p>Orang yang mahir membaca Al-Qur’an memperoleh kedudukan yang mulia. Sementara itu, orang yang membaca dengan terbata-bata karena kesulitan tetapi tetap bersungguh-sungguh memperoleh dua pahala, sebagaimana dijelaskan dalam hadits sahih.</p>
+<p>Keutamaan ini tidak dimaksudkan untuk membenarkan sikap sengaja mempertahankan kesalahan. Orang yang masih kesulitan hendaknya terus belajar, sedangkan orang yang telah mahir tetap wajib menjaga ketepatan bacaannya.</p>
+<h5 class="adl">Dalil</h5>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ، وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ وَهُوَ عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ</p><p>“Orang yang mahir membaca Al-Qur’an akan bersama para malaikat yang mulia lagi berbakti. Adapun orang yang membaca Al-Qur’an dengan terbata-bata dan merasa kesulitan, baginya dua pahala.”</p></blockquote>
+<p><b>Takhrij:</b> HR. Muslim no. 798, dari Aisyah رضي الله عنها. Riwayat yang sama terdapat dalam <i>Shahih Al-Bukhari</i> no. 4937 menurut penomoran yang lazim digunakan, dengan kemungkinan perbedaan nomor antar-edisi.</p>
+<h5 class="adl">Penjelasan ulama</h5>
+<p>Imam An-Nawawi dalam <i>At-Tibyan fi Adabi Hamalatil Qur'an</i> membahas keutamaan pembaca Al-Qur’an dan pentingnya terus belajar. Hadits ini menunjukkan bahwa kesulitan yang dialami dalam proses belajar tidak menghilangkan keutamaan ibadah.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Belajar bersama guru Al-Qur’an yang kompeten.</li><li>Ulangi ayat yang sulit sampai pelafalannya membaik.</li><li>Jangan malu belajar meskipun sudah dewasa.</li><li>Bantu anggota keluarga yang masih terbata-bata dengan kesabaran, bukan celaan.</li></ul>
+</div></details>
+<details class="ad"><summary>5. Turunnya Ketenangan, Rahmat, dan Naungan Malaikat</summary><div class="adb">
+<h5 class="adl">Penjelasan keutamaan</h5>
+<p>Majelis yang digunakan untuk membaca, mempelajari, dan mengingat Allah ﷻ memiliki keutamaan besar. Dalam hadits sahih disebutkan bahwa suatu kaum yang berkumpul di salah satu rumah Allah, membaca Kitabullah dan mempelajarinya bersama-sama, akan memperoleh ketenangan, diliputi rahmat, dikelilingi malaikat, dan disebut oleh Allah ﷻ di hadapan makhluk yang berada di sisi-Nya.</p>
+<p>Hadits tersebut secara khusus menyebut majelis di rumah Allah dan aktivitas membaca serta mempelajari Kitabullah. Karena itu, penerapannya perlu mengikuti konteks hadits, tanpa memastikan bahwa setiap sesi tilawah individual otomatis memiliki seluruh karakteristik yang disebutkan.</p>
+<h5 class="adl">Dalil</h5>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">وَمَا اجْتَمَعَ قَوْمٌ فِي بَيْتٍ مِنْ بُيُوتِ اللَّهِ يَتْلُونَ كِتَابَ اللَّهِ وَيَتَدَارَسُونَهُ بَيْنَهُمْ إِلَّا نَزَلَتْ عَلَيْهِمُ السَّكِينَةُ وَغَشِيَتْهُمُ الرَّحْمَةُ وَحَفَّتْهُمُ الْمَلَائِكَةُ وَذَكَرَهُمُ اللَّهُ فِيمَنْ عِنْدَهُ</p><p>“Tidaklah suatu kaum berkumpul di salah satu rumah Allah, membaca Kitab Allah dan mempelajarinya bersama-sama, melainkan ketenangan turun kepada mereka, rahmat meliputi mereka, para malaikat mengelilingi mereka, dan Allah menyebut mereka di hadapan makhluk yang berada di sisi-Nya.”</p></blockquote>
+<p><b>Takhrij:</b> HR. Muslim no. 2699, dari Abu Hurairah رضي الله عنه.</p>
+<h5 class="adl">Penjelasan ulama</h5>
+<p>Imam An-Nawawi dalam <i>Al-Minhaj fi Syarh Shahih Muslim bin Al-Hajjaj</i> menjelaskan keutamaan berkumpul untuk membaca dan mempelajari Al-Qur’an. Majelis seperti ini menyatukan tilawah, ilmu, dzikir, dan saling mengingatkan dalam kebaikan.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Ikuti majelis tilawah dan pembelajaran Al-Qur’an yang terpercaya.</li><li>Baca bersama keluarga dengan tetap menjaga ketepatan bacaan.</li><li>Jadikan pertemuan Al-Qur’an sebagai kesempatan memperbaiki pemahaman dan amal.</li><li>Hindari perselisihan yang tidak perlu ketika belajar bersama.</li></ul>
+</div></details>
+<details class="ad"><summary>6. Menjadi Sebaik-baik Manusia dan Termasuk Ahlullah</summary><div class="adb">
+<h5 class="adl">Penjelasan keutamaan</h5>
+<p>Orang yang mempelajari dan mengajarkan Al-Qur’an memperoleh keutamaan yang besar. Dalam riwayat lain, terdapat keterangan bahwa Allah ﷻ memiliki keluarga dari kalangan manusia, yaitu orang-orang yang dikhususkan bagi-Nya. Para sahabat bertanya tentang mereka, lalu Nabi ﷺ menjelaskan bahwa mereka adalah <i>Ahlul Qur'an</i>, yakni orang-orang yang dekat dengan Al-Qur’an.</p>
+<p>Ungkapan <i>Ahlullah</i> dalam hadits ini tidak bermakna Allah ﷻ memiliki keluarga biologis. Maksudnya adalah orang-orang yang mendapatkan kemuliaan dan kedudukan khusus karena kedekatan mereka dengan Al-Qur’an.</p>
+<h5 class="adl">Dalil pertama: Sebaik-baik manusia</h5>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p><p>“Sebaik-baik kalian adalah orang yang mempelajari Al-Qur’an dan mengajarkannya.”</p></blockquote>
+<p><b>Takhrij:</b> HR. Al-Bukhari no. 5027, dari Utsman bin Affan رضي الله عنه.</p>
+<h5 class="adl">Dalil kedua: Ahlul Qur'an</h5>
+<p>Rasulullah ﷺ bersabda:</p>
+<blockquote><p class="ar" dir="rtl" lang="ar">إِنَّ لِلَّهِ أَهْلِينَ مِنَ النَّاسِ</p><p>“Sesungguhnya Allah memiliki orang-orang khusus dari kalangan manusia.”</p></blockquote>
+<p>Para sahabat bertanya, “Siapakah mereka, wahai Rasulullah?” Beliau menjawab bahwa mereka adalah <i>Ahlul Qur'an</i>, yaitu keluarga Allah dan orang-orang khusus-Nya.</p>
+<p><b>Takhrij:</b> HR. Ibnu Majah no. 215, dari Anas bin Malik رضي الله عنه. Riwayat ini dinilai sahih oleh sejumlah ahli hadits, termasuk Al-Albani.</p>
+<h5 class="adl">Penjelasan ulama</h5>
+<p>Imam Al-Ajurri dalam <i>Akhlaq Ahlil Qur'an</i> menekankan bahwa kemuliaan pembawa Al-Qur’an seharusnya tampak dalam akhlak, ketaatan, dan perilakunya. Gelar <i>Ahlul Qur'an</i> bukan sekadar label bagi orang yang banyak membaca, tetapi mengandung dorongan untuk menjaga kedekatan dengan Kitabullah melalui ilmu, tilawah, dan amal.</p>
+<h5 class="adl">Praktik penerapan</h5>
+<ul><li>Jadilah pelajar Al-Qur’an sepanjang hayat.</li><li>Ajarkan bacaan yang telah dipelajari dengan benar.</li><li>Jaga akhlak dan tanggung jawab kepada keluarga serta masyarakat.</li><li>Jangan merasa lebih mulia daripada orang lain hanya karena lebih banyak membaca atau menghafal.</li></ul>
+</div></details>
+<h3 class="adab-sec">🕯️ Muhasabah &amp; Penutup</h3>
+<p>Wahai pembaca Al-Qur’an, jangan biarkan perjalanan tilawah berhenti pada angka halaman, jumlah juz, atau target khatam. Semua itu dapat menjadi sarana yang bermanfaat untuk menjaga kedisiplinan, tetapi tujuan yang lebih besar ialah memperoleh petunjuk, memperbaiki hati, dan menumbuhkan ketaatan kepada Allah ﷻ. Bacalah dengan niat yang ikhlas, peliharalah ketepatan bacaan, renungkan maknanya sesuai tuntunan ilmu, dan berusahalah menerapkan petunjuknya dalam kehidupan. Jika hari ini hanya mampu membaca sedikit, jangan meremehkannya. Jika bacaan masih terbata-bata, jangan berputus asa. Teruslah mendekat kepada Kalamullah dengan kesabaran, ilmu, dan harapan kepada rahmat-Nya. Semoga Allah ﷻ menjadikan Al-Qur’an sebagai cahaya hati, petunjuk hidup, dan hujah yang membela kita pada Hari Kiamat.</p>
+<details class="ad"><summary>📜 Maraji' (Daftar Rujukan)</summary><div class="adb">
+<h4 class="adab-sub">A. Al-Qur'an dan Kitab Hadits Primer</h4>
+<ol start="1"><li><b>Al-Qur'an Al-Karim.</b> Rujukan ayat: QS. Shad: 29; Al-Bayyinah: 5; Al-Waqi'ah: 79; An-Nahl: 98; Al-Muzzammil: 4; Al-Isra': 106 dan 109; Muhammad: 24; Al-Anfal: 2; An-Nur: 36; Al-Hajj: 32; Ali 'Imran: 95; Ash-Shaff: 2; Fathir: 29–30; An-Nisa': 82.</li><li>Muhammad bin Isma'il Al-Bukhari, <i>Al-Jami' Ash-Shahih (Shahih Al-Bukhari)</i>. Hadits no. 1, 887, 1075, 4937, 5027, dan 7527 menurut penomoran yang lazim digunakan.</li><li>Muslim bin Al-Hajjaj, <i>Al-Musnad Ash-Shahih (Shahih Muslim)</i>. Hadits no. 1907, 252, 575, 772, 798, 804, dan 2699.</li><li>Muhammad bin Isa At-Tirmidzi, <i>Al-Jami' (Sunan At-Tirmidzi)</i>. Hadits no. 2910.</li><li>Sulaiman bin Al-Asy'ats Abu Dawud, <i>Sunan Abi Dawud</i>. Hadits no. 1468.</li><li>Ahmad bin Syu'aib An-Nasa'i, <i>Sunan An-Nasa'i</i>. Hadits no. 1015.</li><li>Muhammad bin Yazid Ibnu Majah, <i>Sunan Ibnu Majah</i>. Hadits no. 215 dan 1342.</li><li>Abdullah bin Abdurrahman Ad-Darimi, <i>Sunan Ad-Darimi</i>. Atsar mengenai praktik khatam Al-Qur'an oleh Anas bin Malik رضي الله عنه.</li></ol>
+<h4 class="adab-sub">B. Kitab Adab dan Ulumul Qur'an</h4>
+<ol start="9"><li>Abu Bakar Muhammad bin Al-Husain Al-Ajurri, <i>Akhlaq Ahlil Qur'an</i>.</li><li>Abu Zakariya Yahya bin Syaraf An-Nawawi, <i>At-Tibyan fi Adabi Hamalatil Qur'an</i>.</li><li>Abu 'Ubaid Al-Qasim bin Sallam, <i>Fadha'il Al-Qur'an</i>.</li><li>Ismail bin Umar Ibnu Katsir, <i>Fadha'il Al-Qur'an</i>.</li><li>Jalaluddin Abdurrahman As-Suyuthi, <i>Al-Itqan fi 'Ulumil Qur'an</i>.</li><li>Ismail bin Umar Ibnu Katsir, <i>Tafsir Al-Qur'an Al-'Azhim</i>.</li></ol>
+<h4 class="adab-sub">C. Kitab Syarah, Tadabbur, dan Fikih</h4>
+<ol start="15"><li>Abu Zakariya Yahya bin Syaraf An-Nawawi, <i>Al-Minhaj fi Syarh Shahih Muslim bin Al-Hajjaj</i>.</li><li>Muhammad bin Abu Bakar Ibnul Qayyim, <i>Al-Fawa'id</i>.</li><li>Muhammad bin Abu Bakar Ibnul Qayyim, <i>Madarijus Salikin</i>.</li><li>Khalid bin Utsman As-Sabt, <i>Qawa'id At-Tadabbur Al-Amtsal li Kitabillah</i>.</li><li>Abdul Aziz bin Abdullah bin Baz, <i>Majmu' Fatawa wa Maqalat Mutanawwi'ah</i>.</li><li>Muhammad bin Shalih Al-Utsaimin, <i>Fatawa Nur 'alad Darb</i>.</li><li>Muhammad Nashiruddin Al-Albani, <i>Silsilah Al-Ahadits Ash-Shahihah</i>.</li></ol>
+<p><b>Catatan ketelitian ilmiah:</b> Nomor hadits dapat berbeda menurut edisi dan sistem penomoran. Untuk publikasi ilmiah final, redaksi Arab, jalur periwayatan, penilaian derajat, dan nomor setiap riwayat sebaiknya diperiksa kembali pada edisi kitab yang digunakan. Riwayat yang derajatnya diperselisihkan hendaknya tidak disebut sahih secara mutlak tanpa penjelasan. Ketika tidak ada dalil sahih yang menetapkan suatu kebiasaan sebagai ritual khusus, kebiasaan tersebut tidak boleh dinaikkan menjadi kewajiban atau sunnah khusus tanpa landasan yang memadai.</p>
+</div></details>
+    <p class="adab-end">Materi adab tilawah · gunakan sebagai pengingat, bukan pengganti belajar langsung kepada guru.</p>
+  </section>
+  <footer class="appfoot">@anz</footer>
 </div>
 
 <nav class="bottom" aria-label="Navigasi utama"><div class="in">
   <button class="on" data-v="catat"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M9 8h6M9 12h4"/></svg>Catat Tilawah</button>
   <button data-v="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Timer &amp; Stopwatch</button>
-  <button data-v="stat"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</button>
+  <button data-v="stat"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</button>
+  <button data-v="adab"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Adab Tilawah</button>
 </div></nav>
 <div class="toast" id="toast"></div>
 <div class="ld" id="ld"><i></i></div>
+<div class="sheet" id="sheet" hidden><div class="sh" id="shIn"></div></div>
+<div class="mbadge" id="modeBadge" hidden>Preview Mode (Data Lokal)</div>
 <div class="gate" id="gate"><div class="gin" id="gin"></div></div>
 
 <script>
@@ -290,9 +687,10 @@ const LS_KEY='tilawah-sb-key',SESS='tilawah-session.v1',LEG='tilawah-legacy-done
 const T_USERS='users',T_LOGS='tilawah_logs';
 const newDB=()=>({logs:[],sessions:[],goal:5,pendingMin:0,kh:{n:1,start:dayKey(Date.now())}});
 let DB=newDB(),ME=null,sb=null,khCloud=false;
-const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const lsPut=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const MEM={};
+const lsGet=k=>{try{const v=localStorage.getItem(k);return v==null?(k in MEM?MEM[k]:null):v}catch(e){return k in MEM?MEM[k]:null}};
+const lsPut=(k,v)=>{MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}};
+const lsDel=k=>{delete MEM[k];try{localStorage.removeItem(k)}catch(e){}};
 const prefKey=()=>'tilawah-prefs.'+ME.id,cacheKey=()=>'tilawah-cache.'+ME.id;
 /* preferensi per akun di perangkat ini: durasi dari timer yang belum disimpan + salinan target khatam */
 function savePrefs(){if(ME)lsPut(prefKey(),JSON.stringify({pendingMin:DB.pendingMin,kh:DB.kh}))}
@@ -351,11 +749,11 @@ function applyNext(n){C1.set(n.s);$('a1').value=n.a;C2.set(n.s);$('a2').value=SU
 
 function showHint(){$('durHint').textContent=(DB.pendingMin&&+$('dur').value===DB.pendingMin)?'⏱ Terisi otomatis dari sesi Timer, bisa diubah manual':''}
 function recalc(){
-  const s1=C1.get(),s2=C2.get(),a1=parseInt($('a1').value)||0,a2=parseInt($('a2').value)||0,dur=parseInt($('dur').value)||0;
+  const s1=C1.get(),s2=C2.get(),a1=parseInt($('a1').value)||0,a2=parseInt($('a2').value)||0,W=getWhen(),dur=W.dur;applyWhenUI(W);
   $('a1').max=SURAH_AYAT[s1-1];$('a2').max=SURAH_AYAT[s2-1];
   const r=calcRange(s1,a1,s2,a2);cur=r.err?null:r;
   $('a1').classList.toggle('bad',r.bad==='a1');$('a2').classList.toggle('bad',r.bad==='a2');
-  $('saveBtn').disabled=!cur;
+  $('saveBtn').disabled=!cur||!!W.err;showWhen(W);
   $('result').innerHTML=r.err?`<div class="pvk">Pratinjau langsung</div><div class="err">${esc(r.err)}</div>`:
    `<div class="pvk">Pratinjau langsung</div><div class="pv">Total: <b>${fmt(r.ayat)}</b> Ayat | <b>${fmt(r.pages)}</b> Halaman | Juz <b>${r.j1===r.j2?r.j1:r.j1+'–'+r.j2}</b></div>
    <div class="pvs">Hal. mushaf ${r.p1===r.p2?r.p1:r.p1+' → '+r.p2} · ${esc(rngText(r))}${dur?' · '+dur+' menit':''}</div>`;
@@ -363,26 +761,63 @@ function recalc(){
 ['a1','a2'].forEach(id=>$(id).addEventListener('input',recalc));
 $('dur').addEventListener('input',()=>{recalc();showHint()});
 
+/* ===== WAKTU BACA: tanggal, jam mulai, jam selesai, durasi (untuk catatan mundur) ===== */
+const hmTxt=t=>new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(/\./g,':');
+function getWhen(){
+  const now=Date.now(),ds=$('wDate').value||dayKey(now),st=$('wStart').value,en=$('wEnd').value;
+  const dm=Math.min(1440,Math.max(0,parseInt($('dur').value)||0));
+  const p=ds.split('-').map(Number),at=h=>{const q=h.split(':').map(Number);return new Date(p[0],p[1]-1,p[2],q[0],q[1],0,0).getTime()};
+  const isToday=ds===dayKey(now);
+  let ts,dur=dm,auto=false,startTs=null;
+  if(st&&en){let s=at(st),e=at(en);if(e<s)e+=864e5;dur=Math.min(1440,Math.round((e-s)/6e4));ts=e;startTs=s;auto=true}
+  else if(en){ts=at(en);startTs=dm?ts-dm*6e4:null}
+  else if(st){startTs=at(st);ts=startTs+dm*6e4}
+  else ts=isToday?now:at('12:00');
+  let err='';
+  if(isNaN(ts))err='Tanggal tidak valid';
+  else if(ts>now+6e4)err='Waktu yang dipilih belum terjadi, ubah tanggal atau jam';
+  return{ts,dur,auto,startTs,err,isToday};
+}
+function applyWhenUI(W){
+  $('dur').readOnly=W.auto;
+  if(W.auto&&String($('dur').value)!==String(W.dur))$('dur').value=W.dur;
+  $('wDate').max=dayKey(Date.now());syncDates();
+}
+function showWhen(W){
+  const el=$('whenHint');
+  if(W.err){el.textContent='⚠️ '+W.err;el.className='whint bad';return}
+  let t;
+  if(W.startTs!=null)t=`${hmTxt(W.startTs)}–${hmTxt(W.ts)}`;
+  else if($('wEnd').value)t='selesai '+hmTxt(W.ts);
+  else t=W.isToday?'sekarang':'12:00 (jam tidak diisi)';
+  const d=W.isToday?'Hari ini':fmtD(W.ts,1)+(HIJRI_OK&&CAL==='m'?' · '+hFull(W.ts):'');
+  el.textContent=(W.isToday?'🕒 ':'📅 ')+'Dicatat: '+d+', '+t;
+  el.className='whint'+(W.isToday?'':' warn');
+}
+['wDate','wStart','wEnd'].forEach(id=>$(id).addEventListener('input',()=>recalc()));
+$('wDate').addEventListener('change',()=>recalc());
+
 $('saveBtn').onclick=async()=>{
   if(!cur||saving||!ME)return;
+  const W=getWhen();
+  if(W.err){toast(W.err);return}
   saving=true;const btn=$('saveBtn');btn.disabled=true;
   btn.innerHTML='<i class="sp sm" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></i> Menyimpan…';
-  const dur=Math.min(1440,Math.max(0,parseInt($('dur').value)||0));
-  const l={ts:Date.now(),s1:cur.s1,a1:cur.a1,s2:cur.s2,a2:cur.a2,ayat:cur.ayat,pages:cur.pages,p1:cur.p1,p2:cur.p2,j1:cur.j1,j2:cur.j2,dur};
+  const l={ts:W.ts,s1:cur.s1,a1:cur.a1,s2:cur.s2,a2:cur.a2,ayat:cur.ayat,pages:cur.pages,p1:cur.p1,p2:cur.p2,j1:cur.j1,j2:cur.j2,dur:W.dur};
   try{
     const {data,error}=await net(sb.from(T_LOGS).insert(logToRow(l,ME.id)).select().single());
     if(error)throw error;
     const saved=rowToLog(data)||Object.assign({},l,{id:data.id});
     DB.logs.unshift(saved);DB.logs.sort((a,b)=>b.ts-a.ts);
     DB.pendingMin=0;savePrefs();cacheLogs();
-    $('dur').value='';showHint();
-    applyNext(nextOf(DB.logs[0]));   /* form otomatis lanjut ke ayat berikutnya */
-    renderLogs();renderHeader();toast('Tilawah tersimpan ✓');
+    $('dur').value='';$('dur').readOnly=false;$('wStart').value='';$('wEnd').value='';showHint();
+    applyNext(nextOf(saved));   /* form otomatis lanjut ke ayat berikutnya */
+    renderLogs();renderHeader();toast(W.isToday?'Tilawah tersimpan ✓':'Tilawah tersimpan untuk '+fmtD(W.ts,1)+' ✓');
   }catch(e){toast('Gagal menyimpan, periksa koneksi lalu coba lagi')}
   finally{saving=false;btn.textContent='Simpan Tilawah';recalc()}
 };
 
-const when=t=>{const d=new Date(t),tm=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});return dayKey(t)===dayKey(Date.now())?'Hari ini, '+tm:d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+', '+tm};
+const when=t=>{const d=new Date(t),tm=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});return dayKey(t)===dayKey(Date.now())?'Hari ini, '+tm:fmtD(t)+', '+tm};
 function renderLast(){
   const l=DB.logs[0],el=$('lastCard');
   if(!l){el.innerHTML='<div class="lk" style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px">Bacaan terakhir</div><div class="empty" style="padding:10px 0 0">Belum ada bacaan tercatat. Isi form di bawah untuk memulai 🌙</div>';return}
@@ -394,7 +829,7 @@ function renderLast(){
   $('contBtn').onclick=()=>{applyNext(n);goTab('catat');$('c1').scrollIntoView({behavior:'smooth',block:'center'});toast('Form terisi dari '+SURAH_NAMES[n.s-1]+' '+n.a)};
 }
 function itemHtml(l,withDate){
-  const d=new Date(l.ts),tm=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),w=withDate?d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+' · ':'';
+  const d=new Date(l.ts),tm=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),w=withDate?fmtD(l.ts)+' · ':'';
   return`<div class="log"><div class="ic">${fmt(l.pages)}</div><div class="m"><b>${esc(rngText(l))}</b><span>${l.ayat} ayat · Juz ${l.j1===l.j2?l.j1:l.j1+'–'+l.j2} · ${w}${tm}${l.dur?' · '+l.dur+' mnt':''}</span></div><button class="x" data-del="${l.id}" aria-label="Hapus catatan">×</button></div>`;
 }
 async function delLog(id){
@@ -492,7 +927,7 @@ function recordSession(){
   const sec=Math.round(elapsed()/1000);if(sec<1)return;
   const min=Math.max(1,Math.round(sec/60));
   DB.pendingMin=min;savePrefs();resetState();
-  $('dur').value=min;showHint();recalc();goTab('catat');
+  $('dur').value=min;$('wDate').value=dayKey(Date.now());$('wStart').value='';$('wEnd').value='';showHint();recalc();goTab('catat');
   toast('Durasi '+min+' menit terisi di form ✓');
 }
 $('goBtn').onclick=toggleRun;
@@ -536,16 +971,143 @@ function streak(){
 }
 function renderHeader(){$('streakBadge').textContent='🔥 '+streak()+' hari'}
 let period='week';
-const PDAYS={day:1,week:7,month:30},PLBL={day:'Hari Ini',week:'Pekan Ini (7 Hari)',month:'Bulan Ini (30 Hari)'};
+/* ===== KALENDER MASEHI / HIJRIAH ===== */
+let CAL=lsGet('tilawah-cal.v1')==='h'?'h':'m',HIJRI_OK=true,HF=null;
+const HNAMES=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadan','Syawal','Zulkaidah','Zulhijah'];
+const HABBR=['Muh','Saf','R.Awl','R.Akh','J.Awl','J.Akh','Raj','Syb','Ram','Syw','Zkd','Zhj'];
+try{
+  HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+  const pp=HF.formatToParts(new Date());
+  if(!['year','month','day'].every(k=>pp.some(x=>x.type===k&&parseInt(x.value)>0)))throw new Error('x');
+}catch(e){HIJRI_OK=false;CAL='m'}
+let HADJ=Math.max(-2,Math.min(2,parseInt(lsGet('tilawah-hadj.v1'))||0));
+const hijCache={};
+function hij(t){
+  const k=dayKey(t);if(hijCache[k])return hijCache[k];
+  const p=HF.formatToParts(new Date(HADJ?addDays(t,HADJ):t)),g=n=>{const x=p.find(q=>q.type===n);return x?parseInt(x.value):0};
+  return hijCache[k]={y:g('year'),m:g('month'),d:g('day')};
+}
+const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const addDays=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);return d.getTime()};
+const parseYMD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]).getTime():NaN};
+/* tanggal Hijriah -> awal hari Masehi (ms); NaN bila di luar jangkauan kalender */
+function hStart(y,m){
+  const est=Date.UTC(622,6,19)+((y-1)*354.36708+(m-1)*29.530588)*864e5,e=new Date(est);
+  const t0=new Date(e.getUTCFullYear(),e.getUTCMonth(),e.getUTCDate(),12).getTime();
+  for(let off=-40;off<=40;off++){const t=addDays(t0,off),h=hij(t);if(h.y===y&&h.m===m&&h.d===1)return dayStart(t)}
+  return NaN;
+}
+function fromHijri(y,m,d){
+  const s=hStart(y,m);if(isNaN(s))return NaN;
+  let t=addDays(s,d-1);while(hij(t).m!==m)t=addDays(t,-1);
+  return t;
+}
+const hFull=t=>{const h=hij(t);return h.d+' '+HNAMES[h.m-1]+' '+h.y+' H'};
+const fmtD=(t,y)=>{
+  if(CAL==='h'&&HIJRI_OK){const h=hij(t);return h.d+' '+HNAMES[h.m-1]+(y?' '+h.y+' H':'')}
+  return new Date(t).toLocaleDateString('id-ID',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
+};
+const dnum=t=>CAL==='h'&&HIJRI_OK?hij(t).d:new Date(t).getDate();
+const monS=t=>CAL==='h'&&HIJRI_OK?HABBR[hij(t).m-1]:new Date(t).toLocaleDateString('id-ID',{month:'short'});
+const yrOf=t=>CAL==='h'&&HIJRI_OK?hij(t).y:new Date(t).getFullYear();
+
 const day0=(off=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-off);return d.getTime()};
 const sumP=a=>a.reduce((x,l)=>x+l.pages,0);
 const minTxt=m=>m>=60?`${Math.floor(m/60)} j ${m%60} m`:`${m} m`;
 const minHtml=m=>m>=60?`${Math.floor(m/60)}<small> j </small>${m%60}<small> m</small>`:`${m}<small> m</small>`;
-const fmtD=(t,y)=>new Date(t).toLocaleDateString('id-ID',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
-function periodStats(p){
-  const st=day0(PDAYS[p]-1),L=DB.logs.filter(l=>l.ts>=st),S=DB.sessions.filter(s=>s.ts>=st);
-  return{st,sesi:L.length,pages:sumP(L),ayat:L.reduce((a,l)=>a+l.ayat,0),min:Math.round(L.reduce((a,l)=>a+(l.dur||0),0)+S.reduce((a,s)=>a+s.sec,0)/60)};
+
+/* ===== PERIODE ===== */
+let CUS={from:dayKey(day0(6)),to:dayKey(day0(0))};
+try{const c=JSON.parse(lsGet('tilawah-cus.v1')||'null');if(c&&!isNaN(parseYMD(c.from))&&!isNaN(parseYMD(c.to)))CUS=c}catch(e){}
+function monthRange(t){
+  if(CAL==='h'&&HIJRI_OK){
+    const h=hij(t),st=addDays(dayStart(t),-(h.d-1));let n=0;
+    while(n<31&&hij(addDays(st,n)).m===h.m)n++;
+    return{from:st,to:addDays(st,n)};
+  }
+  const d=new Date(t);
+  return{from:new Date(d.getFullYear(),d.getMonth(),1).getTime(),to:new Date(d.getFullYear(),d.getMonth()+1,1).getTime()};
 }
+function periodRange(p){
+  const t0=day0(0);
+  if(p==='day')return{from:t0,to:addDays(t0,1)};
+  if(p==='week')return{from:addDays(t0,-6),to:addDays(t0,1)};
+  if(p==='month')return monthRange(Date.now());
+  let a=parseYMD(CUS.from),b=parseYMD(CUS.to);
+  if(isNaN(a)||isNaN(b)){a=addDays(t0,-6);b=t0}
+  if(b<a){const x=a;a=b;b=x}
+  return{from:a,to:addDays(b,1)};
+}
+function periodLabel(p){
+  if(p==='day')return'Hari Ini';
+  if(p==='week')return'Pekan Ini (7 Hari)';
+  if(p==='month'){
+    if(CAL==='h'&&HIJRI_OK){const h=hij(Date.now());return`Bulan Hijriah Ini (${HNAMES[h.m-1]} ${h.y} H)`}
+    return'Bulan Ini ('+new Date().toLocaleDateString('id-ID',{month:'long',year:'numeric'})+')';
+  }
+  return'Periode Tertentu';
+}
+function rangeText(R){
+  const last=addDays(R.to,-1);
+  if(dayStart(R.from)===dayStart(last))return fmtD(R.from,1);
+  return fmtD(R.from,yrOf(R.from)!==yrOf(last))+' – '+fmtD(last,1);
+}
+function periodStats(R){
+  const L=DB.logs.filter(l=>l.ts>=R.from&&l.ts<R.to);
+  return{sesi:L.length,pages:sumP(L),ayat:L.reduce((a,l)=>a+l.ayat,0),min:Math.round(L.reduce((a,l)=>a+(l.dur||0),0))};
+}
+/* kelompok batang grafik mengikuti panjang periode */
+function chartBins(R){
+  const n=Math.round((R.to-R.from)/864e5),bins=[];
+  if(n<=1){
+    for(let h=0;h<24;h++)bins.push({from:R.from+h*36e5,to:R.from+(h+1)*36e5,lab:h%3===0?String(h).padStart(2,'0'):'',days:1/24,hour:true});
+    return{bins,unit:'jam'};
+  }
+  if(n<=14){
+    for(let i=0;i<n;i++){const f=addDays(R.from,i);bins.push({from:f,to:addDays(f,1),lab:new Date(f).toLocaleDateString('id-ID',{weekday:'short'}),lab2:String(dnum(f)),days:1})}
+    return{bins,unit:'hari'};
+  }
+  if(n<=70){
+    for(let i=0;i<n;i+=7){const f=addDays(R.from,i),e=addDays(R.from,Math.min(n,i+7));bins.push({from:f,to:e,lab:String(dnum(f)),lab2:monS(f),days:Math.min(7,n-i)})}
+    return{bins,unit:'pekan'};
+  }
+  let f=R.from;
+  while(f<R.to){const mr=monthRange(f),e=Math.min(mr.to,R.to);bins.push({from:f,to:e,lab:monS(f),lab2:String(yrOf(f)),days:Math.max(1,Math.round((e-f)/864e5))});f=e}
+  return{bins,unit:'bulan'};
+}
+/* input periode tertentu: kolom tanggal (Masehi) atau pilihan tanggal-bulan-tahun (Hijriah) */
+function cusAlt(){
+  const e=$('cusAlt');if(!e)return;
+  const a=parseYMD(CUS.from),b=parseYMD(CUS.to);
+  if(isNaN(a)||isNaN(b)){e.textContent='';return}
+  const x=Math.min(a,b),y=Math.max(a,b),M=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+  e.textContent=CAL==='h'&&HIJRI_OK?'≈ '+M(x)+' – '+M(y):(HIJRI_OK?'≈ '+hFull(x)+' – '+hFull(y):'');
+}
+function renderCus(){
+  const box=$('cusBox');box.hidden=period!=='custom';if(box.hidden)return;
+  if(CAL==='h'&&HIJRI_OK){
+    const hy=hij(Date.now()).y;
+    const grp=(id,t)=>{
+      const h=hij(t),ys=new Set([hy-5,hy-4,hy-3,hy-2,hy-1,hy,hy+1,h.y]);
+      return`<div class="g3" id="${id}"><select aria-label="Tanggal">${[...Array(30)].map((_,i)=>`<option value="${i+1}"${h.d===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Bulan">${HNAMES.map((n,i)=>`<option value="${i+1}"${h.m===i+1?' selected':''}>${n}</option>`).join('')}</select><select aria-label="Tahun">${[...ys].sort((p,q)=>p-q).map(y=>`<option value="${y}"${h.y===y?' selected':''}>${y} H</option>`).join('')}</select></div>`;
+    };
+    box.innerHTML=`<label class="lbl">Dari tanggal (Hijriah)</label>${grp('cF',parseYMD(CUS.from))}<label class="lbl">Sampai tanggal (Hijriah)</label>${grp('cT',parseYMD(CUS.to))}<div class="note" id="cusAlt" style="margin:0"></div>`;
+  }else{
+    box.innerHTML=`<div class="row2" style="margin-top:0"><div><label class="lbl" for="cF">Dari tanggal</label><div class="dfield"><div class="dshow"></div><input type="date" id="cF" value="${CUS.from}"></div></div><div><label class="lbl" for="cT">Sampai tanggal</label><div class="dfield"><div class="dshow"></div><input type="date" id="cT" value="${CUS.to}"></div></div></div><div class="note" id="cusAlt" style="margin:0"></div>`;
+  }
+  cusAlt();syncDates();
+}
+$('cusBox').addEventListener('change',()=>{
+  let f,t;
+  if(CAL==='h'&&HIJRI_OK){
+    const rd=id=>{const s=$(id).querySelectorAll('select');return fromHijri(+s[2].value,+s[1].value,+s[0].value)};
+    f=rd('cF');t=rd('cT');
+  }else{f=parseYMD($('cF').value);t=parseYMD($('cT').value)}
+  if(isNaN(f)||isNaN(t))return;
+  CUS={from:dayKey(f),to:dayKey(t)};lsPut('tilawah-cus.v1',JSON.stringify(CUS));cusAlt();renderStats();
+});
+
+/* ===== TARGET KHATAM ===== */
 function khInfo(){
   const n=Math.max(1,Math.min(30,Math.round(+DB.kh.n)||1)),total=n*TOTAL_PAGES,daily=total/30;
   const st=new Date(DB.kh.start+'T00:00:00').getTime(),valid=!isNaN(st);
@@ -571,28 +1133,90 @@ function renderKh(){
 }
 function renderStats(){
   document.querySelectorAll('#pSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===period));
-  const P=periodStats(period),now=Date.now();
-  $('pLabel').textContent=`${PLBL[period]} · ${period==='day'?fmtD(now,1):fmtD(P.st)+' – '+fmtD(now,1)} · 🔥 Streak ${streak()} hari`;
+  document.querySelectorAll('#calSeg button').forEach(b=>b.classList.toggle('on',b.dataset.c===CAL));
+  $('pMonth').textContent=CAL==='h'&&HIJRI_OK?'Bulan Hijriah':'Bulan Ini';
+  $('calWrap').hidden=!HIJRI_OK;
+  const R=periodRange(period),P=periodStats(R);
+  $('pLabel').textContent=`${periodLabel(period)} · ${rangeText(R)} · 🔥 Streak ${streak()} hari`;
   $('statGrid').innerHTML=`<div class="stat"><div class="k">Total menit</div><div class="v g">${minHtml(P.min)}</div></div>
    <div class="stat"><div class="k">Total ayat</div><div class="v">${P.ayat.toLocaleString('id-ID')}</div></div>
    <div class="stat"><div class="k">Total halaman</div><div class="v">${fmt(P.pages)}</div></div>
    <div class="stat"><div class="k">Konversi juz</div><div class="v g">${fmt(P.pages/20)}<small> juz</small></div></div>`;
-  const daily=khInfo().daily,days=[];for(let i=6;i>=0;i--)days.push(day0(i));
-  const vals=days.map(d=>sumP(DB.logs.filter(l=>dayKey(l.ts)===dayKey(d)))),mx=Math.max(1,...vals);
-  $('chart').innerHTML=days.map((d,i)=>`<div class="${i===6?'t':''}${vals[i]>=daily?' hit':''}"><span>${vals[i]?fmt(vals[i]):''}</span><i style="height:${vals[i]/mx*80}%"></i><span>${new Date(d).toLocaleDateString('id-ID',{weekday:'short'})}</span></div>`).join('');
-  $('chartNote').textContent=`Batang emas = mencapai target harian khatam (${fmt(daily)} halaman).`;
+  const daily=khInfo().daily,CB=chartBins(R),now=Date.now();
+  const vals=CB.bins.map(b=>sumP(DB.logs.filter(l=>l.ts>=b.from&&l.ts<b.to))),mx=Math.max(1,...vals);
+  $('chart').className='chart'+(CB.bins.length>10?' dense':'');
+  $('chart').innerHTML=CB.bins.map((b,i)=>{
+    const cls=(now>=b.from&&now<b.to?'t':'')+(!b.hour&&vals[i]>=daily*b.days&&vals[i]>0?' hit':'');
+    return`<div class="${cls.trim()}"><span>${vals[i]?fmt(vals[i]):''}</span><i style="height:${vals[i]/mx*62}%"></i><span class="lb">${b.lab}</span>${b.lab2?`<span class="l2">${b.lab2}</span>`:''}</div>`;
+  }).join('');
+  $('chartTitle').textContent='Halaman per '+CB.unit;
+  $('chartSub').textContent='('+rangeText(R)+')';
+  $('chartNote').textContent=CB.unit==='jam'?'Halaman yang dibaca pada tiap jam hari ini.':`Batang emas = mencapai target khatam (${fmt(daily)} halaman/hari${CB.unit==='hari'?'':', dihitung sesuai jumlah hari pada tiap batang'}).`;
   if(document.activeElement!==$('khN'))$('khN').value=khInfo().n;
   $('khS').value=DB.kh.start;
+  const st=parseYMD(DB.kh.start);
+  $('khSAlt').textContent=!isNaN(st)&&HIJRI_OK?'≈ '+hFull(st):'';
+  $('khRam').hidden=!HIJRI_OK;
+  syncDates();
   renderKh();
 }
-$('pSeg').onclick=e=>{const b=e.target.closest('button');if(b){period=b.dataset.p;renderStats()}};
+$('pSeg').onclick=e=>{const b=e.target.closest('button');if(b){period=b.dataset.p;renderCus();renderStats()}};
+$('calSeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.c!==CAL){CAL=b.dataset.c;lsPut('tilawah-cal.v1',CAL);renderCus();renderStats();renderLogs()}};
 $('khN').addEventListener('input',()=>{const v=parseInt($('khN').value);if(v>=1&&v<=30){DB.kh.n=v;saveKh();renderStats()}});
 $('khS').addEventListener('change',()=>{if($('khS').value){DB.kh.start=$('khS').value;saveKh();renderStats()}});
+$('khRam').onclick=()=>{
+  if(!HIJRI_OK)return;
+  const h=hij(Date.now()),t=fromHijri(h.m<=9?h.y:h.y+1,9,1);
+  if(isNaN(t)){toast('Tanggal 1 Ramadan tidak dapat dihitung');return}
+  DB.kh.start=dayKey(t);saveKh();renderStats();toast('Mulai diatur ke 1 Ramadan ('+fmtD(t,1)+')');
+};
+
+
+/* ===== FORMAT TANGGAL dd-mmm-yyyy untuk kolom tanggal ===== */
+const MON3=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmtDMY=ymd=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||'');return m?`${m[3]}-${MON3[+m[2]-1]}-${m[1]}`:''};
+function syncDates(){
+  document.querySelectorAll('.dfield').forEach(f=>{
+    const i=f.querySelector('input'),t=f.querySelector('.dshow');
+    if(i&&t)t.textContent=fmtDMY(i.value)||'Pilih tanggal';
+  });
+}
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.matches&&e.target.matches('.dfield input'))syncDates()}));
+document.addEventListener('click',e=>{const i=e.target;if(i&&i.matches&&i.matches('.dfield input[type=date]')){try{i.showPicker()}catch(err){}}});
+
+/* ===== KOREKSI TANGGAL HIJRIAH (selisih -2..+2 hari, tersimpan per perangkat) ===== */
+function renderHijriHeader(){
+  const el=$('hijriDate');
+  if(HIJRI_OK)el.textContent=hFull(Date.now());
+  else{try{el.textContent=new Intl.DateTimeFormat('id-ID-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){el.textContent=new Date().toLocaleDateString('id-ID',{dateStyle:'long'})}}
+}
+function openHadj(){
+  if(!HIJRI_OK){toast('Kalender Hijriah tidak didukung browser ini');return}
+  const draw=()=>{
+    const now=Date.now();
+    $('shIn').innerHTML=`<h2>🌙 Koreksi Tanggal Hijriah</h2>
+    <p class="note" style="margin:0 0 12px">Hari ini ${new Date(now).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Tanggal Hijriah di aplikasi mengikuti kalender Umm al-Qura dan bisa berbeda 1–2 hari dengan penetapan pemerintah atau ormas setempat. Sesuaikan agar cocok.</p>
+    <div class="hadj"><button class="btn ghost sm" id="haM"${HADJ<=-2?' disabled':''}>− 1 hari</button><div class="hv">${hFull(now)}</div><button class="btn ghost sm" id="haP"${HADJ>=2?' disabled':''}>+ 1 hari</button></div>
+    <p class="note" style="text-align:center;margin:8px 0 14px">Koreksi: ${HADJ>0?'+':''}${HADJ} hari${HADJ?'':' (standar)'}</p>
+    <div class="acts"><button class="btn" id="haOk">Selesai</button><button class="btn ghost" id="haR"${HADJ?'':' disabled'}>Kembalikan ke standar</button></div>`;
+    on('haM',()=>set(HADJ-1));on('haP',()=>set(HADJ+1));on('haR',()=>set(0));on('haOk',hideSheet);
+  };
+  const set=v=>{
+    HADJ=Math.max(-2,Math.min(2,v));lsPut('tilawah-hadj.v1',String(HADJ));
+    Object.keys(hijCache).forEach(k=>delete hijCache[k]);
+    renderHijriHeader();renderCus();renderStats();renderLogs();recalc();draw();
+  };
+  draw();$('sheet').hidden=false;
+}
+$('hAdjBtn').onclick=openHadj;
+$('hijriDate').onclick=openHadj;
+$('hijriDate').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openHadj()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')renderHijriHeader()});
 
 /* --- Laporan WhatsApp --- */
 function buildReport(){
-  const P=periodStats(period),K=khInfo(),l=DB.logs[0],now=Date.now();
-  const L=['*Laporan Tilawah* 📖',`Periode: ${PLBL[period]} (${period==='day'?fmtD(now,1):fmtD(P.st)+' – '+fmtD(now,1)})`,'',
+  const R=periodRange(period),P=periodStats(R),K=khInfo(),l=DB.logs[0];
+  const L=['*Laporan Tilawah* 📖',`Periode: ${periodLabel(period)} (${rangeText(R)})`,'',
    `⏱ Waktu: ${minTxt(P.min)}`,`📜 Ayat: ${P.ayat.toLocaleString('id-ID')}`,`📄 Halaman: ${fmt(P.pages)} (≈ ${fmt(P.pages/20)} Juz)`,`🔥 Streak: ${streak()} hari`,'',
    `🌙 Target khatam ${K.n}x/30 hari: ${fmt(K.pct)}% (${fmt(K.done)}/${fmt(K.total)} halaman)`];
   if(l){const i=absId(l.s2,l.a2);L.push(`📍 Terakhir: ${SURAH_NAMES[l.s2-1]} ayat ${l.a2} (Juz ${juzOf(i)}, hal. ${pageOf(i)})`)}
@@ -613,28 +1237,6 @@ function cleanLog(l){
   const r=calcRange(l.s1|0,l.a1|0,l.s2|0,l.a2|0);if(r.err)return null;
   return{id:(typeof l.id==='number'&&isFinite(l.id))?l.id:l.ts,ts:l.ts,s1:r.s1,a1:r.a1,s2:r.s2,a2:r.a2,ayat:r.ayat,pages:r.pages,p1:r.p1,p2:r.p2,j1:r.j1,j2:r.j2,dur:Math.min(1440,Math.max(0,Math.round(+l.dur)||0))};
 }
-$('impBtn').onclick=()=>$('impFile').click();
-$('impFile').addEventListener('change',()=>{
-  const f=$('impFile').files[0];if(!f)return;
-  const fr=new FileReader();
-  fr.onload=async()=>{
-    let d,cleaned=[],skip=0;
-    try{
-      const o=JSON.parse(fr.result);d=o&&o.data?o.data:o;
-      if(!d||!Array.isArray(d.logs))throw new Error('format');
-      d.logs.forEach(x=>{const c=cleanLog(x);if(c)cleaned.push(c);else skip++});
-    }catch(e){toast('File backup tidak valid');$('impFile').value='';return}
-    try{
-      if(!ME)throw new Error('no user');
-      const add=await uploadLogs(cleaned);
-      if(d.kh&&+d.kh.n>=1&&/^\d{4}-\d{2}-\d{2}$/.test(d.kh.start||'')){DB.kh={n:Math.min(30,Math.round(+d.kh.n)),start:d.kh.start};saveKh()}
-      renderLogs();renderHeader();renderStats();
-      toast(`Import selesai: ${add} catatan baru${skip?`, ${skip} dilewati`:''}`);
-    }catch(e){toast('Gagal mengunggah backup ke cloud')}
-    $('impFile').value='';
-  };
-  fr.readAsText(f);
-});
 $('resetAll').onclick=async()=>{
   if(!ME)return;
   if(!confirm('Hapus SEMUA catatan tilawah akun "'+ME.username+'" dari cloud (berlaku di semua perangkat)? Tindakan ini tidak bisa dibatalkan. (Disarankan export backup dulu.)'))return;
@@ -648,22 +1250,120 @@ $('resetAll').onclick=async()=>{
 
 /* ===== CLOUD: Supabase, profil & sinkronisasi ===== */
 const gate=$('gate'),gin=$('gin');
-let PROFILES=[],rtChan=null,rtTimer=null,pollIv=null,refreshing=false,pendRefresh=false,khT=null,saving=false,busyN=0;
+let fotoCloud=true,PROFILES=[],rtChan=null,rtTimer=null,pollIv=null,refreshing=false,pendRefresh=false,khT=null,saving=false,busyN=0;
 
 /* indikator loading halus: bar tipis di atas layar + ikon di tombol akun */
-function busy(d){busyN=Math.max(0,busyN+d);$('ld').classList.toggle('on',busyN>0);$('syc').innerHTML=busyN>0?'<i class="sp sm"></i>':'☁️'}
+function busy(d){busyN=Math.max(0,busyN+d);$('ld').classList.toggle('on',busyN>0);paintSyc()}
 async function net(p){busy(1);try{return await p}finally{busy(-1)}}
 const errMsg=e=>e&&e.message?e.message:'Terjadi kesalahan';
 const isColErr=e=>!!e&&(e.code==='42703'||e.code==='PGRST204'||/column/i.test(e.message||''));
 const lk=l=>[l.ts,l.s1,l.a1,l.s2,l.a2].join('|');
 const getKey=()=>(SUPABASE_ANON_KEY||lsGet(LS_KEY)||'').trim();
+/* ===== DUAL-MODE OTOMATIS: Cloud (REST Supabase murni) atau Preview Lokal =====
+   Cloud   : fetch() ke REST API Supabase (header plain object), data lintas perangkat.
+   Lokal   : dipakai otomatis di sandbox/preview Claude bila jaringan diblokir; data hanya di memori/localStorage. */
+let MODE='cloud';
+const inFrame=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+const sandboxy=inFrame||!/^https?:$/.test(location.protocol)||/claude|anthropic/i.test(location.hostname||'')||location.origin==='null';
+const sess=()=>MODE==='local'?SESS+'.local':SESS;
+async function probe(){
+  let tm=null;
+  try{
+    const ac=typeof AbortController!=='undefined'?new AbortController():null;
+    if(ac)tm=setTimeout(()=>ac.abort(),4500);
+    const k=getKey();
+    await fetch(SUPABASE_URL+'/rest/v1/users?select=id&limit=1',{method:'GET',headers:{'apikey':k,'Authorization':'Bearer '+k},signal:ac?ac.signal:undefined});
+    return true;   /* ada respons HTTP apa pun = jaringan tidak diblokir */
+  }catch(e){return false}
+  finally{clearTimeout(tm)}
+}
+/* builder gaya query bersama: select/insert/update/delete/eq/order/range/single/maybeSingle */
+function makeBuilder(t,exec){
+  const q={m:'GET',cols:'*',f:[],ord:null,lim:null,off:null,body:null,one:null};
+  const b={
+    select(c){q.cols=c||'*';return b},
+    insert(p){q.m='POST';q.body=p;return b},
+    update(p){q.m='PATCH';q.body=p;return b},
+    delete(){q.m='DELETE';return b},
+    eq(k,v){q.f.push([k,String(v)]);return b},
+    order(c,o){q.ord={c,asc:!(o&&o.ascending===false)};return b},
+    range(a,z){q.off=a;q.lim=z-a+1;return b},
+    single(){q.one='s';return b},
+    maybeSingle(){q.one='m';return b},
+    async run(){
+      let r;try{r=await exec(t,q)}catch(e){r={data:null,error:{message:(e&&e.message)||'Gagal terhubung ke server'}}}
+      if(r.error)return{data:null,error:r.error};
+      let data=r.data;
+      if(q.one){
+        if(data&&data.length)data=data[0];
+        else if(q.one==='s')return{data:null,error:{code:'PGRST116',message:'Data tidak ditemukan'}};
+        else data=null;
+      }
+      return{data,error:null};
+    },
+    then(res,rej){return b.run().then(res,rej)}
+  };
+  return b;
+}
+/* --- Mode Cloud: REST murni (fetch, tanpa SDK) --- */
+function makeRest(key){
+  const enc=encodeURIComponent;
+  const exec=async(t,q)=>{
+    const ps=['select='+enc(q.cols)].concat(q.f.map(([k,v])=>enc(k)+'=eq.'+enc(v)));
+    if(q.ord)ps.push('order='+enc(q.ord.c)+'.'+(q.ord.asc?'asc':'desc'));
+    if(q.lim!=null){ps.push('limit='+q.lim);ps.push('offset='+q.off)}
+    const opt={method:q.m,headers:{'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json','Prefer':'return=representation'}};
+    if(q.body!=null)opt.body=JSON.stringify(q.body);
+    const r=await fetch(SUPABASE_URL+'/rest/v1/'+t+'?'+ps.join('&'),opt);
+    const txt=await r.text();let js=null;
+    if(txt){try{js=JSON.parse(txt)}catch(e){js=null}}
+    if(!r.ok)return{data:null,error:{code:(js&&js.code)||String(r.status),message:(js&&(js.message||js.error_description||js.hint))||('HTTP '+r.status)}};
+    return{data:Array.isArray(js)?js:(js?[js]:[]),error:null};
+  };
+  return{from:t=>makeBuilder(t,exec)};
+}
+/* --- Mode Preview Lokal: tabel tiruan di memori + localStorage (bila tersedia) --- */
+const LDB_KEY='tilawah-local-db.v1';
+function makeLocal(){
+  const uid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+  const seedUser=n=>({id:uid(),username:n,pin:null,foto:null,target_khatam:1,mulai_ramadhan:dayKey(Date.now()),created_at:new Date().toISOString()});
+  let d=null;try{d=JSON.parse(lsGet(LDB_KEY)||'null')}catch(e){}
+  if(!d||!Array.isArray(d.users)||!Array.isArray(d.tilawah_logs))d={users:[seedUser('Zaki'),seedUser('Aafiyah')],tilawah_logs:[]};
+  const persist=()=>lsPut(LDB_KEY,JSON.stringify(d));persist();
+  const cp=r=>Object.assign({},r);
+  const exec=async(t,q)=>{
+    if(!d[t])return{data:null,error:{code:'42P01',message:'Tabel tidak ditemukan'}};
+    const m=r=>q.f.every(([k,v])=>String(r[k])===v);let data;
+    if(q.m==='GET'){
+      data=d[t].filter(m);
+      if(q.ord){const c=q.ord.c,asc=q.ord.asc;data=data.slice().sort((a,b)=>{const x=a[c],y=b[c],r=x<y?-1:x>y?1:0;return asc?r:-r})}
+      if(q.lim!=null)data=data.slice(q.off,q.off+q.lim);
+      data=data.map(cp);
+    }else if(q.m==='POST'){
+      const a=[].concat(q.body);
+      if(t==='users'&&a.some(r=>d.users.some(u=>String(u.username).toLowerCase()===String(r.username).toLowerCase())))return{data:null,error:{code:'23505',message:'Nama sudah dipakai'}};
+      const add=a.map(r=>Object.assign({id:uid(),created_at:new Date().toISOString()},t==='users'?{pin:null,foto:null,target_khatam:1,mulai_ramadhan:null}:{},r));
+      d[t].push(...add);persist();data=add.map(cp);
+    }else if(q.m==='PATCH'){
+      if(t==='users'&&q.body&&q.body.username&&d.users.some(u=>String(u.username).toLowerCase()===String(q.body.username).toLowerCase()&&!m(u)))return{data:null,error:{code:'23505',message:'Nama sudah dipakai'}};
+      const hit=d[t].filter(m);hit.forEach(r=>Object.assign(r,q.body));persist();data=hit.map(cp);
+    }else{
+      const hit=d[t].filter(m);d[t]=d[t].filter(r=>!m(r));
+      if(t==='users')d.tilawah_logs=d.tilawah_logs.filter(l=>!hit.some(u=>u.id===l.user_id));
+      persist();data=hit.map(cp);
+    }
+    return{data,error:null};
+  };
+  return{from:t=>makeBuilder(t,exec)};
+}
 function initClient(){
   if(sb)return true;
-  const k=getKey();if(!k||!window.supabase)return false;
-  sb=window.supabase.createClient(SUPABASE_URL,k,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  if(MODE==='local'){sb=makeLocal();return true}
+  const k=getKey();if(!k)return false;
+  sb=makeRest(k);
   return true;
 }
-function renderAcct(){$('acctName').textContent=ME?ME.username:'Pilih profil'}
+function renderAcct(){$('acctName').textContent=ME?ME.username:'Pilih profil';paintSyc()}
 
 /* --- pemetaan baris tabel <-> catatan aplikasi --- */
 function rowToLog(r){
@@ -704,15 +1404,10 @@ async function refresh(quiet){
   }catch(e){if(!quiet)toast('Tidak dapat menyinkronkan data, menampilkan data tersimpan')}
   finally{refreshing=false;if(pendRefresh){pendRefresh=false;refresh(true)}}
 }
-/* sinkron real-time antar perangkat: Realtime Supabase + cadangan polling + refresh saat kembali ke aplikasi */
-function unsub(){clearTimeout(rtTimer);if(rtChan&&sb){try{sb.removeChannel(rtChan)}catch(e){}}rtChan=null}
-function subscribe(){
-  unsub();
-  try{
-    rtChan=sb.channel('tl-'+ME.id+'-'+Date.now()).on('postgres_changes',{event:'*',schema:'public',table:T_LOGS},()=>{clearTimeout(rtTimer);rtTimer=setTimeout(()=>refresh(true),350)}).subscribe();
-  }catch(e){rtChan=null}
-}
-function startPoll(){clearInterval(pollIv);pollIv=setInterval(()=>{if(document.visibilityState==='visible'&&ME&&gate.hidden)refresh(true)},60000)}
+/* sinkron antar perangkat: polling tiap 20 detik + refresh saat kembali ke aplikasi / online */
+function unsub(){clearTimeout(rtTimer)}
+function subscribe(){}   /* tanpa SDK tidak ada WebSocket realtime; sinkron lewat polling berkala di bawah */
+function startPoll(){clearInterval(pollIv);pollIv=setInterval(()=>{if(document.visibilityState==='visible'&&ME&&gate.hidden)refresh(true)},20000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ME&&gate.hidden)refresh(true)});
 window.addEventListener('online',()=>{if(ME&&gate.hidden)refresh(true)});
 
@@ -775,7 +1470,7 @@ function viewSetup(msg){
     if(/^https?:/i.test(k)){m.textContent='Itu URL, bukan key. Key diawali "eyJ" atau "sb_publishable_".';return}
     if(k.length<20){m.textContent='Key terlihat terlalu pendek.';return}
     lsPut(LS_KEY,k);unsub();sb=null;
-    if(!initClient()){m.textContent='Pustaka Supabase belum termuat. Muat ulang halaman.';return}
+    initClient();
     await showProfiles();
   });
   on('kBack',()=>gateHide());
@@ -784,7 +1479,9 @@ async function showProfiles(){
   if(!initClient()){viewSetup();return}
   viewLoading('Memuat profil…');
   try{
-    const {data,error}=await net(sb.from(T_USERS).select('id,username,pin').order('username',{ascending:true}));
+    let r=await net(sb.from(T_USERS).select('id,username,pin,foto').order('username',{ascending:true}));
+    if(r.error&&isColErr(r.error)){fotoCloud=false;r=await net(sb.from(T_USERS).select('id,username,pin').order('username',{ascending:true}))}
+    const {data,error}=r;
     if(error)throw error;
     PROFILES=data||[];viewProfiles();
   }catch(e){
@@ -797,10 +1494,10 @@ async function showProfiles(){
 }
 function viewProfiles(){
   gateShow(gHead('Siapa yang membaca hari ini?')+
-    (PROFILES.length?PROFILES.map((u,i)=>`<button class="prof${ME&&ME.id===u.id?' cur':''}" data-i="${i}"><div class="av">${esc(String(u.username||'?').trim().charAt(0).toUpperCase())}</div><b>${esc(u.username)}</b><em>${hasPin(u)?'🔒 PIN':(ME&&ME.id===u.id?'Aktif':'')}</em></button>`).join(''):'<div class="empty">Belum ada profil. Buat profil pertama Anda 🌙</div>')+
-    `<button class="btn gold" id="gNew" style="margin-top:6px">+ Buat Profil Baru</button>`+(ME?`<button class="btn ghost" id="gCancel" style="margin-top:10px">Batal</button>`:''));
+    (PROFILES.length?PROFILES.map((u,i)=>`<button class="prof${ME&&ME.id===u.id?' cur':''}" data-i="${i}"><div class="av">${avInner(u)}</div><b>${esc(u.username)}</b><em>${hasPin(u)?'🔒 PIN':(ME&&ME.id===u.id?'Aktif':'')}</em></button>`).join(''):'<div class="empty">Belum ada profil. Buat profil pertama Anda 🌙</div>')+
+    `<button class="btn gold" id="gNew" style="margin-top:6px">+ Buat Profil Baru</button>`+(ME?`<button class="btn ghost" id="gEdit" style="margin-top:10px">✏️ Edit Profil Saya</button><button class="btn ghost" id="gCancel" style="margin-top:10px">Batal</button>`:''));
   gin.querySelectorAll('.prof').forEach(b=>b.onclick=()=>pickProfile(PROFILES[+b.dataset.i]));
-  on('gNew',()=>viewCreate());on('gCancel',gateHide);
+  on('gNew',()=>viewCreate());on('gEdit',viewEdit);on('gCancel',gateHide);
 }
 function pickProfile(u){
   if(ME&&ME.id===u.id){gateHide();refresh(true);return}
@@ -862,47 +1559,165 @@ async function enterUser(u,restore){
     if(restore&&lsGet('tilawah-cache.'+u.id)){row={id:u.id,username:u.username};offline=true}
     else{viewError('Tidak dapat terhubung ke server: '+errMsg(e),[{label:'Coba lagi',fn:()=>enterUser(u,restore)},{label:'Pilih profil lain',fn:showProfiles,cls:'ghost'}]);return}
   }
-  if(!row){teardown();ME=null;lsDel(SESS);DB=newDB();renderAcct();renderLogs();renderHeader();toast('Profil tidak ditemukan');await showProfiles();return}
+  if(!row){teardown();ME=null;lsDel(sess());DB=newDB();renderAcct();renderLogs();renderHeader();toast('Profil tidak ditemukan');await showProfiles();return}
   const changed=!ME||ME.id!==row.id;
   teardown();
-  ME={id:row.id,username:row.username};lsPut(SESS,JSON.stringify(ME));
+  ME={id:row.id,username:row.username,foto:row.foto||null,pin:row.pin};lsPut(sess(),JSON.stringify({id:ME.id,username:ME.username}));
   khCloud=!offline&&('target_khatam' in row)&&('mulai_ramadhan' in row);
+  fotoCloud=offline?fotoCloud:('foto' in row);
   DB=newDB();loadPrefs();
   if(khCloud&&+row.target_khatam>=1&&/^\d{4}-\d{2}-\d{2}/.test(row.mulai_ramadhan||''))DB.kh={n:Math.min(30,Math.round(+row.target_khatam)),start:String(row.mulai_ramadhan).slice(0,10)};
   DB.logs=readCache();
-  if(changed){C1.set(1);$('a1').value=1;C2.set(1);$('a2').value=SURAH_AYAT[0]}
+  if(changed){C1.set(1);$('a1').value=1;C2.set(1);$('a2').value=SURAH_AYAT[0];$('wDate').value=dayKey(Date.now());$('wStart').value='';$('wEnd').value=''}
   $('dur').value=DB.pendingMin||'';showHint();recalc();renderLogs();renderHeader();renderAcct();if(curTab==='stat')renderStats();
   gateHide();
   if(offline){toast('Offline: menampilkan data tersimpan');return}
   subscribe();startPoll();
   await refresh();
-  await legacyCheck();
+  if(MODE==='cloud')await legacyCheck();
 }
-$('acctBtn').onclick=()=>{if(!getKey())viewSetup();else showProfiles()};
+/* ===== EDIT PROFIL: nama, PIN, foto ===== */
+const photoOf=u=>{const f=u&&(u.foto||lsGet('tilawah-photo.'+u.id));return(typeof f==='string'&&/^data:image\//.test(f))?f:''};
+const avInner=u=>{const f=photoOf(u);return f?`<img src="${esc(f)}" alt="">`:esc(String((u&&u.username)||'?').trim().charAt(0).toUpperCase())};
+function paintSyc(){$('syc').innerHTML=busyN>0?'<i class="sp sm"></i>':(ME?`<span class="avx s">${avInner(ME)}</span>`:'☁️')}
+function readPhoto(file){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onerror=()=>rej(new Error('Gagal membaca file'));
+    fr.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>rej(new Error('File bukan gambar yang valid'));
+      img.onload=()=>{
+        const S=192,c=document.createElement('canvas');c.width=c.height=S;
+        const x=c.getContext('2d'),m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
+        x.fillStyle='#fff';x.fillRect(0,0,S,S);x.drawImage(img,sx,sy,m,m,0,0,S,S);
+        res(c.toDataURL('image/jpeg',.82));
+      };
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function viewEdit(){
+  if(!ME)return;
+  let photo='keep',rmPin=false;const pinOn=hasPin(ME),hadPhoto=!!photoOf(ME);
+  gateShow(gHead('Edit profil')+`<div class="card">
+    <div class="photo-row"><div class="avx xl" id="edAv">${avInner(ME)}</div>
+      <div class="phb"><button class="btn ghost sm" id="edPick" type="button">📷 ${hadPhoto?'Ganti Foto':'Pilih Foto'}</button><button class="btn ghost sm" id="edDel" type="button"${hadPhoto?'':' hidden'}>Hapus Foto</button></div></div>
+    <input type="file" id="edFile" accept="image/*" hidden>
+    <label class="lbl" for="edName">Nama panggilan</label>
+    <input type="text" id="edName" maxlength="20" autocomplete="off" value="${esc(ME.username)}">
+    <div style="height:14px"></div>
+    ${pinOn?`<label class="lbl" for="edCur">PIN saat ini</label><input type="password" id="edCur" class="pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="PIN saat ini"><div style="height:14px"></div>`:''}
+    <label class="lbl" for="edPin">${pinOn?'PIN baru (4 digit)':'Pasang PIN (4 digit, opsional)'}</label>
+    <input type="password" id="edPin" class="pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="PIN baru">
+    ${pinOn?`<button class="btn ghost sm" id="edRm" type="button" style="margin-top:10px">Hapus PIN (masuk tanpa PIN)</button>`:''}
+    <p class="note">${pinOn?'PIN saat ini diperlukan untuk mengganti atau menghapus PIN. Kosongkan PIN baru jika tidak ingin mengubahnya.':'Kosongkan jika ingin tetap masuk hanya dengan mengetuk nama.'}</p>
+    <div class="gmsg" id="edMsg"></div></div>
+    <button class="btn" id="edOk">Simpan Perubahan</button><button class="btn ghost" id="edBack" style="margin-top:10px">Batal</button>`);
+  const m=$('edMsg');
+  const digits=id=>{const e=$(id);if(e)e.addEventListener('input',()=>{e.value=e.value.replace(/\D/g,'').slice(0,4)})};
+  digits('edPin');digits('edCur');
+  on('edPick',()=>$('edFile').click());
+  $('edFile').onchange=async()=>{
+    const f=$('edFile').files[0];if(!f)return;
+    try{photo=await readPhoto(f);$('edAv').innerHTML=`<img src="${photo}" alt="">`;$('edDel').hidden=false;m.textContent=''}
+    catch(e){m.textContent=errMsg(e)}
+    $('edFile').value='';
+  };
+  on('edDel',()=>{photo=null;$('edAv').textContent=($('edName').value.trim()||ME.username).charAt(0).toUpperCase();$('edDel').hidden=true});
+  on('edRm',()=>{
+    rmPin=!rmPin;$('edRm').textContent=rmPin?'✓ PIN akan dihapus (ketuk untuk batal)':'Hapus PIN (masuk tanpa PIN)';
+    $('edPin').disabled=rmPin;if(rmPin)$('edPin').value='';
+  });
+  on('edBack',viewProfiles);
+  on('edOk',async()=>{
+    const name=$('edName').value.trim().replace(/\s+/g,' '),np=$('edPin').value.trim(),cp=pinOn?$('edCur').value.trim():'',btn=$('edOk');
+    if(name.length<2){m.textContent='Nama panggilan minimal 2 karakter';return}
+    if(np&&!/^\d{4}$/.test(np)){m.textContent='PIN baru harus 4 digit angka';return}
+    if(pinOn&&(np||rmPin)&&cp!==String(ME.pin)){m.textContent='PIN saat ini salah';return}
+    if(name.toLowerCase()!==ME.username.toLowerCase()&&PROFILES.some(u=>u.id!==ME.id&&String(u.username).toLowerCase()===name.toLowerCase())){m.textContent='Nama itu sudah dipakai, pilih nama lain';return}
+    const payload={},fotoChanged=photo!=='keep';
+    if(name!==ME.username)payload.username=name;
+    if(rmPin)payload.pin=null;else if(np)payload.pin=np;
+    if(fotoChanged&&fotoCloud)payload.foto=photo;
+    btn.disabled=true;btn.innerHTML='<i class="sp sm" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></i> Menyimpan…';m.textContent='';
+    const run=()=>net(sb.from(T_USERS).update(payload).eq('id',ME.id));
+    try{
+      if(Object.keys(payload).length){
+        let r=await run();
+        if(r.error&&isColErr(r.error)&&'foto' in payload){fotoCloud=false;delete payload.foto;r=Object.keys(payload).length?await run():{error:null}}
+        if(r.error)throw r.error;
+      }
+      if(fotoChanged){
+        if(fotoCloud)lsDel('tilawah-photo.'+ME.id);
+        else if(photo)lsPut('tilawah-photo.'+ME.id,photo);else lsDel('tilawah-photo.'+ME.id);
+        ME.foto=photo;
+      }
+      ME.username=name;if('pin' in payload)ME.pin=payload.pin;
+      lsPut(sess(),JSON.stringify({id:ME.id,username:ME.username}));
+      const pr=PROFILES.find(u=>u.id===ME.id);if(pr){pr.username=ME.username;pr.pin=ME.pin;pr.foto=ME.foto||null}
+      renderAcct();gateHide();toast('Profil diperbarui ✓');
+    }catch(e){
+      btn.disabled=false;btn.textContent='Simpan Perubahan';
+      m.textContent=(e&&e.code==='23505')?'Nama itu sudah dipakai, pilih nama lain':'Gagal menyimpan: '+errMsg(e);
+    }
+  });
+}
+
+$('acctBtn').onclick=()=>{if(MODE==='cloud'&&!getKey())viewSetup();else showProfiles()};
 
 async function boot(){
-  if(!window.supabase){viewError('Pustaka Supabase gagal dimuat. Periksa koneksi internet lalu coba lagi.',[{label:'Muat ulang',fn:()=>location.reload()}]);return}
-  if(!getKey()){viewSetup();return}
+  viewLoading('Menyambungkan…');
+  /* Deteksi lingkungan: di sandbox/preview yang memblokir jaringan, otomatis pakai Mode Preview Lokal */
+  MODE=(sandboxy&&!(await probe()))?'local':'cloud';
+  $('modeBadge').hidden=MODE!=='local';
+  if(MODE==='cloud'&&!getKey()){viewSetup();return}
   initClient();
-  let s=null;try{s=JSON.parse(lsGet(SESS)||'null')}catch(e){}
+  let s=null;try{s=JSON.parse(lsGet(sess())||'null')}catch(e){}
   if(s&&s.id){await enterUser({id:s.id,username:s.username},true);return}
   await showProfiles();
 }
 
-/* --- Export / Import JSON (data akun aktif) --- */
-$('expBtn').onclick=()=>{
-  const payload={app:'tilawah-tracking',version:2,user:ME?ME.username:'',exportedAt:new Date().toISOString(),data:DB};
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
-  a.download='tilawah-backup-'+(ME?ME.username.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'-':'')+dayKey(Date.now())+'.json';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Backup diunduh ✓');
+/* ===== PASANG DI LAYAR UTAMA & BAGIKAN APLIKASI ===== */
+/* Opsional: isi dengan tautan live aplikasi (mis. https://zakizagena.github.io/nama-repo/) agar tombol Bagikan juga berfungsi dari pratinjau. */
+const APP_URL='';
+const appUrl=()=>APP_URL||(sandboxy?'':location.href.split('#')[0].split('?')[0]);
+function showSheet(h){$('shIn').innerHTML=h;$('sheet').hidden=false}
+function hideSheet(){$('sheet').hidden=true}
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')hideSheet()});
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;toast('Aplikasi berhasil dipasang ✓')});
+const isStandalone=()=>{try{return(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){return false}};
+$('instBtn').onclick=async()=>{
+  if(isStandalone()){toast('Aplikasi sudah terpasang di perangkat ini ✓');return}
+  if(deferredPrompt){const p=deferredPrompt;deferredPrompt=null;try{await p.prompt();await p.userChoice}catch(e){}return}
+  const UA=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(UA);
+  let steps;
+  if(ios)steps=['Buka tautan aplikasi ini di <b>Safari</b>.','Ketuk tombol <b>Bagikan</b> (ikon kotak dengan panah ke atas).','Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.'];
+  else if(and)steps=['Buka tautan aplikasi ini di <b>Chrome</b>.','Ketuk menu <b>⋮</b> di pojok kanan atas.','Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.'];
+  else steps=['Buka tautan aplikasi ini di <b>Chrome</b> atau <b>Edge</b>.','Klik ikon <b>Instal</b> di ujung kanan bilah alamat, atau buka menu <b>⋮</b> lalu pilih <b>Instal Tilawah Tracking</b>.','Di Safari (Mac): menu <b>File → Tambahkan ke Dock</b>.'];
+  showSheet(`<h2>📲 Pasang di Layar Utama</h2>${sandboxy?'<p class="note" style="margin:0 0 8px">Fitur ini bekerja saat aplikasi dibuka langsung lewat tautan webnya, bukan dari pratinjau.</p>':''}<ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol><button class="btn ghost" id="shClose">Tutup</button>`);
+  on('shClose',hideSheet);
+};
+$('shareBtn').onclick=async()=>{
+  const url=appUrl(),text="Assalamu'alaikum, yuk catat tilawah Al-Qur'an bersama di aplikasi Tilawah Tracking:";
+  if(!url){toast('Buka aplikasi lewat tautan webnya untuk membagikan');return}
+  if(navigator.share){try{await navigator.share({title:'Tilawah Tracking',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  showSheet(`<h2>🔗 Bagikan Aplikasi</h2><p class="note" style="margin:0 0 12px;word-break:break-all">${esc(url)}</p><div class="acts"><button class="btn" id="shCopy">Salin Tautan</button><button class="btn wa" id="shWa">Kirim via WhatsApp</button><button class="btn ghost" id="shClose">Tutup</button></div>`);
+  on('shCopy',async()=>{await copyText(url);hideSheet()});
+  on('shWa',()=>{window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener');hideSheet()});
+  on('shClose',hideSheet);
 };
 
 /* ===== PWA: manifest.json + service worker (opsional, jika sw.js tersedia) ===== */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 /* ===== INIT ===== */
-try{$('hijriDate').textContent=new Intl.DateTimeFormat('id-ID-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){$('hijriDate').textContent=new Date().toLocaleDateString('id-ID',{dateStyle:'long'})}
-showHint();recalc();renderLogs();renderHeader();renderAcct();setMode('sw');
+renderHijriHeader();
+const START_TAB='catat';   /* ganti ke 'timer' bila ingin aplikasi langsung terbuka di tab Timer */
+$('wDate').value=dayKey(Date.now());showHint();recalc();renderLogs();renderHeader();renderAcct();renderCus();setMode('cd');if(START_TAB!=='catat')goTab(START_TAB);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); /* minta browser menyimpan data secara permanen */
 boot();
 </script>

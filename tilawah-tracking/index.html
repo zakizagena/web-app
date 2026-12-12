@@ -50,6 +50,9 @@ select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--gr
 .log:first-of-type{border-top:0}
 .log .ic{width:40px;height:40px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
 .log .m{flex:1;min-width:0}.log .m b{display:block;font-size:14px}.log .m span{color:var(--muted);font-size:12px}
+.totop[hidden]{display:none}
+.totop{position:fixed;right:16px;bottom:88px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,#059669,#0F766E 55%,#4338CA);box-shadow:0 8px 20px rgba(6,95,70,.4)}
+.totop svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .latebtn{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:18px;cursor:pointer;text-align:left;font:inherit;color:#fff;background:linear-gradient(135deg,#B45309,#EA580C 55%,#BE185D);box-shadow:0 10px 22px rgba(234,88,12,.32)}
 .latebtn .lbi{font-size:28px}.latebtn .lbt{flex:1;display:flex;flex-direction:column;gap:2px}.latebtn b{font-size:15px}.latebtn small{opacity:.9;font-size:12px}.latebtn .lbg{font-size:26px;opacity:.9}
 .hscroll{max-height:268px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:#10B981 #E7F5EE}
@@ -988,6 +991,7 @@ body.popOn{overflow:hidden}
   <footer class="appfoot">Tilawah Tracking by @ANZ Family</footer>
 </div>
 
+<button type="button" class="totop" hidden id="toTop" aria-label="Kembali ke awal halaman" title="Ke awal halaman"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <nav class="bottom" aria-label="Navigasi utama"><div class="in">
   <button class="on" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</button>
   
@@ -1099,6 +1103,7 @@ function goTab(v){
   document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.toggle('on',x.dataset.v===(v==='late'?'catat':v)&&((v!=='catat'&&v!=='late')||(x.dataset.n||'update')===catNav)));
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   if(v==='stat'){renderStats();renderHome()}if(v==='home')renderHome();paint();window.scrollTo({top:0});
+  if(typeof _tt==='function')_tt();
 }
 document.querySelectorAll('nav.bottom button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='catat')catNav=b.dataset.n||'update';goTab(b.dataset.v)});
 
@@ -1239,6 +1244,9 @@ async function doSave(late){
 }
 $('saveBtn').onclick=()=>doSave(false);
 $('saveLate').onclick=()=>confirmLate();
+const _tt=()=>{$('toTop').hidden=curTab==='home'||document.body.classList.contains('gateOn')};
+new MutationObserver(_tt).observe(document.body,{attributes:true,attributeFilter:['class']});_tt();
+$('toTop').onclick=()=>{const t=document.querySelector('.wrap')||document.body;try{t.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};
 function confirmLate(){
   recalc();const W=getWhen(true);
   if(!curLate||W.err||!ME)return;

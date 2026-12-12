@@ -50,6 +50,12 @@ select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--gr
 .log:first-of-type{border-top:0}
 .log .ic{width:40px;height:40px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
 .log .m{flex:1;min-width:0}.log .m b{display:block;font-size:14px}.log .m span{color:var(--muted);font-size:12px}
+.latebtn{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:18px;cursor:pointer;text-align:left;font:inherit;color:#fff;background:linear-gradient(135deg,#B45309,#EA580C 55%,#BE185D);box-shadow:0 10px 22px rgba(234,88,12,.32)}
+.latebtn .lbi{font-size:28px}.latebtn .lbt{flex:1;display:flex;flex-direction:column;gap:2px}.latebtn b{font-size:15px}.latebtn small{opacity:.9;font-size:12px}.latebtn .lbg{font-size:26px;opacity:.9}
+.hscroll{max-height:268px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:#10B981 #E7F5EE}
+.hscroll::-webkit-scrollbar{width:7px}.hscroll::-webkit-scrollbar-track{background:#E7F5EE;border-radius:8px}.hscroll::-webkit-scrollbar-thumb{background:#10B981;border-radius:8px}
+.log .ic.dt{width:66px;height:auto;min-height:40px;padding:6px 4px;font-size:11px;line-height:1.2;text-align:center;border-radius:10px}
+.log .m b{font-size:13.5px;line-height:1.3}
 .ed{background:none;border:0;color:var(--gold);font-size:17px;padding:6px;cursor:pointer}
 .x{background:none;border:0;color:var(--muted);font-size:20px;padding:6px;cursor:pointer}
 .empty{color:var(--muted);text-align:center;padding:18px 0;font-size:13px}
@@ -538,21 +544,33 @@ body.popOn{overflow:hidden}
       <button class="btn gold savebig" id="saveBtn" style="margin:2px 0 12px">Simpan Catatan Tilawah</button>
       <div class="card result" id="result" aria-live="polite" style="margin-bottom:0"></div>
     </div>
-    <div class="card blk late2">
-      <div class="bh"><b>🕰️ Update Tilawah yang Terlewat</b><small>Isi hanya jika lupa mencatat</small></div>
-      <p class="linfo">Bagian ini hanya diisi kalau Anda lupa melakukan update atau mencatat tilawah Anda sebelumnya, supaya realisasi tilawah Anda tidak terlewatkan. Surah dan ayat diambil dari bagian ① dan ② di atas.</p>
-      <label class="lbl" for="wDate">Tanggal Tilawah</label>
-      <div class="dfield"><div class="dshow"></div><input type="date" id="wDate" aria-label="Tanggal Tilawah"></div>
-      <div class="row2"><div><label class="lbl" for="wStart">Jam Tilawah</label><input type="time" id="wStart"></div><div><label class="lbl" for="wEst">Estimasi Durasi Tilawah (menit)</label><input type="number" id="wEst" inputmode="numeric" min="0" max="1440" placeholder="menit"></div></div>
-      <input type="time" id="wEnd" hidden>
-      <div class="whint" id="whenHint"></div>
-      <button class="btn gold savebig" id="saveLate" style="margin-top:10px">Simpan Catatan Terlewat</button>
-    </div>
-    <div class="card">
+    <button class="latebtn" data-go="late" type="button"><span class="lbi">🕰️</span><span class="lbt"><b>Update Tilawah yang Terlewat</b><small>Isi hanya jika lupa mencatat</small></span><span class="lbg">›</span></button>
+    <div class="card hist">
       <h2>Riwayat hari ini</h2>
       <div class="sum" id="todaySum"></div>
-      <div id="logList"></div>
-      <details id="oldWrap" hidden><summary>Riwayat sebelumnya (<span id="oldCount">0</span>)</summary><div id="oldList"></div></details>
+      <div class="hscroll" id="logList"></div>
+      <div id="oldWrap"><h2 style="margin-top:16px">Riwayat sebelumnya (<span id="oldCount">0</span>)</h2><div class="hscroll" id="oldList"></div></div>
+    </div>
+    <button class="btn homebtn" data-go="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Kembali ke Beranda</button>
+  </section>
+
+  <!-- UPDATE TILAWAH TERLEWAT -->
+  <section class="view cw" id="v-late">
+    <button class="backb" data-go="catat">← Catat Tilawah</button>
+    <div class="card blk late2">
+      <div class="bh"><b>🕰️ Update Tilawah yang Terlewat</b><small>Lupa mencatat? Isi di sini supaya realisasi tilawah Anda tidak terlewatkan</small></div>
+      <div class="cb a"><h2><i>1</i>Tanggal tilawah</h2>
+        <div class="dfield"><div class="dshow"></div><input type="date" id="wDate" aria-label="Tanggal Tilawah"></div></div>
+      <div class="cb b"><h2><i>2</i>Mulai tilawah di Surah &amp; Ayat</h2>
+        <div class="row"><div class="combo" id="lc1"></div><input type="number" id="la1" inputmode="numeric" min="1" value="1" aria-label="Ayat awal"></div></div>
+      <div class="cb c"><h2><i>3</i>Selesai tilawah di Surah &amp; Ayat</h2>
+        <div class="row"><div class="combo" id="lc2"></div><input type="number" id="la2" inputmode="numeric" min="1" value="7" aria-label="Ayat akhir"></div></div>
+      <div class="cb a"><h2><i>4</i>Estimasi waktu tilawah</h2>
+        <div class="row2" style="margin:0"><div><label class="lbl" for="wStart">Estimasi Jam Tilawah</label><input type="time" id="wStart"></div><div><label class="lbl" for="wEst">Estimasi Durasi Tilawah (menit)</label><input type="number" id="wEst" inputmode="numeric" min="0" max="1440" placeholder="menit"></div></div>
+        <input type="time" id="wEnd" hidden>
+        <div class="whint" id="whenHint"></div></div>
+      <div class="card result" id="lResult" aria-live="polite" style="margin:0 0 12px"></div>
+      <button class="btn gold savebig" id="saveLate">Periksa &amp; Simpan Sesi Terlewat</button>
     </div>
     <button class="btn homebtn" data-go="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Kembali ke Beranda</button>
   </section>
@@ -1078,7 +1096,7 @@ let curTab='catat',TG=[];
 let catNav='update';
 function goTab(v){
   curTab=v;
-  document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.toggle('on',x.dataset.v===v&&(v!=='catat'||(x.dataset.n||'update')===catNav)));
+  document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.toggle('on',x.dataset.v===(v==='late'?'catat':v)&&((v!=='catat'&&v!=='late')||(x.dataset.n||'update')===catNav)));
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   if(v==='stat'){renderStats();renderHome()}if(v==='home')renderHome();paint();window.scrollTo({top:0});
 }
@@ -1115,6 +1133,11 @@ const TC1=makeCombo($('tc1'),n=>{C1.set(n);$('a1').value=1;C2.set(n);$('a2').val
 $('ta1').addEventListener('input',()=>{$('a1').value=$('ta1').value;recalc()});
 const TC2=makeCombo($('tc2'),n=>{C2.set(n);$('a2').value=SURAH_AYAT[n-1];recalc()});
 $('ta2').addEventListener('input',()=>{$('a2').value=$('ta2').value;recalc()});
+let curLate=null;
+const LC1=makeCombo($('lc1'),n=>{$('la1').value=1;LC2.set(n);$('la2').value=SURAH_AYAT[n-1];recalc()});
+const LC2=makeCombo($('lc2'),n=>{$('la2').value=SURAH_AYAT[n-1];recalc()});
+LC1.set(1);LC2.set(1);
+['la1','la2'].forEach(id=>$(id).addEventListener('input',()=>recalc()));
 function mirrorStart(){TC2.set(C2.get());if($('ta2').value!==$('a2').value)$('ta2').value=$('a2').value;$('ta2').max=$('a2').max;TC1.set(C1.get());if($('ta1').value!==$('a1').value)$('ta1').value=$('a1').value;$('ta1').max=$('a1').max}
 
 const rngText=l=>l.s1===l.s2?(l.a1===l.a2?`${SURAH_NAMES[l.s1-1]} ${l.a1}`:`${SURAH_NAMES[l.s1-1]} ${l.a1}–${l.a2}`):`${SURAH_NAMES[l.s1-1]} ${l.a1} → ${SURAH_NAMES[l.s2-1]} ${l.a2}`;
@@ -1127,7 +1150,14 @@ function recalc(){
   $('a1').max=SURAH_AYAT[s1-1];$('a2').max=SURAH_AYAT[s2-1];
   const r=calcRange(s1,a1,s2,a2);cur=r.err?null:r;
   $('a1').classList.toggle('bad',r.bad==='a1');$('a2').classList.toggle('bad',r.bad==='a2');
-  $('saveBtn').disabled=!cur||!!W.err;$('saveLate').disabled=!cur||!!WL.err;showWhen(WL);
+  $('saveBtn').disabled=!cur||!!W.err;
+  curLate=calcRange(LC1.get(),parseInt($('la1').value)||0,LC2.get(),parseInt($('la2').value)||0);
+  $('la1').max=SURAH_AYAT[LC1.get()-1];$('la2').max=SURAH_AYAT[LC2.get()-1];
+  $('la1').classList.toggle('bad',curLate.bad==='a1');$('la2').classList.toggle('bad',curLate.bad==='a2');
+  if(curLate.err)curLate=null;
+  $('saveLate').disabled=!curLate||!!WL.err;showWhen(WL);
+  {const rl=calcRange(LC1.get(),parseInt($('la1').value)||0,LC2.get(),parseInt($('la2').value)||0);
+   $('lResult').innerHTML=rl.err?`<div class="pvk">Pratinjau langsung</div><div class="err">${esc(rl.err)}</div>`:`<div class="pvk">Pratinjau langsung</div><div class="pv">Total: <b>${fmt(rl.ayat)}</b> Ayat | <b>${fmt(rl.pages)}</b> Halaman | Juz <b>${rl.j1===rl.j2?rl.j1:rl.j1+'–'+rl.j2}</b></div><div class="pvs">Hal. mushaf ${rl.p1===rl.p2?rl.p1:rl.p1+' → '+rl.p2} · ${esc(rngText(rl))}${WL.dur?' · '+WL.dur+' menit':''}</div>`}
   $('result').innerHTML=r.err?`<div class="pvk">Pratinjau langsung</div><div class="err">${esc(r.err)}</div>`:
    `<div class="pvk">Pratinjau langsung</div><div class="pv">Total: <b>${fmt(r.ayat)}</b> Ayat | <b>${fmt(r.pages)}</b> Halaman | Juz <b>${r.j1===r.j2?r.j1:r.j1+'–'+r.j2}</b></div>
    <div class="pvs">Hal. mushaf ${r.p1===r.p2?r.p1:r.p1+' → '+r.p2} · ${esc(rngText(r))}${dur?' · '+dur+' menit':''}</div>`;
@@ -1185,12 +1215,13 @@ $('contIc').onclick=()=>{
 };
 $('startGo').onclick=()=>goTab('timer');
 async function doSave(late){
-  if(!cur||saving||!ME)return;
+  const c=late?curLate:cur;
+  if(!c||saving||!ME)return;
   const W=getWhen(late);
   if(W.err){toast(W.err);return}
   saving=true;const btn=late?$('saveLate'):$('saveBtn');btn.disabled=true;
   btn.innerHTML='<i class="sp sm" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></i> Menyimpan…';
-  const l={ts:W.ts,s1:cur.s1,a1:cur.a1,s2:cur.s2,a2:cur.a2,ayat:cur.ayat,pages:cur.pages,p1:cur.p1,p2:cur.p2,j1:cur.j1,j2:cur.j2,dur:W.dur};
+  const l={ts:W.ts,s1:c.s1,a1:c.a1,s2:c.s2,a2:c.a2,ayat:c.ayat,pages:c.pages,p1:c.p1,p2:c.p2,j1:c.j1,j2:c.j2,dur:W.dur};
   try{
     const {data,error}=await net(sb.from(T_LOGS).insert(logToRow(l,ME.id)).select().single());
     if(error)throw error;
@@ -1200,14 +1231,35 @@ async function doSave(late){
     if(late){$('wStart').value='';$('wEst').value='';$('wDate').value=dayKey(Date.now())}
     else{DB.pendingMin=0;$('dur').value='';showHint()}
     savePrefs();
-    applyNext(nextOf(saved));   /* form otomatis lanjut ke ayat berikutnya */
-    $('startGo').classList.remove('ready');startBase=null;
-    renderLogs();renderHeader();toast(W.isToday?'Tilawah tersimpan ✓':'Tilawah tersimpan untuk '+fmtD(W.ts,1)+' ✓');
+    if(!late){applyNext(nextOf(saved));   /* form otomatis lanjut ke ayat berikutnya */
+    $('startGo').classList.remove('ready');startBase=null}
+    renderLogs();renderHeader();if(late){catNav='update';goTab('catat')}toast(W.isToday?'Tilawah tersimpan ✓':'Tilawah tersimpan untuk '+fmtD(W.ts,1)+' ✓');
   }catch(e){toast('Gagal menyimpan, periksa koneksi lalu coba lagi')}
-  finally{saving=false;btn.textContent=late?'Simpan Catatan Terlewat':'Simpan Catatan Tilawah';recalc()}
+  finally{saving=false;btn.textContent=late?'Periksa & Simpan Sesi Terlewat':'Simpan Catatan Tilawah';recalc()}
 }
 $('saveBtn').onclick=()=>doSave(false);
-$('saveLate').onclick=()=>doSave(true);
+$('saveLate').onclick=()=>confirmLate();
+function confirmLate(){
+  recalc();const W=getWhen(true);
+  if(!curLate||W.err||!ME)return;
+  if($('lateConf'))$('lateConf').remove();
+  const o=document.createElement('div');o.id='lateConf';
+  o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,40,30,.6);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)';
+  o.innerHTML=`<div role="alertdialog" aria-modal="true" style="max-width:400px;width:100%;background:linear-gradient(160deg,#fff,#FFF7ED);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:6px solid #B45309">
+   <div style="font-size:42px;line-height:1">🧐</div>
+   <h3 style="margin:8px 0 6px;color:#065F46;font-size:19px">Apakah datanya sudah benar?</h3>
+   <p style="margin:0 0 10px;color:#44403c;font-size:14px">Periksa sekali lagi sebelum disimpan sebagai satu sesi tilawah:</p>
+   <div style="background:#fff;border:1px solid #fde68a;border-radius:14px;padding:12px;margin-bottom:16px;text-align:left;font-size:14px;line-height:1.6">
+   <div>📅 <b>Tanggal:</b> ${esc(fmtD(W.ts,1))}${W.startTs!=null?' · pukul '+hmTxt(W.startTs):''}</div>
+   <div>📖 <b>Mulai:</b> ${esc(SURAH_NAMES[curLate.s1-1])} ayat ${curLate.a1}</div>
+   <div>🏁 <b>Selesai:</b> ${esc(SURAH_NAMES[curLate.s2-1])} ayat ${curLate.a2}</div>
+   <div style="color:#065F46">${fmt(curLate.ayat)} ayat · ${fmt(curLate.pages)} halaman · Juz ${curLate.j1===curLate.j2?curLate.j1:curLate.j1+'–'+curLate.j2}${W.dur?' · '+W.dur+' menit':''}</div></div>
+   <button class="btn" id="lcYes">Iya, Sudah BENAR — Simpan Sesi</button>
+   <button class="btn gold" id="lcNo" style="margin-top:10px">Perlu saya Check lagi</button></div>`;
+  document.body.appendChild(o);
+  o.querySelector('#lcNo').onclick=()=>o.remove();
+  o.querySelector('#lcYes').onclick=async()=>{o.querySelector('#lcYes').disabled=true;o.remove();await doSave(true)};
+}
 
 const when=t=>{const d=new Date(t),tm=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});return dayKey(t)===dayKey(Date.now())?'Hari ini, '+tm:fmtD(t)+', '+tm};
 function renderLast(){
@@ -1221,8 +1273,9 @@ function renderLast(){
   $('contBtn').onclick=()=>{applyNext(n);goTab('catat');$('c1').scrollIntoView({behavior:'smooth',block:'center'});toast('Form terisi dari '+SURAH_NAMES[n.s-1]+' '+n.a)};
 }
 function itemHtml(l,withDate){
-  const d=new Date(l.ts),tm=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),w=withDate?fmtD(l.ts)+' · ':'';
-  return`<div class="log"><div class="ic">${fmt(l.pages)}</div><div class="m"><b>${esc(rngText(l))}</b><span>${l.ayat} ayat · Juz ${l.j1===l.j2?l.j1:l.j1+'–'+l.j2} · ${w}${tm}${l.dur?' · '+l.dur+' mnt':''}</span></div><button class="ed" data-edit="${l.id}" aria-label="Edit catatan" title="Edit sesi">✎</button><button class="x" data-del="${l.id}" aria-label="Hapus catatan">×</button></div>`;
+  const d=new Date(l.ts),tm=hmTxt(l.dur>0?l.ts-l.dur*6e4:l.ts),dd=String(d.getDate()).padStart(2,'0')+'-'+MON3[d.getMonth()]+'-'+String(d.getFullYear()%100).padStart(2,'0');
+  const aw=SURAH_NAMES[l.s1-1]+' '+l.a1,ak=SURAH_NAMES[l.s2-1]+' '+l.a2;
+  return`<div class="log"><div class="ic dt">${dd}</div><div class="m"><b>${esc(aw)} – ${esc(ak)}</b><span>${fmt(l.pages)} halaman, ${l.ayat} ayat · Juz ${l.j1===l.j2?l.j1:l.j1+'–'+l.j2} · Pukul ${tm}${l.dur?' · '+l.dur+' mnt':''}</span></div><button class="ed" data-edit="${l.id}" aria-label="Edit catatan" title="Edit sesi">✎</button><button class="x" data-del="${l.id}" aria-label="Hapus catatan">×</button></div>`;
 }
 async function delLog(id){
   const l=DB.logs.find(x=>x.id==id);if(!l||!ME)return;
@@ -1283,11 +1336,11 @@ function editLog(id){
   };
 }
 function renderLogs(){
-  const today=dayKey(Date.now()),T=DB.logs.filter(l=>dayKey(l.ts)===today),O=DB.logs.filter(l=>dayKey(l.ts)!==today).slice(0,30);
+  const today=dayKey(Date.now()),T=DB.logs.filter(l=>dayKey(l.ts)===today),O=DB.logs.filter(l=>dayKey(l.ts)!==today).slice(0,200);
   const ta=T.reduce((a,l)=>a+l.ayat,0),tp=T.reduce((a,l)=>a+l.pages,0),tm=T.reduce((a,l)=>a+(l.dur||0),0);
   $('todaySum').textContent=T.length?`${T.length} sesi · ${ta.toLocaleString('id-ID')} ayat · ${fmt(tp)} halaman${tm?' · '+tm+' menit':''}`:'Belum ada sesi hari ini';
   $('logList').innerHTML=T.length?T.map(l=>itemHtml(l,false)).join(''):'<div class="empty">Belum ada catatan hari ini. Pilih rentang bacaan lalu simpan.</div>';
-  $('oldWrap').hidden=!O.length;$('oldCount').textContent=O.length;$('oldList').innerHTML=O.map(l=>itemHtml(l,true)).join('');
+  $('oldCount').textContent=O.length;$('oldList').innerHTML=O.length?O.map(l=>itemHtml(l,true)).join(''):'<div class="empty">Belum ada riwayat sebelumnya.</div>';
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLog(b.dataset.del));
   document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLog(b.dataset.edit));
   renderLast();
@@ -1732,7 +1785,7 @@ function openAdab(title){
 }
 function goShortcut(k){
   if(k==='catat'){catNav='update';goTab('catat')}
-  else if(k==='home'||k==='adab'||k==='tadabbur'||k==='doa')goTab(k);
+  else if(k==='home'||k==='late'||k==='adab'||k==='tadabbur'||k==='doa')goTab(k);
   else if(k==='start'){goTab('timer')}
   else if(k==='timer')openStartPop();
   else if(k==='dash')goTab('stat');

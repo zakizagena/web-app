@@ -133,7 +133,7 @@ body.hasMini{padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 .khbig{margin:6px 0 12px}.khbig b{font-size:28px;color:var(--green);font-weight:800}.khbig span{color:var(--muted);font-size:13px;font-weight:600;margin-left:6px}
 .cap{font-size:12px;font-weight:600;margin:12px 0 6px}
 .acts{display:grid;gap:10px}.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn.wa{background:#128C7E}
+.btn.wa{background:#128C7E}.btn.wab{font-size:13.5px;padding:12px 8px}.btn.odj{background:linear-gradient(135deg,#25D366,#128C7E)!important;box-shadow:0 6px 14px rgba(37,211,102,.35)}.odtxt{width:100%;min-height:230px;border:1px solid #BBF7D0;border-radius:12px;padding:10px;font:inherit;font-size:13px;line-height:1.5;background:#F0FDF4;color:#14532D;resize:vertical;box-sizing:border-box}
 /* ===== Supabase: akun, loader, layar profil ===== */
 .hr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0;flex:none}
 .acct{font:inherit;font-weight:700;font-size:12px;background:var(--green-soft);color:var(--green);border:0;border-radius:999px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;max-width:210px;min-height:32px}
@@ -579,7 +579,7 @@ body.popOn{overflow:hidden}
       <button class="btn gold savebig" id="saveLate" style="display:none">Periksa &amp; Simpan Sesi Terlewat</button>
     </div>
     <details class="card dhist" id="hToday" hidden><summary>📅 Riwayat Hari Ini <span id="todaySum"></span></summary><div class="hscroll" id="logList"></div></details>
-    <details class="card dhist" id="hAll" style="margin-top:12px"><summary>📜 Riwayat Tilawah (all) <span id="oldCountW">· <span id="oldCount">0</span> sesi</span></summary><div class="hscroll" id="oldList"></div></details>
+    <details class="card dhist" id="hAll" style="margin-top:12px" hidden><summary>📜 Riwayat Tilawah (all) <span id="oldCountW">· <span id="oldCount">0</span> sesi</span></summary><div class="hscroll" id="oldList"></div></details>
     <details class="card dhist" id="cHist" style="margin-top:12px"><summary>📜 Historical Tilawah <span id="cHistN"></span></summary><div class="tinfo" id="cHistInfo"></div><div class="tsub">📅 Tilawah Hari Ini</div><div class="hscroll" id="cHistToday"></div><div class="tsub">📚 Riwayat Semua Tilawah</div><div class="hscroll" id="cHistList"></div></details>
     <button class="btn homebtn" data-go="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Kembali ke Beranda</button>
   </section>
@@ -664,7 +664,7 @@ body.popOn{overflow:hidden}
     </div>
     <div class="card"><h2>Bagikan &amp; pasang aplikasi</h2>
       <div class="acts">
-        <button class="btn wa" id="waBtn">Salin Laporan untuk WhatsApp</button>
+        <div class="acts2"><button class="btn wa wab" id="waBtn"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.7 1.5 5.7 1.5 6.9 0 12.6-5.6 12.6-12.5S22.9 3 16 3zm0 22.9c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.4 1.1 1.2-4.2-.3-.4a10.3 10.3 0 0 1-1.6-5.5C5.5 9.8 10.2 5.200 16 5.200s10.500 4.600 10.500 10.300S21.800 25.900 16 25.900zm5.700-7.700c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300 1.800.8 2.500.8 3.400.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.3z"/></svg>Salin Laporan</button><button class="btn wa wab odj" id="odojBtn"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.7 1.5 5.7 1.5 6.9 0 12.6-5.6 12.6-12.5S22.9 3 16 3zm0 22.9c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.4 1.1 1.2-4.2-.3-.4a10.3 10.3 0 0 1-1.6-5.5C5.5 9.8 10.2 5.200 16 5.200s10.500 4.600 10.500 10.300S21.800 25.900 16 25.900zm5.700-7.700c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300 1.800.8 2.500.8 3.400.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.3z"/></svg>Laporan ODOJ</button></div>
         <div class="acts2"><button class="btn ghost" id="instBtn">📲 Pasang di Layar Utama</button><button class="btn ghost" id="shareBtn">🔗 Bagikan Aplikasi</button></div>
       </div>
       <p class="note">Laporan mengikuti periode yang sedang dipilih. Pasang aplikasi agar terbuka seperti aplikasi biasa di HP, tablet, atau komputer, dan bagikan tautannya ke keluarga dan teman.</p>
@@ -1359,7 +1359,7 @@ function editLog(id){
    <div class="row" style="margin-top:10px;grid-template-columns:1fr 1fr"><div><label class="lbl" for="eD">Tanggal</label><input type="date" id="eD"></div><div><label class="lbl" for="eT">Jam</label><input type="time" id="eT"></div></div>
    <label class="lbl" for="eU" style="margin-top:10px">Durasi (menit)</label><input type="number" id="eU" inputmode="numeric" min="0" max="1440">
    <div id="eRes" style="margin:12px 0;font-size:13.5px;color:#065F46"></div>
-   <button class="btn" id="eSave">Simpan Perubahan</button><button class="btn ghost" id="eClose" style="margin-top:10px">Tutup</button></div>`;
+   <button class="btn gold savebig" id="eSave">💾 Simpan Perubahan</button><button class="btn ghost" id="eClose" style="margin-top:10px">Tutup</button></div>`;
   document.body.appendChild(o);
   const q=i=>o.querySelector('#'+i);
   const E1=makeCombo(q('ec1'),n=>{q('ea1').value=1;E2.set(n);q('ea2').value=SURAH_AYAT[n-1];chk()});
@@ -1379,7 +1379,15 @@ function editLog(id){
   chk();
   const cl=()=>o.remove();
   q('eClose').onclick=cl;o.addEventListener('click',e=>{if(e.target===o)cl()});
-  q('eSave').onclick=async()=>{
+  q('eSave').onclick=()=>{
+    if(!r||r.err||isNaN(ts))return;
+    const c=document.createElement('div');c.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(6,40,30,.6);display:flex;align-items:center;justify-content:center;padding:20px';
+    c.innerHTML=`<div role="alertdialog" aria-modal="true" style="max-width:400px;width:100%;background:linear-gradient(160deg,#fff,#FFF7ED);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)"><div style="font-size:42px;line-height:1">🧐</div><h3 style="margin:8px 0 6px;color:#065F46;font-size:19px">Check sekali lagi data sesi ini</h3><p style="margin:0 0 10px;color:#44403c;font-size:14px">Apakah data tilawah berikut sudah benar?</p><div style="background:#fff;border:1px solid #fde68a;border-radius:14px;padding:12px;margin-bottom:16px;text-align:left;font-size:14px;line-height:1.6"><div>📖 <b>Awal:</b> ${esc(SURAH_NAMES[r.s1-1])} ayat ${r.a1}</div><div>🏁 <b>Akhir:</b> ${esc(SURAH_NAMES[r.s2-1])} ayat ${r.a2}</div><div>📅 ${esc(q('eD').value)} · 🕐 ${esc(q('eT').value)} · ⏱ ${parseInt(q('eU').value)||0} mnt</div><div style="color:#065F46">${fmt(r.ayat)} ayat · ${fmt(r.pages)} halaman · Juz ${r.j1===r.j2?r.j1:r.j1+'–'+r.j2}</div></div><button class="btn" id="ecYes">Iya, Sudah BENAR — Simpan</button><button class="btn gold" id="ecNo" style="margin-top:10px">Belum, Saya Check Lagi..</button></div>`;
+    document.body.appendChild(c);
+    c.querySelector('#ecNo').onclick=()=>c.remove();
+    c.querySelector('#ecYes').onclick=()=>{c.remove();doEdit()};
+  };
+  const doEdit=async()=>{
     if(!r||r.err||isNaN(ts))return;
     const nl=Object.assign({},l,{ts,s1:r.s1,a1:r.a1,s2:r.s2,a2:r.a2,ayat:r.ayat,pages:r.pages,p1:r.p1,p2:r.p2,j1:r.j1,j2:r.j2,dur:Math.min(1440,Math.max(0,parseInt(q('eU').value)||0))});
     const b=q('eSave');b.disabled=true;b.textContent='Menyimpan…';
@@ -1405,7 +1413,7 @@ function renderLogs(){
    ['tHistInfo','cHistInfo'].forEach(id=>{if($(id))$(id).innerHTML=info});
    ['t','c'].forEach(p=>{if(!$(p+'HistList'))return;const H=DB.logs.slice(0,200);$(p+'HistN').textContent='· '+DB.logs.length+' sesi';$(p+'HistToday').innerHTML=T.length?T.map(l=>itemHtml(l,false)).join(''):'<div class="empty">Belum ada sesi hari ini.</div>';$(p+'HistList').innerHTML=H.length?H.map(l=>itemHtml(l,true)).join(''):'<div class="empty">Belum ada riwayat.</div>';
     [p+'HistToday',p+'HistList'].forEach(id=>{$(id).classList.toggle('cap5',$(id).children.length>5);$(id).querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLog(b.dataset.del));$(id).querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLog(b.dataset.edit))})})}
-  ['logList','oldList','dHistList'].forEach(id=>{const e=$(id);if(e)e.classList.toggle('cap',e.children.length>7)});
+  ['logList','oldList'].forEach(id=>{const e=$(id);if(e)e.classList.toggle('cap',e.children.length>7)});
   renderLast();
 }
 
@@ -1923,7 +1931,7 @@ function renderDashBlk(){
     const pgT=T.pg,ayT=T.ay,jzT=pgT/20,pg=P.pages,ay=P.ayat,jz=pg/20,pct=pgT>0?pg/pgT*100:0;
     {const H=DB.logs.filter(l=>l.ts>=R.from&&l.ts<R.to);
      if($('dHistN'))$('dHistN').textContent='· '+rt0(R)+' · '+H.length+' sesi';
-     if($('dHistList'))$('dHistList').innerHTML=H.length?H.map(l=>itemHtml(l,true,true)).join(''):'<div class="empty">Belum ada sesi pada periode ini.</div>';$('dHistList').classList.toggle('cap',H.length>7)}
+     if($('dHistList'))$('dHistList').innerHTML=H.length?H.map(l=>itemHtml(l,true,true)).join(''):'<div class="empty">Belum ada sesi pada periode ini.</div>';$('dHistList').classList.toggle('cap5',H.length>5)}
     const ayR=Math.round(ayT).toLocaleString('id-ID'),lab=periodLabel(period),rt=rangeText(R);
     $('dTg').innerHTML=`<div class="hm-ch"><i>${HI.target}</i><b>Target Tilawah Anda</b></div>
       <div class="hm-r"><b>${tgR(pgT)}</b><span>halaman</span></div>
@@ -2130,6 +2138,53 @@ async function copyText(s){
   try{await navigator.clipboard.writeText(s);return true}catch(e){}
   try{const ta=document.createElement('textarea');ta.value=s;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}
 }
+
+function odojText(day){
+  const nm=(ME&&ME.username)||'-',jz=x=>String(Math.round(x*100)/100).replace('.',',');
+  const [y,m,dd]=day.split('-').map(Number),base=new Date(y,m-1,dd,12);
+  const L=DB.logs.filter(l=>dayKey(l.ts)===day).sort((a,b)=>a.ts-b.ts);
+  const hd=HIJRI_OK?(()=>{try{const h=hij(base.getTime());return h.d+' '+HNAMES[h.m-1]+' '+h.y+' H'}catch(e){return ''}})():'';
+  const dn=base.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const hm=t=>new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':');
+  const A=['🕌 *LAPORAN ODOJ* 🕌','✨ _One Day One Juz_ ✨','━━━━━━━━━━━━━━',`👤 *Nama* : ${nm}`,`📅 *Tanggal* : ${dn}`];
+  if(hd)A.push(`🌙 *Hijriah* : ${hd}`);
+  A.push('━━━━━━━━━━━━━━');
+  if(!L.length){A.push('📭 Belum ada tilawah tercatat pada tanggal ini.')}
+  else{
+    L.forEach((l,i)=>{
+      A.push(`📖 *Sesi ${i+1}*${l.dur?` · 🕐 ${hm(l.ts-l.dur*6e4)}`:` · 🕐 ${hm(l.ts)}`}`,
+       `   ▶️ Awal : ${SURAH_NAMES[l.s1-1]} : ${l.a1}`,`   🏁 Akhir : ${SURAH_NAMES[l.s2-1]} : ${l.a2}`,
+       `   🧩 ${jz(l.pages/20)} Juz · 📄 ${fmt(l.pages)} Hal · 🔢 ${l.ayat.toLocaleString('id-ID')} Ayat${l.dur?` · ⏱ ${l.dur} mnt`:''}`,'');
+    });
+    const tp=L.reduce((a,l)=>a+l.pages,0),ta=L.reduce((a,l)=>a+l.ayat,0),tm=L.reduce((a,l)=>a+(l.dur||0),0);
+    A.push('━━━━━━━━━━━━━━','🏆 *TOTAL TILAWAH*',`🧩 *${jz(tp/20)} Juz*`,`📄 *${fmt(tp)} Halaman*`,`🔢 *${ta.toLocaleString('id-ID')} Ayat*`);
+    if(tm)A.push(`⏱ *${minTxt(tm)}*`);
+    A.push(`📚 ${L.length} sesi`);
+  }
+  A.push('━━━━━━━━━━━━━━','🤲 _Semoga Allah menerima amal tilawah kita. Aamiin_','🌿 _Tilawah Tracking by @ANZ Family_');
+  return A.join('\n');
+}
+function openOdoj(){
+  if($('odPop'))$('odPop').remove();
+  const o=document.createElement('div');o.id='odPop';
+  o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,40,30,.6);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);overflow:auto';
+  o.innerHTML=`<div role="dialog" aria-modal="true" style="max-width:440px;width:100%;background:linear-gradient(160deg,#fff,#F0FDF4);border-radius:22px;padding:20px 16px;box-shadow:0 20px 50px rgba(0,0,0,.35)">
+   <h3 style="margin:0 0 4px;color:#065F46;font-size:19px">🕌 Laporan ODOJ</h3>
+   <p style="margin:0 0 10px;color:#57534e;font-size:13px">Terlewat melapor? Pilih tanggal ODOJ yang ingin dilaporkan, lalu salin ke grup WhatsApp.</p>
+   <label class="lbl" for="odD">Tanggal ODOJ</label><input type="date" id="odD" style="margin-bottom:10px">
+   <textarea class="odtxt" id="odT"></textarea>
+   <button class="btn wa" id="odCopy" style="margin-top:10px">📋 Salin Teks untuk WhatsApp</button>
+   <a class="btn ghost" id="odWa" target="_blank" rel="noopener" style="margin-top:8px;display:block;text-align:center;text-decoration:none">💬 Buka WhatsApp</a>
+   <button class="btn ghost" id="odX" style="margin-top:8px">Tutup</button></div>`;
+  document.body.appendChild(o);
+  const q=i=>o.querySelector('#'+i),td=dayKey(Date.now());
+  q('odD').value=td;q('odD').max=td;
+  const gen=()=>{const v=q('odD').value||td;q('odT').value=odojText(v);q('odWa').href='https://wa.me/?text='+encodeURIComponent(q('odT').value)};
+  q('odD').addEventListener('input',gen);q('odD').addEventListener('change',gen);q('odT').addEventListener('input',()=>{q('odWa').href='https://wa.me/?text='+encodeURIComponent(q('odT').value)});gen();
+  q('odCopy').onclick=async()=>{if(await copyText(q('odT').value))toast('Laporan ODOJ disalin, tinggal tempel di grup WhatsApp ✓');else{q('odT').select();toast('Tekan Salin pada teks yang terpilih')}};
+  q('odX').onclick=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o)o.remove()});
+}
+$('odojBtn').onclick=openOdoj;
 $('waBtn').onclick=async()=>{const s=buildReport();if(await copyText(s))toast('Laporan disalin, tinggal tempel di WhatsApp ✓');else prompt('Salin teks laporan ini:',s)};
 
 /* --- Export / Import JSON --- */

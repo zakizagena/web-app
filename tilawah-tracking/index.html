@@ -1954,7 +1954,7 @@ function renderHome(){
     $('hName').textContent=ME?ME.username:'Selamat datang';$('hAv').innerHTML=ME?avInner(ME):'';$('hAv').hidden=!ME;
     $('hMsg').textContent=pct>=100?'Alhamdulillah, target tilawah hari ini tercapai. Semoga Allah menerima amal Anda 🌙':pct>=50?'Sedikit lagi! Teruskan bacaan Anda hari ini, semoga dimudahkan.':pct>0?'Bismillah, Anda sudah memulai. Lanjutkan dengan istiqamah.':'Mulailah hari ini dengan Bismillah. Sedikit tapi rutin lebih baik daripada banyak tapi terputus.';
     $('hStreak').textContent='🔥 Streak '+streak()+' hari';
-    $('hDate').innerHTML=(HIJRI_OK?`<span class="hd1">🌙 ${esc(hFull(now))}</span>`:'')+`<span class="hd2">📅 ${esc(fmtD(now,1))}</span>`+(HIJRI_OK?'<span class="hd3">✎ Koreksi Hijriah</span>':'');
+    $('hDate').innerHTML=(HIJRI_OK?(()=>{const h=hij(now);return`<span class="hd1">🌙 ${String(h.d).padStart(2,'0')} ${HNAMES[h.m-1]} ${h.y} H</span>`})():'')+`<span class="hd2">📅 ${String(new Date(now).getDate()).padStart(2,'0')} ${new Date(now).toLocaleDateString('id-ID',{month:'long'})} ${new Date(now).getFullYear()}</span>`+(HIJRI_OK?'<span class="hd3">✎ Koreksi Hijriah</span>':'');
     const l=DB.logs[0];$('hLast').textContent=l?`📍 ${SURAH_NAMES[l.s2-1]} : ${l.a2}`:'📍 Belum ada bacaan';
     const tgH=`<div class="hm-ch"><i>${HI.target}</i><b>Target Tilawah Anda</b></div>
       <div class="hm-r"><b>${tgR(pgT)}</b><span>halaman / hari</span></div>

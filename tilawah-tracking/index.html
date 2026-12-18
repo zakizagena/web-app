@@ -119,6 +119,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:13px
 details[hidden]{display:none}
 .mini{position:fixed;top:0;left:0;right:0;z-index:25;background:var(--green);color:#fff;padding-top:env(safe-area-inset-top,0px);box-shadow:0 4px 16px rgba(6,95,70,.25)}
 .mini[hidden]{display:none}
+.mini.float{top:84px;left:auto;right:10px;bottom:auto;width:auto;border-radius:18px;padding-top:0;box-shadow:0 10px 28px rgba(0,0,0,.4);touch-action:none;cursor:grab;z-index:99990;border:2px solid rgba(255,255,255,.35)}.mini.float .in{padding:6px 10px;gap:8px;max-width:none;margin:0}.mini.float .go b{font-size:19px}.mini.float .act{min-height:32px;padding:6px 11px}
 .mini .in{display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:8px 14px}
 .mini .go{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;font:inherit;text-align:left;cursor:pointer;padding:0;min-height:40px}
 .mini .go span{font-size:11px;opacity:.85;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
@@ -538,6 +539,7 @@ body.popOn{overflow:hidden}
 .kpisec{margin:18px 0 14px;padding:12px 10px 4px;border-radius:20px;background:linear-gradient(160deg,#F0FDFA,#EEF2FF);border:2px solid #99F6E4;box-shadow:0 8px 20px rgba(13,148,136,.12);position:relative}.kpisec::before{content:"";position:absolute;left:12%;right:12%;top:-11px;height:0;border-top:2px dashed #94A3B8}.kpisec .tgh{margin-top:0}
 #instBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:9000;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#064E3B,#0F766E);color:#fff;border-radius:16px;padding:10px 12px;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.3)}#instBar span{flex:1}#instBar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#FDE68A;color:#78350F;cursor:pointer}#instBar #instBarX{background:transparent;color:#fff;padding:6px 8px}
 .tgsv{font-size:20px;border:0;border-radius:12px;background:#fff;color:#065F46;cursor:pointer;padding:6px 12px;box-shadow:0 3px 8px rgba(0,0,0,.25);margin-top:4px;align-self:flex-start}
+.rtdate{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin:0 0 12px;padding:9px 10px;border-radius:14px;background:linear-gradient(135deg,#ECFDF5,#E0F2FE 55%,#EDE9FE);border:1px solid #BFE9DC}.rtf label{display:block;font-size:10.5px;font-weight:800;color:#065F46;margin:0 0 3px;text-transform:uppercase;letter-spacing:.3px}.rtf input,.rtf select{width:100%;min-width:0;font:inherit;font-size:12.5px;padding:7px 4px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#0f172a}.rtbtn{position:relative;display:block;width:100%;font:inherit;font-size:12.5px;font-weight:700;text-align:left;padding:8px 8px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#0f172a;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rtbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#rtHijF{position:relative}#rtHPop{position:absolute;right:0;top:100%;width:min(270px,90vw);z-index:30;margin-top:6px;padding:8px;background:#fff;border:1px solid #BFE9DC;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.15)}#rtHPop .chip2{margin-top:6px;width:100%}.rth{display:grid;grid-template-columns:.8fr 1.7fr 1fr;gap:4px}
 .contic{font:inherit;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0284C7,#4F46E5);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;box-shadow:0 4px 10px rgba(79,70,229,.3)}
 .contic[disabled]{opacity:.45;cursor:not-allowed}
 .startgo{margin-top:14px;background:linear-gradient(180deg,#A78BFA 0%,#7C3AED 50%,#4C1D95 100%)!important;color:#fff!important;border:0;border-radius:18px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 7px 0 #3B0764,0 12px 18px rgba(76,29,149,.38),inset 0 2px 3px rgba(255,255,255,.55)!important;transition:transform .08s,box-shadow .08s}.startgo:active{transform:translateY(6px);box-shadow:0 1px 0 #3B0764,0 3px 6px rgba(76,29,149,.4),inset 0 2px 3px rgba(255,255,255,.4)!important}
@@ -651,6 +653,7 @@ body.popOn{overflow:hidden}
     <div class="bh bh1"><b>⚡ Catat Tilawah Anda Real Time (Saat Tilawah)</b></div>
     <div class="card last" id="lastCard"></div>
     <div class="card blk">
+      <div class="rtdate" id="rtDateRow"><div class="rtf"><div class="rtbtn"><span id="rtMTxt">—</span><input type="date" id="rtDate" aria-label="Tanggal Masehi"></div></div><div class="rtf" id="rtHijF"><button type="button" class="rtbtn" id="rtHBtn" aria-label="Tanggal Hijriah"><span id="rtHTxt">—</span></button><div id="rtHPop" hidden><div class="rth"><select id="rtHD" aria-label="Tanggal Hijriah"></select><select id="rtHM" aria-label="Bulan Hijriah"></select><select id="rtHY" aria-label="Tahun Hijriah"></select></div><button type="button" class="chip2" id="rtHOk">Selesai</button></div></div></div>
       <div class="cb a"><div class="cbh"><h2><i>1</i>Mulai membaca dari</h2><button class="contic" id="contIc" type="button" title="Lanjutkan bacaan terakhir">↪ Lanjutkan bacaan terakhir</button></div>
       <label class="lbl">Surah &amp; ayat awal</label>
       <div class="row"><div class="combo" id="c1"></div><input type="number" id="a1" inputmode="numeric" min="1" value="1" aria-label="Ayat awal"></div>
@@ -1247,9 +1250,9 @@ let catNav='update';
 function goTab(v){
   if(v==='late')v='catat';
   curTab=v;
-  document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.toggle('on',(v==='target'&&x.dataset.go==='target')||(x.dataset.v&&x.dataset.v===(v==='late'?'catat':v)&&((v!=='catat'&&v!=='late')||(x.dataset.n||'update')===catNav))));
+  document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.toggle('on',!!((v==='target'&&x.dataset.go==='target')||(x.dataset.v&&x.dataset.v===(v==='late'?'catat':v)&&((v!=='catat'&&v!=='late')||(x.dataset.n||'update')===catNav)))));
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  if(v==='stat'){renderStats();renderHome()}if(v==='home')renderHome();if(v==='ibadah'&&typeof renderIbadah==='function')renderIbadah();paint();window.scrollTo({top:0});
+  if(v==='stat'){renderStats();renderHome()}if(v==='home')renderHome();if(v==='ibadah'&&typeof renderIbadah==='function')renderIbadah();if(v==='timer'&&typeof rtSetDate==='function'&&$('rtDate')&&(!$('rtDate').value||$('rtDate').value>dayKey(Date.now())))rtSetDate(dayKey(Date.now()));paint();window.scrollTo({top:0});
   if(typeof _tt==='function')_tt();
 }
 document.querySelectorAll('nav.bottom button').forEach(b=>b.onclick=()=>{if(!b.dataset.v)return;if(b.dataset.v==='catat')catNav=b.dataset.n||'update';goTab(b.dataset.v)});
@@ -1321,7 +1324,7 @@ $('wEst').addEventListener('input',()=>recalc());
 /* ===== WAKTU BACA: tanggal, jam mulai, jam selesai, durasi (untuk catatan mundur) ===== */
 const hmTxt=t=>new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(/\./g,':');
 function getWhen(late){
-  const now=Date.now(),ds=late?($('wDate').value||dayKey(now)):dayKey(now),st=late?$('wStart').value:'',en='';
+  const now=Date.now(),ds=late?($('wDate').value||dayKey(now)):(($('rtDate')&&$('rtDate').value)||dayKey(now)),st=late?$('wStart').value:'',en='';
   const dm=Math.min(1440,Math.max(0,parseInt(late?$('wEst').value:$('dur').value)||0));
   const p=ds.split('-').map(Number),at=h=>{const q=h.split(':').map(Number);return new Date(p[0],p[1]-1,p[2],q[0],q[1],0,0).getTime()};
   const isToday=ds===dayKey(now);
@@ -1384,7 +1387,7 @@ async function doSave(late){
     DB.logs.unshift(saved);DB.logs.sort((a,b)=>b.ts-a.ts);
     cacheLogs();
     if(late){$('wStart').value='';$('wEst').value='';$('wDate').value=dayKey(Date.now())}
-    else{DB.pendingMin=0;$('dur').value='';showHint()}
+    else{DB.pendingMin=0;$('dur').value='';showHint();rtSetDate(dayKey(Date.now()))}
     savePrefs();
     if(!late){applyNext(nextOf(saved));   /* form otomatis lanjut ke ayat berikutnya */
     $('startGo').classList.remove('ready');startBase=null}
@@ -1454,7 +1457,17 @@ function itemHtml(l,withDate,ro){
 }
 async function delLog(id){
   const l=DB.logs.find(x=>x.id==id);if(!l||!ME)return;
-  if(!confirm('Hapus catatan "'+rngText(l)+'"?'))return;
+  const okDel=await new Promise(res=>{
+    if($('delPop'))$('delPop').remove();
+    const p=document.createElement('div');p.id='delPop';
+    p.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,40,30,.6);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)';
+    p.innerHTML=`<div role="alertdialog" aria-modal="true" style="max-width:400px;width:100%;background:linear-gradient(160deg,#fff,#FEF2F2);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)"><div style="font-size:42px;line-height:1">🗑️</div><h3 style="margin:8px 0 6px;color:#991B1B;font-size:19px">Hapus sesi tilawah ini?</h3><p style="margin:0 0 6px;color:#44403c;font-size:14px"><b>${esc(rngText(l))}</b></p><p style="margin:0 0 16px;color:#78716c;font-size:12.5px">${esc(fmtD(l.ts,1))} · Sesi akan dihapus permanen dari database dan riwayat Anda.</p><button class="btn" id="dpYes" style="background:linear-gradient(180deg,#EF4444,#B91C1C);box-shadow:0 4px 0 #7F1D1D">Ya, Hapus Sesi</button><button class="btn gold" id="dpNo" style="margin-top:10px">Batal</button></div>`;
+    document.body.appendChild(p);
+    p.querySelector('#dpYes').onclick=()=>{p.remove();res(true)};
+    p.querySelector('#dpNo').onclick=()=>{p.remove();res(false)};
+    p.addEventListener('click',e=>{if(e.target===p){p.remove();res(false)}});
+  });
+  if(!okDel)return;
   try{
     const {error}=await net(sb.from(T_LOGS).delete().eq('id',l.id).eq('user_id',ME.id));
     if(error)throw error;
@@ -1470,11 +1483,11 @@ function editLog(id){
   const d=new Date(l.ts);
   o.innerHTML=`<div role="dialog" aria-modal="true" style="max-width:420px;width:100%;background:linear-gradient(160deg,#fff,#F0FDF4);border-radius:22px;padding:22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:6px solid #065F46">
    <h3 style="margin:0 0 4px;color:#065F46;font-size:19px">✎ Edit Sesi Tilawah</h3>
-   <p style="margin:0 0 12px;color:#57534e;font-size:13px">Ubah bacaan, tanggal, jam, atau durasi sesi ini.</p>
+   <p style="margin:0 0 12px;color:#57534e;font-size:13px">Ubah hanya yang perlu. Kolom yang dikosongkan tetap memakai data sesi yang sudah ada.</p>
    <label class="lbl">Surah &amp; ayat awal</label><div class="row"><div class="combo" id="ec1"></div><input type="number" id="ea1" inputmode="numeric" min="1" aria-label="Ayat awal"></div>
    <label class="lbl" style="margin-top:10px">Surah &amp; ayat akhir</label><div class="row"><div class="combo" id="ec2"></div><input type="number" id="ea2" inputmode="numeric" min="1" aria-label="Ayat akhir"></div>
-   <div class="row" style="margin-top:10px;grid-template-columns:1fr 1fr"><div><label class="lbl" for="eD">Tanggal</label><input type="date" id="eD"></div><div><label class="lbl" for="eT">Jam</label><input type="time" id="eT"></div></div>
-   <label class="lbl" for="eU" style="margin-top:10px">Durasi (menit)</label><input type="number" id="eU" inputmode="numeric" min="0" max="1440">
+   <div class="row" style="margin-top:10px;grid-template-columns:1fr 1fr"><div><label class="lbl" for="eD">Tanggal</label><div class="rtbtn"><span id="eDTxt">—</span><input type="date" id="eD"></div></div><div><label class="lbl" for="eT">Jam</label><input type="time" id="eT"></div></div>
+   <label class="lbl" for="eU" style="margin-top:10px">Durasi (menit) <small style="font-weight:600;color:#78716c">— opsional</small></label><input type="number" id="eU" inputmode="numeric" min="0" max="1440">
    <div id="eRes" style="margin:12px 0;font-size:13.5px;color:#065F46"></div>
    <button class="btn gold savebig" id="eSave">💾 Simpan Perubahan</button><button class="btn ghost" id="eClose" style="margin-top:10px">Tutup</button></div>`;
   document.body.appendChild(o);
@@ -1482,11 +1495,11 @@ function editLog(id){
   const E1=makeCombo(q('ec1'),n=>{q('ea1').value=1;E2.set(n);q('ea2').value=SURAH_AYAT[n-1];chk()});
   const E2=makeCombo(q('ec2'),n=>{q('ea2').value=SURAH_AYAT[n-1];chk()});
   E1.set(l.s1);E2.set(l.s2);q('ea1').value=l.a1;q('ea2').value=l.a2;
-  q('eD').value=dayKey(l.ts);q('eD').max=dayKey(Date.now());q('eT').value=_p2(d.getHours())+':'+_p2(d.getMinutes());q('eU').value=l.dur||0;
+  q('eD').value=dayKey(l.ts);q('eD').max=dayKey(Date.now());{const sh=()=>{const v=q('eD').value;if(!v){q('eDTxt').textContent='dd mmm yyyy';return}const p=v.split('-').map(Number);q('eDTxt').textContent=_p2(p[2])+' '+MON3[p[1]-1]+' '+p[0]};sh();q('eD').addEventListener('change',sh);q('eD').addEventListener('click',()=>{try{q('eD').showPicker()}catch(e){}})}q('eT').value=_p2(d.getHours())+':'+_p2(d.getMinutes());q('eU').value=l.dur||0;
   let r=null,ts=NaN;
   function chk(){
-    r=calcRange(E1.get(),parseInt(q('ea1').value)||0,E2.get(),parseInt(q('ea2').value)||0);
-    const p=q('eD').value.split('-').map(Number),t=(q('eT').value||'12:00').split(':').map(Number);
+    r=calcRange(E1.get()||l.s1,parseInt(q('ea1').value)||l.a1,E2.get()||l.s2,parseInt(q('ea2').value)||l.a2);
+    const p=(q('eD').value||dayKey(l.ts)).split('-').map(Number),t=(q('eT').value||(_p2(d.getHours())+':'+_p2(d.getMinutes()))).split(':').map(Number);
     ts=p.length===3?new Date(p[0],p[1]-1,p[2],t[0],t[1],0,0).getTime():NaN;
     let err=r.err||(isNaN(ts)?'Tanggal tidak valid':(ts>Date.now()+6e4?'Waktu yang dipilih belum terjadi':''));
     q('eRes').innerHTML=err?`<span style="color:#b91c1c">⚠️ ${esc(err)}</span>`:`Total: <b>${fmt(r.ayat)}</b> ayat | <b>${fmt(r.pages)}</b> halaman | Juz <b>${r.j1===r.j2?r.j1:r.j1+'–'+r.j2}</b>`;
@@ -1506,7 +1519,7 @@ function editLog(id){
   };
   const doEdit=async()=>{
     if(!r||r.err||isNaN(ts))return;
-    const nl=Object.assign({},l,{ts,s1:r.s1,a1:r.a1,s2:r.s2,a2:r.a2,ayat:r.ayat,pages:r.pages,p1:r.p1,p2:r.p2,j1:r.j1,j2:r.j2,dur:Math.min(1440,Math.max(0,parseInt(q('eU').value)||0))});
+    const nl=Object.assign({},l,{ts,s1:r.s1,a1:r.a1,s2:r.s2,a2:r.a2,ayat:r.ayat,pages:r.pages,p1:r.p1,p2:r.p2,j1:r.j1,j2:r.j2,dur:q('eU').value===''?(l.dur||0):Math.min(1440,Math.max(0,parseInt(q('eU').value)||0))});
     const b=q('eSave');b.disabled=true;b.textContent='Menyimpan…';
     try{
       const row=logToRow(nl,ME.id);delete row.user_id;
@@ -1570,6 +1583,7 @@ function releaseWake(){if(wake){const w=wake;wake=null;w.release().catch(()=>{})
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&running)requestWake()});
 
 /* --- tampilan: kartu timer, mini bar, judul tab, PiP --- */
+let floatOn=false;
 function paint(){
   const e=elapsed(),txt=clockText(),on=active();
   $('clock').textContent=txt;$('clock').classList.toggle('fin',ended);
@@ -1579,15 +1593,15 @@ function paint(){
   $('saveTime').disabled=!(ended&&e>=1000);
   ['cdMin','cdSec','modeSw','modeCd'].forEach(id=>$(id).disabled=on);
   $('presets').querySelectorAll('.chip').forEach(c=>c.disabled=on);
-  const show=on&&curTab!=='timer';
-  $('mini').hidden=!show;document.body.classList.toggle('hasMini',show);
+  const show=on&&(curTab!=='timer'||floatOn);
+  $('mini').hidden=!show;$('mini').classList.toggle('float',floatOn&&show);document.body.classList.toggle('hasMini',show&&!floatOn);
   $('miniMode').textContent=(mode==='sw'?'Stopwatch':'Timer')+(ended?' · Selesai':(running?'':' · Dijeda'));
   $('miniClock').textContent=txt;
   $('miniAct').textContent=ended?'Catat':(running?'Jeda':'Lanjut');
   document.title=on?txt+' · Tilawah Tracking':'Tilawah Tracking';
   if(pip){try{const d=pip.document;d.getElementById('pn').textContent=nowTxt();d.getElementById('pt').textContent=tmTxt();d.getElementById('ps').textContent=hmsUp(e);d.getElementById('pm').textContent=ended?'Sesi selesai':(running?'Sedang berjalan':(acc>0?'Dijeda':'Siap'));d.getElementById('pb').textContent=ended?'Catat':(running?'Jeda':(acc>0?'Lanjut':'Mulai'));d.getElementById('pe').disabled=ended||e<1000}catch(err){}}
   updatePop();
-  $('pipBtn').textContent=pip?'🪟 Tutup PiP':'🪟 Mengambang (PiP)';
+  $('pipBtn').textContent=(pip||floatOn)?'🪟 Tutup PiP':'🪟 Mengambang (PiP)';
 }
 function tick(){if(mode==='cd'&&running&&elapsed()>=cdTotal){finish(true);return}paint()}
 function finish(natural){
@@ -1651,6 +1665,14 @@ $('resetBtn').onclick=()=>{if(ended&&elapsed()>=60000&&!confirm('Reset tanpa men
 $('saveTime').onclick=recordSession;
 $('miniGo').onclick=()=>openStartPop();
 $('miniAct').onclick=()=>{ended?recordSession():toggleRun()};
+(()=>{const m=$('mini');let d=null,moved=false;
+  m.addEventListener('pointerdown',e=>{if(!m.classList.contains('float')||e.target.closest('.act'))return;const r=m.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top,sx:e.clientX,sy:e.clientY};moved=false;try{m.setPointerCapture(e.pointerId)}catch(x){}});
+  m.addEventListener('pointermove',e=>{if(!d)return;if(Math.abs(e.clientX-d.sx)+Math.abs(e.clientY-d.sy)>6)moved=true;if(!moved)return;
+    const W=window.innerWidth,H=window.innerHeight,r=m.getBoundingClientRect();
+    m.style.right='auto';m.style.left=Math.max(4,Math.min(W-r.width-4,e.clientX-d.x))+'px';m.style.top=Math.max(4,Math.min(H-r.height-4,e.clientY-d.y))+'px'});
+  const up=()=>{d=null};m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
+  m.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();e.preventDefault();moved=false}},true);
+})();
 $('soundBtn').onclick=chime;
 function setMode(m){mode=m;$('modeSw').classList.toggle('on',m==='sw');$('modeCd').classList.toggle('on',m==='cd');$('cdSet').style.display=m==='cd'?'block':'none';resetState()}
 $('modeSw').onclick=()=>{if(!active())setMode('sw')};$('modeCd').onclick=()=>{if(!active())setMode('cd')};
@@ -1660,9 +1682,11 @@ $('presets').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(active())ret
 
 /* --- Document Picture-in-Picture --- */
 const pipOK='documentPictureInPicture' in window;
+function setFloat(v){floatOn=v;paint()}
 async function togglePip(){
   if(pip){pip.close();return}
-  if(!pipOK){toast('PiP butuh Chrome/Edge desktop terbaru');return}
+  if(floatOn){setFloat(false);toast('Timer mengambang dimatikan');return}
+  if(!pipOK){setFloat(true);if(active()){if(!$('startPop').hidden)closeStart();toast('Timer mengambang aktif — seret untuk memindahkan')}else toast('Timer akan tampil mengambang di layar saat sesi dimulai');return}
   try{
     pip=await documentPictureInPicture.requestWindow({width:340,height:330});
     const d=pip.document,st=d.createElement('style');
@@ -1673,7 +1697,7 @@ async function togglePip(){
     d.getElementById('pe').onclick=()=>{if(!ended&&elapsed()>=1000)finish(false)};
     pip.addEventListener('pagehide',()=>{pip=null;paint()});
     paint();
-  }catch(e){pip=null;toast('PiP tidak bisa dibuka')}
+  }catch(e){pip=null;setFloat(true);toast('Jendela PiP tidak tersedia, memakai timer mengambang di dalam aplikasi')}
 }
 $('pipBtn').onclick=togglePip;
 if(!pipOK){$('pipBtn').title='Browser ini belum mendukung Document PiP'}
@@ -2220,7 +2244,7 @@ function updatePop(){
   $('spEnd').disabled=ended||e<1000;$('spReset').disabled=!on;
   ['spDur','spPg','spAy'].forEach(id=>$(id).disabled=on);
   $('spChips').querySelectorAll('button').forEach(x=>x.disabled=on);
-  $('spPip').textContent=pip?'🪟 Tutup jendela':'🪟 Selalu tampil';
+  $('spPip').textContent=(pip||floatOn)?'🪟 Tutup jendela':'🪟 Selalu tampil';
   const sb=$('spSet');sb.disabled=on;sb.classList.toggle('ok',spSetOn&&!on);sb.firstChild.textContent=(spSetOn&&!on?'✅ Target Sesi Ditetapkan ':'🎯 Set Target Sesi Ini ');
   const t=window.SESS_T;
   $('spRecap').textContent=(on||spSetOn)&&t?`Target sesi: ${t.dur?t.dur+' menit · ':''}${t.pg?fmt(t.pg)+' halaman · ':''}${t.ay?t.ay+' ayat':''}`.replace(/ · $/,'')+(ended?` — terpakai ${durText(e)}`:''):'';
@@ -2934,6 +2958,41 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
     $('instBarX').onclick=()=>{bar.remove();lsPut('tilawah-instbar.v1','1')};
   }catch(e){}
 })();
+
+/* ===== tanggal sesi (Masehi + Hijriah) di Start Tilawah ===== */
+function rtFillHij(ts){
+  if(!HIJRI_OK)return;
+  try{const h=hij(ts);
+   const D=$('rtHD'),M=$('rtHM'),Y=$('rtHY');
+   if(!D.options.length){for(let i=1;i<=30;i++)D.add(new Option(i,i));HNAMES.forEach((n,i)=>M.add(new Option(n,i+1)))}
+   const cy=hij(Date.now()).y;Y.innerHTML='';for(let y=cy;y>=cy-3;y--)Y.add(new Option(y+' H',y));
+   D.value=h.d;M.value=h.m;Y.value=h.y;
+  }catch(e){}
+}
+function rtSetDate(key){
+  const el=$('rtDate');if(!el)return;
+  el.max=dayKey(Date.now());el.value=key;
+  const p=key.split('-').map(Number),t=new Date(p[0],p[1]-1,p[2],12).getTime();rtFillHij(t);
+  $('rtMTxt').textContent='📅 '+String(p[2]).padStart(2,'0')+' '+new Date(t).toLocaleDateString('id-ID',{month:'long'})+' '+p[0];
+  try{const h=hij(t);$('rtHTxt').textContent='🌙 '+String(h.d).padStart(2,'0')+' '+HNAMES[h.m-1]+' '+h.y+' H'}catch(e){}
+}
+function rtFromHijri(){
+  const y=+$('rtHY').value,m=+$('rtHM').value,d=+$('rtHD').value,t0=Date.now();
+  for(let k=0;k<1500;k++){const t=t0-k*864e5;try{const h=hij(t);if(h.y===y&&h.m===m&&h.d===d){rtSetDate(dayKey(t));recalc();return}}catch(e){}}
+  toast('Tanggal Hijriah itu tidak valid atau belum terjadi');rtSetDate($('rtDate').value||dayKey(Date.now()));
+}
+{
+  const el=$('rtDate');
+  if(el){
+    if(!HIJRI_OK)$('rtHijF').style.display='none',$('rtDateRow').style.gridTemplateColumns='1fr';
+    el.addEventListener('change',()=>{if(!el.value)el.value=dayKey(Date.now());rtSetDate(el.value);recalc()});
+    ['rtHD','rtHM','rtHY'].forEach(id=>$(id).addEventListener('change',rtFromHijri));
+    el.addEventListener('click',()=>{try{el.showPicker()}catch(e){}});
+    $('rtHBtn').onclick=()=>{$('rtHPop').hidden=!$('rtHPop').hidden};
+    $('rtHOk').onclick=()=>{$('rtHPop').hidden=true};
+    rtSetDate(dayKey(Date.now()));
+  }
+}
 
 /* ===== CHECK LIST IBADAH ===== */
 const IBD=[['Shalat Wajib',[['subuh','🌅','Shalat Subuh'],['dzuhur','☀️','Shalat Dzuhur'],['ashar','🌤️','Shalat Ashar'],['maghrib','🌇','Shalat Maghrib'],['isya','🌃','Shalat Isya']]],

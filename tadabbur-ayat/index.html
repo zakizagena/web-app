@@ -42,16 +42,20 @@ html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jaka
 .tdi-spin{display:inline-block;width:18px;height:18px;border:3px solid var(--green-soft);border-top-color:var(--green);border-radius:50%;animation:tdis .8s linear infinite;vertical-align:-4px;margin-right:8px}
 @keyframes tdis{to{transform:rotate(360deg)}}
 .tdi-note{font-size:12px;color:var(--muted);background:var(--gold-soft);border-radius:12px;padding:10px 12px;margin-top:6px}
-.tdi-home{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-weight:700;font-size:13px;color:var(--green);text-decoration:none;background:var(--green-soft);padding:8px 12px;border-radius:10px}
+.tdi-home{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 14px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#B45309,#D97706 55%,#065F46);box-shadow:0 6px 18px rgba(180,83,9,.25);transition:transform .12s}
+.tdi-home:active{transform:scale(.98)}
+.tdi-home .hi{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.tdi-home .hi svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tdi-home .ht{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.tdi-home .ht b{font-size:15px}.tdi-home .ht small{font-size:12px;opacity:.9}
+.tdi-home .ha{font-size:24px;font-weight:700;opacity:.9}
 .tdi-foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 </style>
 </head>
 <body>
 <div class="tdi-wrap">
 
-  <a class="tdi-home" id="tdiHome" href="../" hidden>‹ Kembali ke Beranda</a>
-
-  <header class="tdi-top">
+    <header class="tdi-top">
     <div>
       <h1>Tadabbur Ayat</h1>
       <small>Daftar isi halaman tadabbur</small>
@@ -71,7 +75,12 @@ html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jaka
 
   <div id="tdiList"><div class="tdi-state"><span class="tdi-spin"></span>Memuat daftar dari GitHub…</div></div>
 
-  <div class="tdi-note">Daftar ini dibaca otomatis dari isi folder di GitHub. Unggah file .html baru ke folder ini, lalu muat ulang halaman; tidak perlu mengubah file index.</div>
+
+  <a class="tdi-home" id="tdiHome" href="https://zakizagena.github.io/web-app/teman-ibadah/">
+    <span class="hi"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>
+    <span class="ht"><b>Kembali ke Beranda</b><small>Teman IBADAH ANDA</small></span>
+    <span class="ha">›</span>
+  </a>
 
   <footer class="tdi-foot">Tadabbur Ayat by @ANZ Family</footer>
 </div>
@@ -86,7 +95,7 @@ var CFG = {
   repo  : 'web-app',         // nama repository
   dir   : 'tadabbur-ayat',   // folder yang dipindai
   branch: 'main',
-  homeUrl: '',               // contoh: '../teman-ibadah/' ; kosong = tombol Beranda disembunyikan
+  homeUrl: 'https://zakizagena.github.io/web-app/teman-ibadah/',
   cacheMenit: 10,            // lama cache daftar di perangkat
   /* cadangan bila GitHub tidak bisa dihubungi (mis. preview lokal) */
   cadangan: [
@@ -226,7 +235,7 @@ function load(force){
 
 $('tdiSearch').addEventListener('input', render);
 $('tdiReload').addEventListener('click', function(){ load(true); });
-if(CFG.homeUrl){ var hb = $('tdiHome'); hb.href = CFG.homeUrl; hb.hidden = false; }
+$('tdiHome').href = CFG.homeUrl;
 load(false);
 })();
 </script>

@@ -483,6 +483,8 @@ body.popOn{overflow:hidden}
 .cbh h2{margin:0!important}
 #v-timer .cb.b .row{grid-template-columns:1fr 92px 46px}.svic{font-size:20px;border:0;border-radius:12px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(217,119,6,.3)}
 .pbar{margin-top:10px}.pbar .pt{font-size:12.5px;font-weight:700;color:#064E3B;margin-bottom:5px}.pbar .pt b{font-size:14px}.pbar .tr{height:16px;border-radius:999px;background:#E7E5E4;overflow:hidden}.pbar .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#10B981,#0D9488);transition:width .4s}.pbar.hit .tr i{background:linear-gradient(90deg,#F59E0B,#D97706)}
+.kpisec{margin:18px 0 14px;padding:12px 10px 4px;border-radius:20px;background:linear-gradient(160deg,#F0FDFA,#EEF2FF);border:2px solid #99F6E4;box-shadow:0 8px 20px rgba(13,148,136,.12);position:relative}.kpisec::before{content:"";position:absolute;left:12%;right:12%;top:-11px;height:0;border-top:2px dashed #94A3B8}.kpisec .tgh{margin-top:0}
+#instBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:9000;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#064E3B,#0F766E);color:#fff;border-radius:16px;padding:10px 12px;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.3)}#instBar span{flex:1}#instBar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#FDE68A;color:#78350F;cursor:pointer}#instBar #instBarX{background:transparent;color:#fff;padding:6px 8px}
 .tgsv{font-size:20px;border:0;border-radius:12px;background:#fff;color:#065F46;cursor:pointer;padding:6px 12px;box-shadow:0 3px 8px rgba(0,0,0,.25);margin-top:4px;align-self:flex-start}
 .contic{font:inherit;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0284C7,#4F46E5);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;box-shadow:0 4px 10px rgba(79,70,229,.3)}
 .contic[disabled]{opacity:.45;cursor:not-allowed}
@@ -664,7 +666,7 @@ body.popOn{overflow:hidden}
     </div>
     <div class="card"><h2>Bagikan &amp; pasang aplikasi</h2>
       <div class="acts">
-        <div class="acts2"><button class="btn wa wab" id="waBtn"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.7 1.5 5.7 1.5 6.9 0 12.6-5.6 12.6-12.5S22.9 3 16 3zm0 22.9c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.4 1.1 1.2-4.2-.3-.4a10.3 10.3 0 0 1-1.6-5.5C5.5 9.8 10.2 5.200 16 5.200s10.500 4.600 10.500 10.300S21.800 25.900 16 25.900zm5.700-7.700c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300 1.800.8 2.500.8 3.400.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.3z"/></svg>Salin Laporan</button><button class="btn wa wab odj" id="odojBtn"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.7 1.5 5.7 1.5 6.9 0 12.6-5.6 12.6-12.5S22.9 3 16 3zm0 22.9c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.4 1.1 1.2-4.2-.3-.4a10.3 10.3 0 0 1-1.6-5.5C5.5 9.8 10.2 5.200 16 5.200s10.500 4.600 10.500 10.300S21.800 25.900 16 25.900zm5.700-7.700c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300 1.800.8 2.500.8 3.400.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.3z"/></svg>Laporan ODOJ</button></div>
+        <div class="acts2"><button class="btn wa wab odj" id="odojBtn"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.7 1.5 5.7 1.5 6.9 0 12.6-5.6 12.6-12.5S22.9 3 16 3zm0 22.9c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.4 1.1 1.2-4.2-.3-.4a10.3 10.3 0 0 1-1.6-5.5C5.5 9.8 10.2 5.200 16 5.200s10.500 4.600 10.500 10.300S21.800 25.900 16 25.900zm5.700-7.700c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300 1.800.8 2.500.8 3.400.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.3z"/></svg>Laporan ODOJ</button><button class="btn wa wab" id="waBtn"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.7 1.5 5.7 1.5 6.9 0 12.6-5.6 12.6-12.5S22.9 3 16 3zm0 22.9c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.4 1.1 1.2-4.2-.3-.4a10.3 10.3 0 0 1-1.6-5.5C5.5 9.8 10.2 5.200 16 5.200s10.500 4.600 10.500 10.300S21.800 25.900 16 25.900zm5.700-7.700c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300 1.800.8 2.500.8 3.400.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.3z"/></svg>Salin Laporan</button></div>
         <div class="acts2"><button class="btn ghost" id="instBtn">📲 Pasang di Layar Utama</button><button class="btn ghost" id="shareBtn">🔗 Bagikan Aplikasi</button></div>
       </div>
       <p class="note">Laporan mengikuti periode yang sedang dipilih. Pasang aplikasi agar terbuka seperti aplikasi biasa di HP, tablet, atau komputer, dan bagikan tautannya ke keluarga dan teman.</p>
@@ -1993,9 +1995,10 @@ function openTargetPop(){
   drawTarget();$('sheet').hidden=false;
   setTimeout(()=>{try{const v=$('tgVal');v.focus({preventScroll:true});v.select()}catch(e){}},80);
 }
+const tgKh=(x,u)=>u==='juz'&&x>=30?` (${fmt(x/30)} kali khatam)`:'';
 function tgTilesHtml(){
   const P=tgPD(),u=tp.unit;
-  return['day','week','month','year'].map(p=>`<button class="tgt${p===tp.period?' on':''}" data-p="${p}"><small>${tgPLabel(p)}</small><b>${tgFmt(tgToU(tp.pg,u)*P[p],u)}</b><i>${tgUS(u)}</i></button>`).join('');
+  return['day','week','month','year'].map(p=>`<button class="tgt${p===tp.period?' on':''}" data-p="${p}"><small>${tgPLabel(p)}</small><b>${tgFmt(tgToU(tp.pg,u)*P[p],u)}</b><i>${tgUS(u)}${tgKh(tgToU(tp.pg,u)*P[p],u)}</i></button>`).join('');
 }
 function tgEqHtml(){return`Setara per hari: <b>${tgR(tp.pg)}</b> halaman · <b>≈ ${Math.round(tp.pg*tgTA()/TOTAL_PAGES).toLocaleString('id-ID')}</b> ayat · <b>${fmt(tp.pg/20)}</b> juz`}
 function tgConvHtml(S){
@@ -2014,12 +2017,14 @@ function drawTarget(){
     <div class="tgupd"><div class="tgut">✏️ SET/UPDATE TARGET ANDA DI SINI</div>
     <label class="lbl">Jenis target</label><div class="seg three" id="tgUnit">${['juz','page','ayat'].map(x=>`<button data-u="${x}" class="${x===u?'on':''}">${tgUN[x].n}</button>`).join('')}</div>
     <label class="lbl">Target untuk</label><div class="seg five" id="tgPer">${keys.map(p=>`<button data-p="${p}" class="${!sp&&p===per?'on':''}">${TGPN[p]}</button>`).join('')}${HIJRI_OK?`<button class="tgsp${sp?' on':''}" id="tgSp" type="button" title="Target Khusus per bulan Hijriah">⭐ Khusus</button>`:''}</div>
-    ${SP?`<div class="tgbig tgsplit"><div class="tgl"><small>① TARGET HARIAN BULAN INI</small><input type="number" id="tgVal" inputmode="decimal" min="0" step="any" value="${vs}" aria-label="Jumlah target harian"><span>${tgUN[u].n.toUpperCase()} per ${SP?'HARI':TGPU[per]}</span><em class="tgnote">✎ tuliskan/update target anda disini</em><button class="tgsv" id="tgSaveIc" type="button" title="Simpan target baru" aria-label="Simpan target baru">💾 Simpan</button></div><div class="tgr" id="tgConv">${tgConvHtml(SP)}</div></div>`:`<div class="tgbig"><input type="number" id="tgVal" inputmode="decimal" min="0" step="any" value="${vs}" aria-label="Jumlah target"><div class="tgcol"><span>${tgUN[u].n.toUpperCase()} per ${SP?'HARI':TGPU[per]}</span><em class="tgnote">✎ tuliskan/update target anda disini</em><button class="tgsv" id="tgSaveIc" type="button" title="Simpan target baru" aria-label="Simpan target baru">💾 Simpan</button></div></div>`}
+    ${SP?`<div class="tgbig tgsplit"><div class="tgl"><small>① TARGET HARIAN BULAN INI</small><input type="number" id="tgVal" inputmode="decimal" min="0" step="any" value="${vs}" aria-label="Jumlah target harian"><span>${tgUN[u].n.toUpperCase()} per ${SP?'HARI':TGPU[per]}${tgKh(v,u)}</span><em class="tgnote">✎ tuliskan/update target anda disini</em><button class="tgsv" id="tgSaveIc" type="button" title="Simpan target baru" aria-label="Simpan target baru">💾 Simpan</button></div><div class="tgr" id="tgConv">${tgConvHtml(SP)}</div></div>`:`<div class="tgbig"><input type="number" id="tgVal" inputmode="decimal" min="0" step="any" value="${vs}" aria-label="Jumlah target"><div class="tgcol"><span>${tgUN[u].n.toUpperCase()} per ${SP?'HARI':TGPU[per]}${tgKh(v,u)}</span><em class="tgnote">✎ tuliskan/update target anda disini</em><button class="tgsv" id="tgSaveIc" type="button" title="Simpan target baru" aria-label="Simpan target baru">💾 Simpan</button></div></div>`}
     </div>
     ${tipTxt?`<div class="tgtip" id="tgTip" style="--ax:${ax}%">${esc(tipTxt)}</div>`:''}
     ${sp?`<label class="lbl">Bulan Hijriah ${SP.y} H</label><div class="tgmon" id="tgMon">${HNAMES.map((n,i)=>`<button data-m="${i+1}" class="${i+1===tp.spM?'on':''}${i+1===hij(now).m?' now':''}">${n}</button>`).join('')}</div>`:''}
+    <div class="kpisec">
     ${SP?`<div class="tgh"><div class="tk">🎯 KPI TILAWAH</div><h2>Rencana Target Baru ANDA</h2></div><div class="tgeq">🗓️ ${esc(fmtD(SP.s,1))} – ${esc(fmtD(SP.e,1))} (${SP.days} hari). Menyimpan akan <b>mereset semua target di bulan ini</b>, termasuk hari yang sudah lewat.</div>`:`<div class="tgh"><div class="tk">🎯 KPI TILAWAH</div><h2>Rencana Target Baru ANDA</h2></div><div class="tgtiles" id="tgTiles">${tgTilesHtml()}</div>`}
     <div class="tgeq" id="tgEq">${tgEqHtml()}</div>
+    </div>
     <div class="acts"><button class="btn" id="tgSaveBtn" style="display:none"${tp.pg>0?'':' disabled'}>${sp?'Simpan Target Bulan '+HNAMES[SP.m-1]:'Simpan Target'}</button><button class="btn ghost" id="tgCancel">TUTUP</button></div>
     ${hist?`<div class="tghist"><b>Riwayat target</b>${hist}</div>`:''}</div>`;
   const val=$('tgVal');
@@ -2161,7 +2166,7 @@ function odojText(day){
     if(tm)A.push(`⏱ *${minTxt(tm)}*`);
     A.push(`📚 ${L.length} sesi`);
   }
-  A.push('━━━━━━━━━━━━━━','🤲 _Semoga Allah menerima amal tilawah kita. Aamiin_','🌿 _Tilawah Tracking by @ANZ Family_');
+  A.push('━━━━━━━━━━━━━━','🤲 _Allahummarhamnaa bil Qur\'aan.._','🌿 _Tilawah Tracking by @ANZ Family_');
   return A.join('\n');
 }
 function openOdoj(){
@@ -2741,6 +2746,19 @@ $('shareBtn').onclick=async()=>{
 
 /* ===== PWA: manifest.json + service worker (opsional, jika sw.js tersedia) ===== */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+/* ===== Ajakan pasang shortcut (HP/tablet) ===== */
+(function(){
+  try{
+    const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(!mob||isStandalone()||sandboxy||lsGet('tilawah-instbar.v1')==='1')return;
+    const bar=document.createElement('div');bar.id='instBar';
+    bar.innerHTML='<span>📲 Pasang <b>Tilawah Tracking</b> di layar utama</span><button type="button" id="instBarGo">Pasang</button><button type="button" id="instBarX" aria-label="Tutup">✕</button>';
+    document.body.appendChild(bar);
+    $('instBarGo').onclick=()=>{bar.remove();$('instBtn').click()};
+    $('instBarX').onclick=()=>{bar.remove();lsPut('tilawah-instbar.v1','1')};
+  }catch(e){}
+})();
 
 /* ===== INIT ===== */
 renderHijriHeader();

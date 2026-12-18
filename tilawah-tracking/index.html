@@ -599,10 +599,10 @@ body.popOn{overflow:hidden}
     </div></div>
     <div class="hsec hs-b"><div class="hst"><span>🤝</span> Teman Ibadah ANDA</div>
     <div class="t3g">
-      <button class="t3 c-emerald" data-go="ibadah" type="button"><span class="t3i">✅</span><b>Check List Ibadah</b><small>Pantau ibadah harian Anda</small></button>
-      <button class="t3 c-purple" data-go="dzikir" type="button"><span class="t3i">📿</span><b>Tadabbur Dzikir &amp; Doa</b><small>Merenungi dzikir dan doa</small></button>
-      <button class="t3 c-rose" data-go="tadabbur" type="button"><span class="t3i">💡</span><b>Tadabbur Ayat</b><small>Panduan merenungi makna ayat</small></button>
-      <button class="t3 c-gold" data-go="fadhilah" type="button"><span class="t3i">🌟</span><b>Fadhilah Amal</b><small>Keutamaan amal shalih</small></button>
+      <button class="t3 c-emerald" data-soon="Check List Ibadah" type="button"><span class="t3i">✅</span><b>Check List Ibadah</b><small>Pantau Progress Ibadah Harian Anda ... Set KPI Anda sendiri &amp; Pantau Progressnya ...!!!</small></button>
+      <button class="t3 c-purple" data-soon="Tadabbur Dzikir &amp; Doa" type="button"><span class="t3i">📿</span><b>Tadabbur Dzikir &amp; Doa</b><small>Tadabbur Dzikir &amp; Doa sesuai Al Quran &amp; Hadits Shahih</small></button>
+      <button class="t3 c-rose" data-soon="Tadabbur Ayat" type="button"><span class="t3i">💡</span><b>Tadabbur Ayat</b><small>Tadabbur makna Ayat-ayat Al Quran</small></button>
+      <button class="t3 c-gold" data-soon="Fadhilah Amal" type="button"><span class="t3i">🌟</span><b>Fadhilah Amalan-amalan Ringan Berpahala Besar...</b><small>Keutamaan amal shalih</small></button>
     </div></div>
     <div class="hm-cols" hidden><div class="hm-c t" id="hTg"></div><div class="hm-c p" id="hPr"></div></div>
     <div class="hm-b" hidden><div class="hm-bh"><i><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b>Grafik Progres Tilawah Hari Ini</b><span>Realisasi dibanding target harian Anda</span></div></div>
@@ -2937,6 +2937,27 @@ $('ibdList').onclick=e=>{
   a.has(id)?a.delete(id):a.add(id);lsPut(ibdKey(),JSON.stringify([...a]));renderIbadah();
 };
 $('ibdReset').onclick=()=>{lsPut(ibdKey(),'[]');renderIbadah();toast('Centang hari ini dikosongkan')};
+
+/* ===== Fitur "segera hadir" ===== */
+function openSoon(name){
+  if($('soonPop'))$('soonPop').remove();
+  const o=document.createElement('div');o.id='soonPop';
+  o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,40,30,.65);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)';
+  o.innerHTML=`<div role="alertdialog" aria-modal="true" style="max-width:380px;width:100%;background:linear-gradient(160deg,#fff,#FFF7ED 60%,#F5F3FF);border-radius:24px;padding:26px 20px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)">
+   <div style="font-size:54px;line-height:1">⏳🕌</div>
+   <div style="margin:8px 0 2px;font-size:12px;font-weight:800;letter-spacing:1.5px;color:#B45309;text-transform:uppercase">${name}</div>
+   <h3 style="margin:0 0 10px;color:#065F46;font-size:22px">Sabar ya... 🌙</h3>
+   <p style="margin:0 0 8px;color:#292524;font-size:15px;line-height:1.5"><b>Aplikasinya segera hadir untuk Anda.</b></p>
+   <p style="margin:0 0 10px;color:#44403c;font-size:14px;line-height:1.5">Doakan semoga Allah mudahkan dan berkahi semuanya... 🤲</p>
+   <p style="margin:0 0 16px;color:#7C2D12;font-size:15px;font-weight:800">Jazakumullahu khairan 💚</p>
+   <button class="btn" id="soonHome">🏠 Kembali ke Beranda</button>
+   <button class="btn ghost" id="soonX" style="margin-top:10px">Tutup</button></div>`;
+  document.body.appendChild(o);
+  const cl=()=>o.remove();
+  o.querySelector('#soonX').onclick=cl;o.querySelector('#soonHome').onclick=()=>{cl();goTab('home')};
+  o.addEventListener('click',e=>{if(e.target===o)cl()});
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-soon]');if(b)openSoon(b.dataset.soon)});
 
 /* ===== INIT ===== */
 renderHijriHeader();

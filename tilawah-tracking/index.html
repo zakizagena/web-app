@@ -387,6 +387,7 @@ body.popOn{overflow:hidden}
 .tgupd{position:relative;border-radius:20px;padding:14px 12px 4px;margin:4px 0 14px;background:linear-gradient(160deg,#FFFBEB,#FEF3C7 55%,#FFEDD5);border:2px solid #F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.18),0 10px 24px rgba(180,83,9,.18)}
 .tgupd .tgut{display:inline-block;position:absolute;top:-11px;left:14px;font-size:11px;font-weight:800;letter-spacing:.6px;color:#fff;background:linear-gradient(135deg,#B45309,#EA580C);border-radius:999px;padding:3px 12px;box-shadow:0 4px 10px rgba(234,88,12,.35)}
 .tgupd .tgbig{margin-bottom:10px}
+.seg.five{grid-template-columns:repeat(5,1fr);margin-bottom:10px}.seg.five button{font-size:11.5px;padding:9px 2px}.seg.five .tgsp{grid-column:auto;margin:0;padding:9px 2px;font-size:11.5px}
 .seg.four .tgsp{grid-column:1/-1;margin:4px 0 0;padding:9px;font-size:12.5px}
 .tgsp{width:100%;font:inherit;font-weight:800;font-size:13.5px;border:1.5px dashed #BE185D;background:rgba(255,255,255,.7);color:#BE185D;border-radius:14px;padding:11px;margin:0 0 12px;cursor:pointer}
 .tgsp.on{border-style:solid;border-color:transparent;color:#fff;background:linear-gradient(135deg,#BE185D,#EA580C);box-shadow:0 6px 16px rgba(190,24,93,.3)}
@@ -601,7 +602,7 @@ body.popOn{overflow:hidden}
       <label class="lbl" for="dur">Durasi Tilawah (menit)</label>
       <input type="number" id="dur" inputmode="numeric" min="0" max="1440" placeholder="Opsional, isi manual atau dari Timer">
       <div class="hint" id="durHint"></div></div>
-      <button class="btn gold savebig" id="saveBtn" style="margin:2px 0 12px">💾 Simpan Catatan Tilawah</button>
+      <button class="btn gold savebig" id="saveBtn" style="display:none">💾 Simpan Catatan Tilawah</button>
       <div class="card result" id="result" aria-live="polite" style="margin-bottom:0"></div>
     </div>
     <details class="card dhist" id="tHist" style="margin-top:12px"><summary>📜 Historical Tilawah <span id="tHistN"></span></summary><div class="tinfo" id="tHistInfo"></div><div class="tsub">📅 Tilawah Hari Ini</div><div class="hscroll" id="tHistToday"></div><div class="tsub">📚 Riwayat Semua Tilawah</div><div class="hscroll" id="tHistList"></div></details>
@@ -1274,7 +1275,25 @@ async function doSave(late){
   }catch(e){toast('Gagal menyimpan, periksa koneksi lalu coba lagi')}
   finally{saving=false;btn.textContent=late?'Periksa & Simpan Sesi Terlewat':'Simpan Catatan Tilawah';recalc()}
 }
-$('saveIc').onclick=()=>$('saveBtn').click();
+function confirmSaveRT(){
+  recalc();
+  if($('rtPop'))$('rtPop').remove();
+  const ok=!!cur&&!$('saveBtn').disabled,dm=parseFloat($('dur').value)||0;
+  const o=document.createElement('div');o.id='rtPop';
+  o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,40,30,.6);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)';
+  o.innerHTML=`<div role="alertdialog" aria-modal="true" style="max-width:400px;width:100%;background:linear-gradient(160deg,#fff,#FFF7ED);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)">
+   <div style="font-size:42px;line-height:1">🧐</div>
+   <h3 style="margin:8px 0 6px;color:#065F46;font-size:19px">Check sekali lagi Catatan Sesi Tilawah ANDA</h3>
+   <p style="margin:0 0 10px;color:#44403c;font-size:14px">Apakah data tilawah berikut sudah benar?</p>
+   <div style="background:#fff;border:1px solid #fde68a;border-radius:14px;padding:12px;margin-bottom:16px;text-align:left;font-size:14px;line-height:1.6">
+   ${ok?`<div>📖 <b>Awal:</b> ${esc(SURAH_NAMES[cur.s1-1])} ayat ${cur.a1}</div><div>🏁 <b>Akhir:</b> ${esc(SURAH_NAMES[cur.s2-1])} ayat ${cur.a2}</div><div style="color:#065F46">${fmt(cur.ayat)} ayat · ${fmt(cur.pages)} halaman · Juz ${cur.j1===cur.j2?cur.j1:cur.j1+'–'+cur.j2}${dm?' · '+dm+' menit':''}</div>`:`<div style="color:#b91c1c">⚠️ Rentang bacaan belum valid. Perbaiki dulu surah &amp; ayat awal/akhir.</div>`}</div>
+   <button class="btn" id="rtYes"${ok?'':' disabled'}>Iya, Sudah BENAR — Simpan Sesi</button>
+   <button class="btn gold" id="rtNo" style="margin-top:10px">Belum, Saya Check Lagi..</button></div>`;
+  document.body.appendChild(o);
+  o.querySelector('#rtNo').onclick=()=>{o.remove();const f=$('a1');try{f.scrollIntoView({behavior:'smooth',block:'center'});f.focus();f.select()}catch(e){}toast('Periksa kembali Surah & Ayat awal dan akhir')};
+  o.querySelector('#rtYes').onclick=()=>{o.remove();$('saveBtn').click()};
+}
+$('saveIc').onclick=confirmSaveRT;
 $('saveBtn').onclick=()=>doSave(false);
 $('saveLate').onclick=()=>confirmLate();
 $('saveLateIc').onclick=()=>$('saveLate').click();
@@ -1948,9 +1967,10 @@ function renderKpi(){
 }
 
 /* --- Popup Set Target Tilawah --- */
-let tp={period:'day',unit:'page',pg:0,mode:'reg',spM:1,tip:null};
+let tp={period:'day',unit:'juz',pg:0,mode:'reg',spM:1,tip:null};
 const TGTIP={day:'Target untuk hari ini dan hari-hari selanjutnya...',week:'Target untuk Sepekan Kedepan...',month:'Target untuk Bulan ini dan selanjutnya...',year:'Target untuk Setahun Kedepan...',sp:'Target khusus satu bulan Hijriah pilihan Anda. Menimpa semua target di bulan itu...'};
 const TGPN={day:'Harian',week:'Pekanan',month:'Bulanan',year:'Tahunan'};
+const TGPU={day:'HARI',week:'PEKAN',month:'BULAN',year:'TAHUN'};
 const tgPS={day:'hari ini',week:'sepekan kedepan',month:'bulan ini',year:'tahun ini'};
 function tgReg(t){const k=dayKey(t);let r=null;for(const e of TG){if(!e.to&&e.from<=k)r=e;else if(e.from>k)break}return r}
 function tgSpan(){
@@ -1985,14 +2005,14 @@ function drawTarget(){
   $('shIn').innerHTML=`<div class="tgw"><div class="datebar" id="tgDate">${dateSpans()}${HIJRI_OK?'<button class="chip2 adjin" id="tgAdjBtn" type="button">✎ Koreksi Hijriah</button>':''}</div>
     <div class="tgupd"><div class="tgut">✏️ SET/UPDATE TARGET ANDA DI SINI</div>
     <label class="lbl">Jenis target</label><div class="seg three" id="tgUnit">${['juz','page','ayat'].map(x=>`<button data-u="${x}" class="${x===u?'on':''}">${tgUN[x].n}</button>`).join('')}</div>
-    ${SP?`<div class="tgbig tgsplit"><div class="tgl"><small>① TARGET HARIAN BULAN INI</small><input type="number" id="tgVal" inputmode="decimal" min="0" step="any" value="${vs}" aria-label="Jumlah target harian"><span>${u==='ayat'?'≈ ayat':tgUN[u].n.toLowerCase()} / ${esc(unitTxt)}</span><em class="tgnote">✎ tuliskan/update target anda disini</em><button class="tgsv" id="tgSaveIc" type="button" title="Simpan target baru" aria-label="Simpan target baru">💾 Simpan</button></div><div class="tgr" id="tgConv">${tgConvHtml(SP)}</div></div>`:`<div class="tgbig"><input type="number" id="tgVal" inputmode="decimal" min="0" step="any" value="${vs}" aria-label="Jumlah target"><div class="tgcol"><span>${u==='ayat'?'≈ ayat':tgUN[u].n.toLowerCase()} / ${esc(unitTxt)}</span><em class="tgnote">✎ tuliskan/update target anda disini</em><button class="tgsv" id="tgSaveIc" type="button" title="Simpan target baru" aria-label="Simpan target baru">💾 Simpan</button></div></div>`}
+    <label class="lbl">Target untuk</label><div class="seg five" id="tgPer">${keys.map(p=>`<button data-p="${p}" class="${!sp&&p===per?'on':''}">${TGPN[p]}</button>`).join('')}${HIJRI_OK?`<button class="tgsp${sp?' on':''}" id="tgSp" type="button" title="Target Khusus per bulan Hijriah">⭐ Khusus</button>`:''}</div>
+    ${SP?`<div class="tgbig tgsplit"><div class="tgl"><small>① TARGET HARIAN BULAN INI</small><input type="number" id="tgVal" inputmode="decimal" min="0" step="any" value="${vs}" aria-label="Jumlah target harian"><span>${tgUN[u].n.toUpperCase()} per ${SP?'HARI':TGPU[per]}</span><em class="tgnote">✎ tuliskan/update target anda disini</em><button class="tgsv" id="tgSaveIc" type="button" title="Simpan target baru" aria-label="Simpan target baru">💾 Simpan</button></div><div class="tgr" id="tgConv">${tgConvHtml(SP)}</div></div>`:`<div class="tgbig"><input type="number" id="tgVal" inputmode="decimal" min="0" step="any" value="${vs}" aria-label="Jumlah target"><div class="tgcol"><span>${tgUN[u].n.toUpperCase()} per ${SP?'HARI':TGPU[per]}</span><em class="tgnote">✎ tuliskan/update target anda disini</em><button class="tgsv" id="tgSaveIc" type="button" title="Simpan target baru" aria-label="Simpan target baru">💾 Simpan</button></div></div>`}
     </div>
-    <label class="lbl">Target untuk</label><div class="seg four" id="tgPer">${keys.map(p=>`<button data-p="${p}" class="${!sp&&p===per?'on':''}">${TGPN[p]}</button>`).join('')}${HIJRI_OK?`<button class="tgsp${sp?' on':''}" id="tgSp" type="button">⭐ Target Khusus (per bulan Hijriah)</button>`:''}</div>
     ${tipTxt?`<div class="tgtip" id="tgTip" style="--ax:${ax}%">${esc(tipTxt)}</div>`:''}
     ${sp?`<label class="lbl">Bulan Hijriah ${SP.y} H</label><div class="tgmon" id="tgMon">${HNAMES.map((n,i)=>`<button data-m="${i+1}" class="${i+1===tp.spM?'on':''}${i+1===hij(now).m?' now':''}">${n}</button>`).join('')}</div>`:''}
     ${SP?`<div class="tgh"><div class="tk">🎯 KPI TILAWAH</div><h2>Rencana Target Baru ANDA</h2></div><div class="tgeq">🗓️ ${esc(fmtD(SP.s,1))} – ${esc(fmtD(SP.e,1))} (${SP.days} hari). Menyimpan akan <b>mereset semua target di bulan ini</b>, termasuk hari yang sudah lewat.</div>`:`<div class="tgh"><div class="tk">🎯 KPI TILAWAH</div><h2>Rencana Target Baru ANDA</h2></div><div class="tgtiles" id="tgTiles">${tgTilesHtml()}</div>`}
     <div class="tgeq" id="tgEq">${tgEqHtml()}</div>
-    <div class="acts"><button class="btn" id="tgSaveBtn"${tp.pg>0?'':' disabled'}>${sp?'Simpan Target Bulan '+HNAMES[SP.m-1]:'Simpan Target'}</button><button class="btn ghost" id="tgCancel">TUTUP</button></div>
+    <div class="acts"><button class="btn" id="tgSaveBtn" style="display:none"${tp.pg>0?'':' disabled'}>${sp?'Simpan Target Bulan '+HNAMES[SP.m-1]:'Simpan Target'}</button><button class="btn ghost" id="tgCancel">TUTUP</button></div>
     ${hist?`<div class="tghist"><b>Riwayat target</b>${hist}</div>`:''}</div>`;
   const val=$('tgVal');
   val.addEventListener('input',()=>{

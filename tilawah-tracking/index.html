@@ -539,9 +539,9 @@ body.popOn{overflow:hidden}
 .tgsv{font-size:20px;border:0;border-radius:12px;background:#fff;color:#065F46;cursor:pointer;padding:6px 12px;box-shadow:0 3px 8px rgba(0,0,0,.25);margin-top:4px;align-self:flex-start}
 .contic{font:inherit;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0284C7,#4F46E5);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;box-shadow:0 4px 10px rgba(79,70,229,.3)}
 .contic[disabled]{opacity:.45;cursor:not-allowed}
-.startgo{margin-top:12px;background:rgba(255,255,255,.85)!important;color:#4338CA!important;border:2px dashed #818CF8;box-shadow:none!important}
-.startgo small{font-weight:600;opacity:.8}
-.startgo.ready{background:linear-gradient(135deg,#7C3AED,#C026D3 55%,#EA580C)!important;color:#fff!important;border:0;box-shadow:0 10px 22px rgba(124,58,237,.38)!important;animation:tgpulse 2.2s ease-in-out infinite}
+.startgo{margin-top:14px;background:linear-gradient(180deg,#A78BFA 0%,#7C3AED 50%,#4C1D95 100%)!important;color:#fff!important;border:0;border-radius:18px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 7px 0 #3B0764,0 12px 18px rgba(76,29,149,.38),inset 0 2px 3px rgba(255,255,255,.55)!important;transition:transform .08s,box-shadow .08s}.startgo:active{transform:translateY(6px);box-shadow:0 1px 0 #3B0764,0 3px 6px rgba(76,29,149,.4),inset 0 2px 3px rgba(255,255,255,.4)!important}
+.startgo small{font-weight:600;opacity:.9}
+.startgo.ready{background:linear-gradient(180deg,#F0ABFC 0%,#C026D3 45%,#86198F 100%)!important;box-shadow:0 7px 0 #581C87,0 12px 20px rgba(192,38,211,.45),inset 0 2px 3px rgba(255,255,255,.55)!important}
 .linfo{margin:0 0 12px;font-size:12.5px;font-weight:600;line-height:1.45;color:#7C2D12;background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px}
 /* v13 */
 .cbn{position:relative;overflow:hidden}
@@ -552,7 +552,7 @@ body.popOn{overflow:hidden}
 .cbn-ic svg{width:40px;height:40px;fill:none;stroke:#FDE68A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cbn .tk,.cbn p{position:relative;z-index:1}.cbn p{font-size:13px!important}
 .bh1{margin-bottom:12px}
-.homebtn{margin:6px 0 14px;background:linear-gradient(135deg,#065F46,#0F766E 55%,#4338CA);box-shadow:0 8px 18px rgba(6,95,70,.28)}
+.homebtn{margin:10px 0 18px;background:linear-gradient(180deg,#34D399 0%,#059669 45%,#065F46 100%)!important;border:0;border-radius:18px;letter-spacing:.5px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 7px 0 #064E3B,0 12px 18px rgba(6,78,59,.35),inset 0 2px 3px rgba(255,255,255,.55)!important;transition:transform .08s,box-shadow .08s}.homebtn:active{transform:translateY(6px);box-shadow:0 1px 0 #064E3B,0 3px 6px rgba(6,78,59,.35),inset 0 2px 3px rgba(255,255,255,.4)!important}
 .homebtn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .whint[hidden]{display:none}
 /* v14 */
@@ -1076,6 +1076,9 @@ body.popOn{overflow:hidden}
     <button class="btn homebtn" data-go="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Kembali ke Beranda</button>
   </section>
 
+  <!-- SET TARGET (halaman) -->
+  <section class="view cw" id="v-target"><div id="tgHost"></div></section>
+
   <!-- CHECK LIST IBADAH -->
   <section class="view" id="v-ibadah">
     <button class="backb" data-go="home">‹ Beranda</button>
@@ -1242,7 +1245,7 @@ let catNav='update';
 function goTab(v){
   if(v==='late')v='catat';
   curTab=v;
-  document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.toggle('on',x.dataset.v===(v==='late'?'catat':v)&&((v!=='catat'&&v!=='late')||(x.dataset.n||'update')===catNav)));
+  document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.toggle('on',(v==='target'&&x.dataset.go==='target')||(x.dataset.v&&x.dataset.v===(v==='late'?'catat':v)&&((v!=='catat'&&v!=='late')||(x.dataset.n||'update')===catNav))));
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   if(v==='stat'){renderStats();renderHome()}if(v==='home')renderHome();if(v==='ibadah'&&typeof renderIbadah==='function')renderIbadah();paint();window.scrollTo({top:0});
   if(typeof _tt==='function')_tt();
@@ -1919,7 +1922,7 @@ function openHadj(){
     <div class="hadj"><button class="btn ghost sm" id="haM"${HADJ<=-2?' disabled':''}>− 1 hari</button><div class="hv">${hFull(now)}</div><button class="btn ghost sm" id="haP"${HADJ>=2?' disabled':''}>+ 1 hari</button></div>
     <p class="note" style="text-align:center;margin:8px 0 14px">Koreksi: ${HADJ>0?'+':''}${HADJ} hari${HADJ?'':' (standar)'}</p>
     <div class="acts"><button class="btn" id="haOk">Selesai</button><button class="btn ghost" id="haR"${HADJ?'':' disabled'}>Kembalikan ke standar</button></div>`;
-    on('haM',()=>set(HADJ-1));on('haP',()=>set(HADJ+1));on('haR',()=>set(0));on('haOk',()=>{hideSheet();if(hadjBack){hadjBack=false;openTargetPop()}});
+    on('haM',()=>set(HADJ-1));on('haP',()=>set(HADJ+1));on('haR',()=>set(0));on('haOk',()=>{hideSheet();if(hadjBack){hadjBack=false;if(curTab==='target')drawTarget()}});
   };
   const set=v=>{
     HADJ=Math.max(-2,Math.min(2,v));lsPut('tilawah-hadj.v1',String(HADJ));
@@ -2060,7 +2063,7 @@ function renderDashBlk(){
       <div class="hm-r"><b>${fmt(jz)}</b><span>/ ${fmt(jzT)} juz</span></div>
       <div class="hm-sub">${fmt(pct)}% dari target ${esc(lab.toLowerCase())}</div>`;
     const bar=(cls,ic,name,v,t,vs,ts)=>{const p=t>0?v/t*100:0;return`<div class="hm-bar"><div class="hm-bt"><b>${ic} ${name}</b><span>${vs} / ${ts}</span><em>${fmt(p)}%${p>=100?' 🎉':''}</em></div><div class="hm-trk"><i class="${cls}" style="width:${Math.min(100,p)}%"></i></div></div>`};
-    $('dBars').innerHTML=bar('a','📄','Halaman',pg,pgT,fmt(pg),tgR(pgT))+bar('b','📜','Ayat',ay,ayT,ay.toLocaleString('id-ID'),'≈ '+ayR)+bar('c','📚','Juz',jz,jzT,fmt(jz),fmt(jzT));
+    $('dBars').innerHTML=bar('c','📚','Juz',jz,jzT,fmt(jz),fmt(jzT))+bar('a','📄','Halaman',pg,pgT,fmt(pg),tgR(pgT))+bar('b','📜','Ayat',ay,ayT,ay.toLocaleString('id-ID'),'≈ '+ayR);
     $('dBarT').textContent='Grafik Progres Tilawah · '+lab;$('dBarS').textContent=rt;
     const ok=pct>=100,rem=Math.max(0,pgT-pg);let kp;
     if(src&&T.pgNow>0&&T.pgNow<pgT-0.001){const df=pg-T.pgNow;kp=`<b>${df>=0?'✅ Di atas jalur':'⚠️ Di bawah jalur'}</b>: target sampai hari ini ${tgR(T.pgNow)} halaman, realisasi ${fmt(pg)} (${df>=0?'+':''}${fmt(df)}). ${ok?'':'Sisa '+fmt(rem)+' halaman untuk mencapai target '+esc(lab.toLowerCase())+'.'}`}
@@ -2101,11 +2104,13 @@ function tgSpan(){
   if(isNaN(s)||isNaN(nx))return null;
   return{y,m,s,e:addDays(nx,-1),days:Math.round((nx-s)/864e5)};
 }
+let tgReturn='home';
 function openTargetPop(){
   if(!ME){toast('Pilih profil dulu');return}
   const c=tgReg(Date.now());
   tp=c?{period:c.period,unit:'juz',pg:0,mode:'reg',spM:HIJRI_OK?hij(Date.now()).m:1,tip:null}:{period:'day',unit:'juz',pg:0,mode:'reg',spM:HIJRI_OK?hij(Date.now()).m:1,tip:null};
-  drawTarget();$('sheet').hidden=false;
+  tgReturn=(curTab&&curTab!=='target')?curTab:'home';
+  drawTarget();goTab('target');
   setTimeout(()=>{try{const v=$('tgVal');v.focus({preventScroll:true});v.select()}catch(e){}},80);
 }
 const tgKh=(x,u)=>u==='juz'&&x>=30?` (${fmt(x/30)} kali khatam)`:'';
@@ -2126,7 +2131,7 @@ function drawTarget(){
   const keys=['day','week','month','year'],ax=sp?50:(keys.indexOf(per)+.5)*25;
   const tipTxt=tp.tip?TGTIP[tp.tip]:'';
   const unitTxt=SP?'hari (selama bulan '+HNAMES[SP.m-1]+')':tgPS[per];
-  $('shIn').innerHTML=`<div class="tgw"><div class="datebar" id="tgDate">${dateSpans()}${HIJRI_OK?'<button class="chip2 adjin" id="tgAdjBtn" type="button">✎ Koreksi Hijriah</button>':''}</div>
+  $('tgHost').innerHTML=`<div class="tgw"><div class="datebar" id="tgDate">${dateSpans()}${HIJRI_OK?'<button class="chip2 adjin" id="tgAdjBtn" type="button">✎ Koreksi Hijriah</button>':''}</div>
     <div class="tgupd"><div class="tgut">✏️ SET/UPDATE TARGET ANDA DI SINI</div>
     <label class="lbl">Jenis target</label><div class="seg three" id="tgUnit">${['juz','page','ayat'].map(x=>`<button data-u="${x}" class="${x===u?'on':''}">${tgUN[x].n}</button>`).join('')}</div>
     <label class="lbl">Target untuk</label><div class="seg five" id="tgPer">${keys.map(p=>`<button data-p="${p}" class="${!sp&&p===per?'on':''}">${TGPN[p]}</button>`).join('')}${HIJRI_OK?`<button class="tgsp${sp?' on':''}" id="tgSp" type="button" title="Target Khusus per bulan Hijriah">⭐ Khusus</button>`:''}</div>
@@ -2138,7 +2143,7 @@ function drawTarget(){
     ${SP?`<div class="tgh"><div class="tk">🎯 KPI TILAWAH</div><h2>Rencana Target Baru ANDA</h2></div><div class="tgeq">🗓️ ${esc(fmtD(SP.s,1))} – ${esc(fmtD(SP.e,1))} (${SP.days} hari). Menyimpan akan <b>mereset semua target di bulan ini</b>, termasuk hari yang sudah lewat.</div>`:`<div class="tgh"><div class="tk">🎯 KPI TILAWAH</div><h2>Rencana Target Baru ANDA</h2></div><div class="tgtiles" id="tgTiles">${tgTilesHtml()}</div>`}
     <div class="tgeq" id="tgEq">${tgEqHtml()}</div>
     </div>
-    <div class="acts"><button class="btn" id="tgSaveBtn" style="display:none"${tp.pg>0?'':' disabled'}>${sp?'Simpan Target Bulan '+HNAMES[SP.m-1]:'Simpan Target'}</button><button class="btn ghost" id="tgCancel">TUTUP</button></div>
+    <div class="acts"><button class="btn" id="tgSaveBtn" style="display:none"${tp.pg>0?'':' disabled'}>${sp?'Simpan Target Bulan '+HNAMES[SP.m-1]:'Simpan Target'}</button><button class="btn homebtn" id="tgCancel" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>BERANDA</button></div>
     ${hist?`<div class="tghist"><b>Riwayat target</b>${hist}</div>`:''}</div>`;
   const val=$('tgVal');
   val.addEventListener('input',()=>{
@@ -2151,7 +2156,7 @@ function drawTarget(){
   const mo=$('tgMon');if(mo)mo.onclick=e=>{const b=e.target.closest('button');if(b){tp.spM=+b.dataset.m;drawTarget()}};
   const tl=$('tgTiles');if(tl)tl.onclick=e=>{const b=e.target.closest('button');if(b){tp.period=b.dataset.p;drawTarget()}};
   $('tgUnit').onclick=e=>{const b=e.target.closest('button');if(b){tp.unit=b.dataset.u;drawTarget()}};
-  on('tgCancel',hideSheet);on('tgAdjBtn',()=>{hadjBack=true;openHadj()});
+  on('tgCancel',()=>goTab('home'));on('tgAdjBtn',()=>{hadjBack=true;openHadj()});
   {const si=$('tgSaveIc');if(si)si.onclick=()=>$('tgSaveBtn').click()}
   on('tgSaveBtn',()=>{
     if(!(tp.pg>0))return;
@@ -2160,13 +2165,13 @@ function drawTarget(){
       const f=dayKey(S.s),t=dayKey(S.e);
       const e={from:f,to:t,unit:tp.unit,period:'month',value:Math.round(tgToU(tp.pg,tp.unit)*S.days*100)/100,pg:tp.pg,ay:tp.pg*tgTA()/TOTAL_PAGES};
       TG=TG.filter(x=>!(x.to&&x.from===f));TG.push(e);TG.sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:0);
-      tgSave();hideSheet();renderHome();
+      tgSave();renderHome();goTab(tgReturn);
       toast('Target khusus '+HNAMES[S.m-1]+' tersimpan ✓');
     }else{
       const k=dayKey(Date.now()),Pd=tgPD();
       const e={from:k,unit:tp.unit,period:tp.period,value:Math.round(tgToU(tp.pg,tp.unit)*Pd[tp.period]*100)/100,pg:tp.pg,ay:tp.pg*tgTA()/TOTAL_PAGES};
       TG=TG.filter(x=>!(x.from===k&&!x.to));TG.push(e);TG.sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:0);
-      tgSave();hideSheet();renderHome();
+      tgSave();renderHome();goTab(tgReturn);
       toast('Target tersimpan, berlaku mulai hari ini ✓');
     }
     goTab('home');window.scrollTo&&window.scrollTo(0,0);

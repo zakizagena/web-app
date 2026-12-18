@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#065F46">
+<meta name="application-name" content="Teman Ibadah">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teman Ibadah">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="TEMAN IBADAH ANDA: pintu utama ke aplikasi-aplikasi ibadah Anda.">
 <title>TEMAN IBADAH ANDA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,6 +63,21 @@ header.top small{display:block;color:var(--gold);font-weight:700;font-size:11.5p
 .sh i svg{width:26px;height:26px;fill:#fff}.sh i b{color:#fff;font-size:24px;font-weight:800;line-height:1}
 .sh span{font-size:11px;font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
+/* ===== PWA ===== */
+html{overscroll-behavior-y:none}
+button,.t3,.sh{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.net{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:7px 12px;border-radius:12px;background:var(--gold-soft);color:var(--gold);font-size:12.5px;font-weight:700;border:1px solid #F3DDBF}
+.net[hidden],.ins[hidden]{display:none}
+.ins{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;margin-bottom:16px;box-shadow:0 4px 14px rgba(6,95,70,.08);position:relative}
+.ins-i{width:42px;height:42px;border-radius:14px;background:var(--green-soft);display:grid;place-items:center;font-size:22px;flex:none}
+.ins-t{flex:1;min-width:0}.ins-t b{display:block;font-size:13.5px;color:var(--green)}.ins-t small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.ins-b{font:inherit;font-weight:800;font-size:13px;border:0;border-radius:12px;background:var(--green);color:#fff;padding:9px 14px;cursor:pointer;flex:none;box-shadow:0 3px 0 #064E3B}
+.ins-b:active{transform:translateY(3px);box-shadow:none}
+.ins-x{font:inherit;position:absolute;top:2px;right:6px;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:4px;cursor:pointer}
+.ios-s{text-align:left;margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+.ios-s li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:0 0 10px}
+.ios-s li:before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+@media (display-mode:standalone){.shr-s+.shr-g{margin-bottom:0}}
 </style>
 </head>
 <body>
@@ -82,10 +104,14 @@ header.top small{display:block;color:var(--gold);font-weight:700;font-size:11.5p
     <div class="top"><span class="av" id="bAv">?</span><div class="nm"><div class="hk">Assalamu'alaikum,</div><h2 id="bName">Sahabat</h2></div><div class="dt" id="bDt"></div></div>
   </section>
 
+  <div class="net" id="bNet" hidden>⚡ Anda sedang offline. Halaman ini tetap bisa dibuka.</div>
+
   <div class="hsec"><div class="hst"><span>🤝</span> Teman IBADAH ANDA</div>
     <p class="hsub">Pilih aplikasi ibadah Anda di bawah ini. Semoga Allah mudahkan dan berkahi amal Anda. 🤲</p>
     <div class="t3g" id="bApps"></div>
   </div>
+
+  <div class="ins" id="bIns" hidden><span class="ins-i">📲</span><div class="ins-t"><b>Pasang sebagai aplikasi</b><small>Buka cepat dari layar utama dan tetap bisa dipakai tanpa internet.</small></div><button class="ins-b" id="bInsBtn" type="button">Pasang</button><button class="ins-x" id="bInsX" type="button" aria-label="Sembunyikan">×</button></div>
 
   <div class="shr"><div class="shr-t">📣 Bagikan Teman IBADAH ANDA</div><p class="shr-s">Ajak keluarga dan sahabat Anda beribadah bersama. Jadilah sebab kebaikan. 💚</p>
     <div class="shr-g" id="bShare"></div></div>
@@ -94,6 +120,10 @@ header.top small{display:block;color:var(--gold);font-weight:700;font-size:11.5p
 </div>
 
 <div class="toast" id="bToast"></div>
+<div class="ov" id="bIos" hidden><div class="sheet" role="dialog" aria-modal="true">
+  <h2>📲 Pasang di iPhone / iPad</h2><p class="note">Buka halaman ini lewat Safari, lalu:</p>
+  <ol class="ios-s"><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>.</li><li>Ketuk <b>Tambah</b>. Selesai. 💚</li></ol>
+  <button class="btn" id="bIosX" type="button">Mengerti</button></div></div>
 <div class="ov" id="bSoon" hidden><div class="sheet" role="dialog" aria-modal="true">
   <h2 id="bSoonT">⏳ Segera hadir</h2><p><b>Aplikasinya segera hadir untuk Anda.</b></p><p class="note">Doakan semoga Allah mudahkan dan berkahi. Jazakumullahu khairan 💚</p>
   <button class="btn" id="bSoonX" type="button">Tutup</button></div></div>
@@ -192,6 +222,36 @@ $('bShare').addEventListener('click',function(e){
     if(g('year')>0&&g('month')>0&&g('day')>0)out+='<br>🌙 '+p2(g('day'))+'-'+HA[g('month')-1]+'-'+g('year')+' H';
   }catch(e){}
   $('bDt').innerHTML=out;
+})();
+
+/* ===== PWA: pasang, offline, service worker ===== */
+(function(){
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true,
+      ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+      box=$('bIns'),dip=null,HK='tia-ins-hide.v1';
+  function showIns(){if(!standalone&&ls(HK)!=='1')box.hidden=false}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;showIns()});
+  window.addEventListener('appinstalled',function(){dip=null;box.hidden=true;toast('Aplikasi terpasang ✓')});
+  if(ios)showIns();
+  $('bInsBtn').onclick=function(){
+    if(dip){dip.prompt();dip.userChoice.then(function(){dip=null;box.hidden=true},function(){})}
+    else if(ios)$('bIos').hidden=false;
+    else toast('Pakai menu browser › Pasang aplikasi');
+  };
+  $('bInsX').onclick=function(){box.hidden=true;try{localStorage.setItem(HK,'1')}catch(e){}};
+  $('bIosX').onclick=function(){$('bIos').hidden=true};
+  $('bIos').addEventListener('click',function(e){if(e.target===$('bIos'))$('bIos').hidden=true});
+
+  function net(){$('bNet').hidden=navigator.onLine!==false}
+  window.addEventListener('online',function(){net();toast('Kembali online ✓')});
+  window.addEventListener('offline',function(){net();toast('Anda sedang offline')});
+  net();
+
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    var had=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){if(had)toast('Versi baru aktif ✓');had=true});
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
 })();
 })();
 </script>

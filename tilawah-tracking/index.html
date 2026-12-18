@@ -57,6 +57,7 @@ select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--gr
 .latebtn{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:18px;cursor:pointer;text-align:left;font:inherit;color:#fff;background:linear-gradient(135deg,#B45309,#EA580C 55%,#BE185D);box-shadow:0 10px 22px rgba(234,88,12,.32)}
 .latebtn .lbi{font-size:28px}.latebtn .lbt{flex:1;display:flex;flex-direction:column;gap:2px}.latebtn b{font-size:15px}.latebtn small{opacity:.9;font-size:12px}.latebtn .lbg{font-size:26px;opacity:.9}
 .hscroll{overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:#10B981 #E7F5EE}
+.tinfo{margin:10px 12px 4px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#FEF3C7,#FFE4E6);font-size:12.5px;font-weight:700;color:#7C2D12}.tsub{margin:10px 12px 4px;font-size:12px;font-weight:800;color:#065F46}#cHist .hscroll,#tHist .hscroll{margin:0 12px 12px}
 .hscroll.cap{max-height:440px}
 .hscroll::-webkit-scrollbar{width:7px}.hscroll::-webkit-scrollbar-track{background:#E7F5EE;border-radius:8px}.hscroll::-webkit-scrollbar-thumb{background:#10B981;border-radius:8px}
 .log .ic.dt{width:66px;height:auto;min-height:40px;padding:6px 4px;font-size:11px;line-height:1.2;text-align:center;border-radius:10px}
@@ -578,6 +579,7 @@ body.popOn{overflow:hidden}
     </div>
     <details class="card dhist" id="hToday"><summary>📅 Riwayat Hari Ini <span id="todaySum"></span></summary><div class="hscroll" id="logList"></div></details>
     <details class="card dhist" id="hAll" style="margin-top:12px"><summary>📜 Riwayat Tilawah (all) <span id="oldCountW">· <span id="oldCount">0</span> sesi</span></summary><div class="hscroll" id="oldList"></div></details>
+    <details class="card dhist" id="cHist" style="margin-top:12px"><summary>📜 Historical Tilawah <span id="cHistN"></span></summary><div class="tinfo" id="cHistInfo"></div><div class="tsub">📅 Tilawah Hari Ini</div><div class="hscroll" id="cHistToday"></div><div class="tsub">📚 Semua Riwayat</div><div class="hscroll" id="cHistList"></div></details>
     <button class="btn homebtn" data-go="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Kembali ke Beranda</button>
   </section>
 
@@ -602,7 +604,7 @@ body.popOn{overflow:hidden}
       <button class="btn gold savebig" id="saveBtn" style="margin:2px 0 12px">💾 Simpan Catatan Tilawah</button>
       <div class="card result" id="result" aria-live="polite" style="margin-bottom:0"></div>
     </div>
-    <details class="card dhist" id="tHist" style="margin-top:12px"><summary>📜 Historical Tilawah <span id="tHistN"></span></summary><div class="hscroll" id="tHistList"></div></details>
+    <details class="card dhist" id="tHist" style="margin-top:12px"><summary>📜 Historical Tilawah <span id="tHistN"></span></summary><div class="tinfo" id="tHistInfo"></div><div class="hscroll" id="tHistList"></div></details>
     <div id="oldTimer" hidden>
     <div class="card">
       <div class="seg" role="tablist"><button class="on" id="modeCd">Timer</button><button id="modeSw">Stopwatch</button></div>
@@ -1381,7 +1383,11 @@ function renderLogs(){
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLog(b.dataset.del));
   document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLog(b.dataset.edit));
   if($('tHistList')){const H=DB.logs.slice(0,200);$('tHistN').textContent='· '+DB.logs.length+' sesi';$('tHistList').innerHTML=H.length?H.map(l=>itemHtml(l,true)).join(''):'<div class="empty">Belum ada riwayat.</div>';$('tHistList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLog(b.dataset.del));$('tHistList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLog(b.dataset.edit))}
-  ['logList','oldList','tHistList','dHistList'].forEach(id=>{const e=$(id);if(e)e.classList.toggle('cap',e.children.length>7)});
+  {const info=T.length?`📅 Tilawah hari ini: <b>${T.length}</b> sesi · ${ta.toLocaleString('id-ID')} ayat · ${fmt(tp)} halaman${tm?' · '+tm+' menit':''}`:'📅 Tilawah hari ini: belum ada sesi';
+   ['tHistInfo','cHistInfo'].forEach(id=>{if($(id))$(id).innerHTML=info});
+   if($('cHistList')){const H=DB.logs.slice(0,200);$('cHistN').textContent='· '+DB.logs.length+' sesi';$('cHistToday').innerHTML=T.length?T.map(l=>itemHtml(l,false)).join(''):'<div class="empty">Belum ada sesi hari ini.</div>';$('cHistList').innerHTML=H.length?H.map(l=>itemHtml(l,true)).join(''):'<div class="empty">Belum ada riwayat.</div>';
+    ['cHistToday','cHistList'].forEach(id=>$(id).querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLog(b.dataset.del)));['cHistToday','cHistList'].forEach(id=>$(id).querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLog(b.dataset.edit)))}}
+  ['logList','oldList','tHistList','dHistList','cHistToday','cHistList'].forEach(id=>{const e=$(id);if(e)e.classList.toggle('cap',e.children.length>7)});
   renderLast();
 }
 

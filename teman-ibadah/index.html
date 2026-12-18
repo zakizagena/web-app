@@ -45,6 +45,17 @@ header.top small{display:block;color:var(--gold);font-weight:700;font-size:11.5p
 .sheet{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));text-align:center}
 .sheet h2{margin:0 0 6px;color:var(--green);font-size:19px}.sheet p{margin:0 0 6px;font-size:14px}.sheet .note{color:var(--muted);font-size:13px}
 .btn{font:inherit;font-weight:800;width:100%;margin-top:12px;padding:12px;border:0;border-radius:14px;background:var(--green);color:#fff;cursor:pointer;font-size:14px}
+.hsub{margin:-6px 4px 14px;font-size:12.5px;font-weight:600;color:#6B21A8;opacity:.85;line-height:1.5}
+.t3g>.t3:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.shr{background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px 12px 16px;text-align:center;box-shadow:0 4px 14px rgba(6,95,70,.06)}
+.shr-t{font-size:15px;font-weight:800;color:var(--green)}.shr-s{margin:2px 6px 14px;font-size:12px;color:var(--muted);font-weight:500}
+.shr-g{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 0}.shr-g .sh{width:25%}
+.sh{font:inherit;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text)}
+.sh i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:0 5px 0 var(--d),0 9px 12px rgba(0,0,0,.18),inset 0 2px 2px rgba(255,255,255,.5);transition:transform .08s,box-shadow .08s}
+.sh:active i{transform:translateY(4px);box-shadow:0 1px 0 var(--d),0 2px 4px rgba(0,0,0,.2)}
+.sh i svg{width:26px;height:26px;fill:#fff}.sh i b{color:#fff;font-size:24px;font-weight:800;line-height:1}
+.sh span{font-size:11px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
 </style>
 </head>
 <body>
@@ -69,16 +80,20 @@ header.top small{display:block;color:var(--gold);font-weight:700;font-size:11.5p
   <section class="hero">
     <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><path d="M86 70a34 34 0 1 1-30-50 27 27 0 0 0 30 50z"/><path d="M92 26l2.2 5 5.3.6-4 3.6 1.2 5.3-4.7-2.7-4.7 2.7 1.2-5.3-4-3.6 5.3-.6z"/><path d="M30 84l1.4 3.2 3.4.4-2.6 2.3.8 3.4-3-1.7-3 1.7.8-3.4-2.6-2.3 3.4-.4z"/></svg>
     <div class="top"><span class="av" id="bAv">?</span><div class="nm"><div class="hk">Assalamu'alaikum,</div><h2 id="bName">Sahabat</h2></div><div class="dt" id="bDt"></div></div>
-    <div class="msg">Pilih aplikasi ibadah Anda di bawah ini. Semoga Allah mudahkan dan berkahi amal Anda. 🤲</div>
   </section>
 
   <div class="hsec"><div class="hst"><span>🤝</span> Teman IBADAH ANDA</div>
+    <p class="hsub">Pilih aplikasi ibadah Anda di bawah ini. Semoga Allah mudahkan dan berkahi amal Anda. 🤲</p>
     <div class="t3g" id="bApps"></div>
   </div>
+
+  <div class="shr"><div class="shr-t">📣 Bagikan Teman IBADAH ANDA</div><p class="shr-s">Ajak keluarga dan sahabat Anda beribadah bersama. Jadilah sebab kebaikan. 💚</p>
+    <div class="shr-g" id="bShare"></div></div>
 
   <div class="appfoot">TEMAN IBADAH ANDA by @ANZ Family</div>
 </div>
 
+<div class="toast" id="bToast"></div>
 <div class="ov" id="bSoon" hidden><div class="sheet" role="dialog" aria-modal="true">
   <h2 id="bSoonT">⏳ Segera hadir</h2><p><b>Aplikasinya segera hadir untuk Anda.</b></p><p class="note">Doakan semoga Allah mudahkan dan berkahi. Jazakumullahu khairan 💚</p>
   <button class="btn" id="bSoonX" type="button">Tutup</button></div></div>
@@ -116,6 +131,45 @@ $('bApps').addEventListener('click',function(e){
 });
 $('bSoonX').onclick=function(){$('bSoon').hidden=true};
 $('bSoon').addEventListener('click',function(e){if(e.target===$('bSoon'))$('bSoon').hidden=true});
+
+
+/* ===== BAGIKAN ===== */
+var SHARE_URL=location.protocol==='file:'?'':location.href.split('#')[0]; /* isi manual bila perlu, mis. 'https://zakizagena.github.io/web-app/' */
+var SHARE_TXT='Assalamu\'alaikum. Yuk beribadah bersama TEMAN IBADAH ANDA: tilawah tracker, check list ibadah harian, tadabbur, dan lainnya. Semoga bermanfaat dan menjadi amal jariyah. 🤲';
+var IC={
+ wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.4z"/></svg>',
+ tg:'<svg viewBox="0 0 24 24"><path d="M21.5 3.3 2.7 10.6c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.2-.5-1.8-1.2-1.9zM9 13.5l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7-.3 3.3z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.6 19.6 7zM4 17h16V9.2l-8 5.7-8-5.7z"/></svg>',
+ link:'<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3-3a3.5 3.5 0 0 1 5 5l-2 2-1.4-1.4 2-2a1.5 1.5 0 0 0-2.2-2.2l-3 3a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3 3a3.5 3.5 0 0 1-5-5l2-2L8.8 9l-2 2a1.5 1.5 0 0 0 2.2 2.2l3-3a1 1 0 0 1 1.4 0z"/></svg>',
+ more:'<svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7-4.1a3 3 0 0 0 0-1.6l7-4.1A3 3 0 1 0 15 5a3 3 0 0 0 .1.8l-7 4.1a3 3 0 1 0 0 4.2l7.1 4.1a2.8 2.8 0 0 0-.1.7 2.9 2.9 0 1 0 2.9-2.8z"/></svg>'
+};
+var SH=[
+ {k:'wa',n:'WhatsApp',a:'#4ADE80',b:'#15803D',d:'#14532D',i:IC.wa},
+ {k:'tg',n:'Telegram',a:'#38BDF8',b:'#0369A1',d:'#0C4A6E',i:IC.tg},
+ {k:'fb',n:'Facebook',a:'#60A5FA',b:'#1D4ED8',d:'#1E3A8A',i:'<b>f</b>'},
+ {k:'x',n:'X',a:'#64748B',b:'#0F172A',d:'#020617',i:'<b>𝕏</b>'},
+ {k:'mail',n:'Email',a:'#FB7185',b:'#BE123C',d:'#881337',i:IC.mail},
+ {k:'link',n:'Salin tautan',a:'#FBBF24',b:'#B45309',d:'#78350F',i:IC.link},
+ {k:'more',n:'Lainnya',a:'#C084FC',b:'#7E22CE',d:'#581C87',i:IC.more}
+];
+$('bShare').innerHTML=SH.map(function(x){return '<button class="sh" data-k="'+x.k+'" type="button" style="--a:'+x.a+';--b:'+x.b+';--d:'+x.d+'"><i>'+x.i+'</i><span>'+x.n+'</span></button>'}).join('');
+var tmr;function toast(m){var t=$('bToast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){toast('Tersalin ✓')},fb);
+  fb();function fb(){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Tersalin ✓')}catch(e){toast('Gagal menyalin')}}
+}
+$('bShare').addEventListener('click',function(e){
+  var b=e.target.closest('[data-k]');if(!b)return;
+  var u=SHARE_URL,txt=SHARE_TXT+(u?' '+u:''),eu=encodeURIComponent(u),et=encodeURIComponent(SHARE_TXT),all=encodeURIComponent(txt),k=b.dataset.k,w=function(l){window.open(l,'_blank','noopener')};
+  if(k==='wa')w('https://wa.me/?text='+all);
+  else if(k==='tg')w('https://t.me/share/url?url='+eu+'&text='+et);
+  else if(k==='fb')w('https://www.facebook.com/sharer/sharer.php?u='+eu+'&quote='+et);
+  else if(k==='x')w('https://twitter.com/intent/tweet?text='+et+(u?'&url='+eu:''));
+  else if(k==='mail')location.href='mailto:?subject='+encodeURIComponent('TEMAN IBADAH ANDA')+'&body='+all;
+  else if(k==='link')copy(txt);
+  else if(navigator.share)navigator.share({title:'TEMAN IBADAH ANDA',text:SHARE_TXT,url:u||undefined}).catch(function(){});
+  else copy(txt);
+});
 
 /* nama dari sesi bersama (akun yang sama dengan Tilawah Tracking) */
 (function(){

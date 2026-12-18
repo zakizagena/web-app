@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#065F46">
+<meta name="description" content="Daftar isi Tadabbur Ayat: kumpulan halaman tadabbur yang diperbarui otomatis dari folder GitHub.">
+<title>Tadabbur Ayat - Daftar Isi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23065F46'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#FAF9F6;--card:#FFFFFF;--green:#065F46;--green-soft:#E6F2EE;--gold:#B45309;--gold-soft:#FBF1E4;--text:#1F2937;--muted:#6B7280;--line:#ECE9E1;--danger:#B91C1C;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5}
+.tdi-wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+.tdi-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:calc(env(safe-area-inset-top,0px) + 4px);margin-bottom:14px}
+.tdi-top h1{font-size:20px;margin:0;font-weight:800;color:var(--green);letter-spacing:-.2px}
+.tdi-top small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.tdi-badge{background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.tdi-hero{background:linear-gradient(160deg,var(--green) 0%,#04473a 100%);color:#fff;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(6,95,70,.18)}
+.tdi-hero .ar{font-family:'Amiri',serif;font-size:26px;line-height:1.6;text-align:center;direction:rtl}
+.tdi-hero p{margin:6px 0 0;text-align:center;font-size:13px;opacity:.85}
+.tdi-tools{display:flex;gap:8px;margin-bottom:14px}
+.tdi-tools input{flex:1;min-width:0;font:inherit;font-weight:500;color:var(--text);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;outline:0}
+.tdi-tools input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.tdi-btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 14px;min-height:46px;cursor:pointer;background:var(--green-soft);color:var(--green)}
+.tdi-btn:active{transform:scale(.98)}
+.tdi-group{margin-bottom:16px}
+.tdi-group h2{font-size:12px;margin:0 0 8px 2px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.tdi-item{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(6,95,70,.04),0 6px 18px rgba(6,95,70,.04);transition:transform .12s,border-color .12s}
+.tdi-item:hover{border-color:var(--green)}
+.tdi-item:active{transform:scale(.985)}
+.tdi-ic{width:44px;height:44px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:12px;line-height:1.15;text-align:center;flex:none}
+.tdi-m{flex:1;min-width:0}
+.tdi-m b{display:block;font-size:14px;line-height:1.35;color:var(--text)}
+.tdi-m span{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdi-go{color:var(--gold);font-size:22px;font-weight:700;flex:none}
+.tdi-state{color:var(--muted);text-align:center;padding:26px 8px;font-size:13px}
+.tdi-state.err{color:var(--danger)}
+.tdi-spin{display:inline-block;width:18px;height:18px;border:3px solid var(--green-soft);border-top-color:var(--green);border-radius:50%;animation:tdis .8s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes tdis{to{transform:rotate(360deg)}}
+.tdi-note{font-size:12px;color:var(--muted);background:var(--gold-soft);border-radius:12px;padding:10px 12px;margin-top:6px}
+.tdi-home{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-weight:700;font-size:13px;color:var(--green);text-decoration:none;background:var(--green-soft);padding:8px 12px;border-radius:10px}
+.tdi-foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="tdi-wrap">
+
+  <a class="tdi-home" id="tdiHome" href="../" hidden>‹ Kembali ke Beranda</a>
+
+  <header class="tdi-top">
+    <div>
+      <h1>Tadabbur Ayat</h1>
+      <small>Daftar isi halaman tadabbur</small>
+    </div>
+    <span class="tdi-badge" id="tdiCount">memuat…</span>
+  </header>
+
+  <div class="tdi-hero">
+    <div class="ar">أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ</div>
+    <p>Maka tidakkah mereka menghayati (mentadabburi) Al-Qur'an? (QS. An-Nisa': 82)</p>
+  </div>
+
+  <div class="tdi-tools">
+    <input type="text" id="tdiSearch" placeholder="Cari surah atau ayat…" autocomplete="off">
+    <button class="tdi-btn" id="tdiReload" type="button" title="Muat ulang daftar">⟳</button>
+  </div>
+
+  <div id="tdiList"><div class="tdi-state"><span class="tdi-spin"></span>Memuat daftar dari GitHub…</div></div>
+
+  <div class="tdi-note">Daftar ini dibaca otomatis dari isi folder di GitHub. Unggah file .html baru ke folder ini, lalu muat ulang halaman; tidak perlu mengubah file index.</div>
+
+  <footer class="tdi-foot">Tadabbur Ayat by @ANZ Family</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ===== PENGATURAN (ubah di sini bila perlu) ===== */
+var CFG = {
+  owner : 'zakizagena',      // akun GitHub
+  repo  : 'web-app',         // nama repository
+  dir   : 'tadabbur-ayat',   // folder yang dipindai
+  branch: 'main',
+  homeUrl: '',               // contoh: '../teman-ibadah/' ; kosong = tombol Beranda disembunyikan
+  cacheMenit: 10,            // lama cache daftar di perangkat
+  /* cadangan bila GitHub tidak bisa dihubungi (mis. preview lokal) */
+  cadangan: [
+    'tadabbur-ali-imran-ayat-170-189.html',
+    'tadabbur-ali-imran-ayat-190-200.html'
+  ]
+};
+
+/* Bila dibuka dari GitHub Pages (user.github.io/repo/folder/), isi otomatis dari alamat */
+(function autodetect(){
+  var h = location.hostname, p = location.pathname.split('/').filter(Boolean);
+  if(/\.github\.io$/.test(h)){
+    CFG.owner = h.split('.')[0];
+    if(p.length){ CFG.repo = p[0]; }
+    var rest = p.slice(1);
+    if(rest.length && /\.html?$/i.test(rest[rest.length-1])) rest.pop();
+    if(rest.length) CFG.dir = rest.join('/');
+  }
+})();
+
+var KEY = 'tdbi-cache-v1:' + CFG.owner + '/' + CFG.repo + '/' + CFG.dir;
+var $ = function(id){ return document.getElementById(id); };
+var items = [];
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function cap(w){ return w ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
+
+/* ===== helper localStorage aman ===== */
+var mem = {};
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] || null; } }
+function lsPut(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k] = v; } }
+
+/* ===== olah nama file ===== */
+function parseName(file){
+  var slug = file.replace(/\.html?$/i,'');
+  var m = slug.match(/^(.*?)-ayat-(\d+)(?:-(\d+))?/i);
+  var group = 'Lainnya', start = 0, end = 0, label;
+  if(m){
+    group = m[1].replace(/^tadabbur-?/i,'').split('-').filter(Boolean).map(cap).join(' ') || 'Tadabbur';
+    start = parseInt(m[2],10); end = m[3] ? parseInt(m[3],10) : start;
+    label = 'Ayat ' + start + (end !== start ? '–' + end : '');
+  }
+  var pretty = slug.split('-').filter(Boolean).map(cap).join(' ').replace(/(\d+) (\d+)/g,'$1–$2');
+  return { file:file, group:group, start:start, end:end, label:label, title:pretty };
+}
+
+/* ===== ambil daftar file ===== */
+function fromApi(){
+  var url = 'https://api.github.com/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dir + '?ref=' + encodeURIComponent(CFG.branch);
+  return fetch(url, { headers:{ 'Accept':'application/vnd.github+json' } }).then(function(r){
+    if(!r.ok) throw new Error('GitHub ' + r.status);
+    return r.json();
+  }).then(function(list){
+    return list.filter(function(f){
+      return f.type === 'file' && /\.html?$/i.test(f.name) && !/^index\.html?$/i.test(f.name);
+    }).map(function(f){ return f.name; });
+  });
+}
+
+function getFiles(force){
+  var c = lsGet(KEY);
+  if(!force && c){
+    try{
+      var o = JSON.parse(c);
+      if(Date.now() - o.t < CFG.cacheMenit*60000) return Promise.resolve({ files:o.files, src:'cache' });
+    }catch(e){}
+  }
+  return fromApi().then(function(files){
+    lsPut(KEY, JSON.stringify({ t:Date.now(), files:files }));
+    return { files:files, src:'github' };
+  }).catch(function(err){
+    var c2 = lsGet(KEY);
+    if(c2){ try{ return { files:JSON.parse(c2).files, src:'cache-lama' }; }catch(e){} }
+    return { files:CFG.cadangan.slice(), src:'cadangan', err:err };
+  });
+}
+
+/* ===== judul asli dari <title> tiap file (bila satu domain) ===== */
+function fetchTitle(it){
+  return fetch(encodeURI(it.file), { cache:'no-cache' }).then(function(r){
+    if(!r.ok) throw 0; return r.text();
+  }).then(function(t){
+    var m = t.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    if(m){
+      var d = document.createElement('textarea'); d.innerHTML = m[1];
+      var s = d.value.replace(/\s+/g,' ').trim();
+      if(s) it.title = s;
+    }
+  }).catch(function(){});
+}
+
+/* ===== tampilkan ===== */
+function render(){
+  var q = $('tdiSearch').value.trim().toLowerCase();
+  var shown = items.filter(function(it){
+    return !q || (it.title + ' ' + it.group + ' ' + (it.label||'') + ' ' + it.file).toLowerCase().indexOf(q) > -1;
+  });
+  $('tdiCount').textContent = items.length + ' halaman';
+  if(!shown.length){
+    $('tdiList').innerHTML = '<div class="tdi-state">' + (items.length ? 'Tidak ada yang cocok dengan pencarian.' : 'Belum ada file .html di folder ini.') + '</div>';
+    return;
+  }
+  var groups = {}, order = [];
+  shown.forEach(function(it){
+    if(!groups[it.group]){ groups[it.group] = []; order.push(it.group); }
+    groups[it.group].push(it);
+  });
+  order.sort(function(a,b){ if(a==='Lainnya') return 1; if(b==='Lainnya') return -1; return a.localeCompare(b,'id'); });
+  var html = '';
+  order.forEach(function(g){
+    groups[g].sort(function(a,b){ return (a.start - b.start) || a.file.localeCompare(b.file,'id',{numeric:true}); });
+    html += '<section class="tdi-group"><h2>' + esc(g === 'Lainnya' ? 'Lainnya' : 'QS. ' + g) + '</h2>';
+    groups[g].forEach(function(it){
+      var ic = it.start ? '<span>' + it.start + '<br>–' + it.end + '</span>' : '📖';
+      html += '<a class="tdi-item" href="' + esc(encodeURI(it.file)) + '">' +
+              '<div class="tdi-ic">' + ic + '</div>' +
+              '<div class="tdi-m"><b>' + esc(it.title) + '</b><span>' + esc(it.file) + '</span></div>' +
+              '<div class="tdi-go">›</div></a>';
+    });
+    html += '</section>';
+  });
+  $('tdiList').innerHTML = html;
+}
+
+function load(force){
+  $('tdiList').innerHTML = '<div class="tdi-state"><span class="tdi-spin"></span>Memuat daftar dari GitHub…</div>';
+  $('tdiCount').textContent = 'memuat…';
+  getFiles(force).then(function(res){
+    items = res.files.map(parseName);
+    render();
+    if(res.src === 'cadangan'){
+      $('tdiList').insertAdjacentHTML('afterbegin', '<div class="tdi-state err">Tidak dapat menghubungi GitHub; menampilkan daftar cadangan.</div>');
+    }
+    return Promise.all(items.map(fetchTitle)).then(function(){ render(); if(res.src === 'cadangan'){ $('tdiList').insertAdjacentHTML('afterbegin','<div class="tdi-state err">Tidak dapat menghubungi GitHub; menampilkan daftar cadangan.</div>'); } });
+  });
+}
+
+$('tdiSearch').addEventListener('input', render);
+$('tdiReload').addEventListener('click', function(){ load(true); });
+if(CFG.homeUrl){ var hb = $('tdiHome'); hb.href = CFG.homeUrl; hb.hidden = false; }
+load(false);
+})();
+</script>
+</body>
+</html>

@@ -140,9 +140,9 @@ var APPS=[
  {t:'Tilawah Tracker',i:'📖',c:'c-emerald',d:'Catat, target, dan pantau tilawah Al Quran Anda',url:BASE+'tilawah-tracking/'},
  {t:'Check List Ibadah ANDA',i:'✅',c:'c-amber',d:'Pantau ibadah harian, kelola item, dan set KPI Anda',url:BASE+'check-list-ibadah/'},
  {t:'Tadabbur Dzikir & Doa',i:'📿',c:'c-purple',d:'Sesuai Al Quran & Hadits Shahih',url:null},
- {t:'Tadabbur Ayat',i:'💡',c:'c-rose',d:'Tadabbur makna ayat-ayat Al Quran',url:null},
- {t:'Tadabbur Asmaul Husna',i:'🕋',c:'c-teal',d:'Mengenal dan merenungi nama-nama Allah',url:null},
  {t:'Dzikir Pagi & Petang',i:'🌅',c:'c-blue',d:'Plus tadabbur maknanya',url:null},
+ {t:'Tadabbur Ayat',i:'💡',c:'c-rose',d:'Tadabbur makna ayat-ayat Al Quran',url:BASE+'tadabbur-ayat/'},
+ {t:'Tadabbur Asmaul Husna',i:'🕋',c:'c-teal',d:'Mengenal dan merenungi nama-nama Allah',url:null},
  {t:'Fadhilah Amal',i:'🌟',c:'c-gold',d:'Amalan ringan berpahala besar sesuai tuntunan Rasulullah ﷺ',url:null}
 ];
 var $=function(id){return document.getElementById(id)};
@@ -165,18 +165,20 @@ $('bSoon').addEventListener('click',function(e){if(e.target===$('bSoon'))$('bSoo
 
 /* ===== BAGIKAN ===== */
 var SHARE_URL=location.protocol==='file:'?'':location.href.split('#')[0]; /* isi manual bila perlu, mis. 'https://zakizagena.github.io/web-app/' */
-var SHARE_TXT='Assalamu\'alaikum. Yuk beribadah bersama TEMAN IBADAH ANDA: tilawah tracker, check list ibadah harian, tadabbur, dan lainnya. Semoga bermanfaat dan menjadi amal jariyah. 🤲';
+var SHARE_TXT='🌙✨ Assalamu\'alaikum! Yuk jadikan ibadah harian lebih terarah dan istiqamah bersama TEMAN IBADAH ANDA.\n📖 Tilawah  ✅ Check List  📿 Tadabbur & Dzikir, semua dalam satu aplikasi.\n🤲 Semoga jadi amal jariyah untuk kita semua 💚';
 var IC={
  wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.4z"/></svg>',
  tg:'<svg viewBox="0 0 24 24"><path d="M21.5 3.3 2.7 10.6c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.2-.5-1.8-1.2-1.9zM9 13.5l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7-.3 3.3z"/></svg>',
  mail:'<svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.6 19.6 7zM4 17h16V9.2l-8 5.7-8-5.7z"/></svg>',
  link:'<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3-3a3.5 3.5 0 0 1 5 5l-2 2-1.4-1.4 2-2a1.5 1.5 0 0 0-2.2-2.2l-3 3a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3 3a3.5 3.5 0 0 1-5-5l2-2L8.8 9l-2 2a1.5 1.5 0 0 0 2.2 2.2l3-3a1 1 0 0 1 1.4 0z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>',
  more:'<svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7-4.1a3 3 0 0 0 0-1.6l7-4.1A3 3 0 1 0 15 5a3 3 0 0 0 .1.8l-7 4.1a3 3 0 1 0 0 4.2l7.1 4.1a2.8 2.8 0 0 0-.1.7 2.9 2.9 0 1 0 2.9-2.8z"/></svg>'
 };
 var SH=[
  {k:'wa',n:'WhatsApp',a:'#4ADE80',b:'#15803D',d:'#14532D',i:IC.wa},
  {k:'tg',n:'Telegram',a:'#38BDF8',b:'#0369A1',d:'#0C4A6E',i:IC.tg},
  {k:'fb',n:'Facebook',a:'#60A5FA',b:'#1D4ED8',d:'#1E3A8A',i:'<b>f</b>'},
+ {k:'ig',n:'Instagram',a:'#F472B6',b:'#C026D3',d:'#701A75',i:IC.ig},
  {k:'x',n:'X',a:'#64748B',b:'#0F172A',d:'#020617',i:'<b>𝕏</b>'},
  {k:'mail',n:'Email',a:'#FB7185',b:'#BE123C',d:'#881337',i:IC.mail},
  {k:'link',n:'Salin tautan',a:'#FBBF24',b:'#B45309',d:'#78350F',i:IC.link},
@@ -190,12 +192,13 @@ function copy(t){
 }
 $('bShare').addEventListener('click',function(e){
   var b=e.target.closest('[data-k]');if(!b)return;
-  var u=SHARE_URL,txt=SHARE_TXT+(u?' '+u:''),eu=encodeURIComponent(u),et=encodeURIComponent(SHARE_TXT),all=encodeURIComponent(txt),k=b.dataset.k,w=function(l){window.open(l,'_blank','noopener')};
+  var u=SHARE_URL,txt=SHARE_TXT+(u?'\n\n👉 '+u:''),eu=encodeURIComponent(u),et=encodeURIComponent(SHARE_TXT),all=encodeURIComponent(txt),k=b.dataset.k,w=function(l){window.open(l,'_blank','noopener')};
   if(k==='wa')w('https://wa.me/?text='+all);
   else if(k==='tg')w('https://t.me/share/url?url='+eu+'&text='+et);
   else if(k==='fb')w('https://www.facebook.com/sharer/sharer.php?u='+eu+'&quote='+et);
   else if(k==='x')w('https://twitter.com/intent/tweet?text='+et+(u?'&url='+eu:''));
   else if(k==='mail')location.href='mailto:?subject='+encodeURIComponent('TEMAN IBADAH ANDA')+'&body='+all;
+  else if(k==='ig'){copy(txt);setTimeout(function(){toast('Teks tersalin ✓ Tempel di Instagram');w('https://www.instagram.com/')},500)}
   else if(k==='link')copy(txt);
   else if(navigator.share)navigator.share({title:'TEMAN IBADAH ANDA',text:SHARE_TXT,url:u||undefined}).catch(function(){});
   else copy(txt);

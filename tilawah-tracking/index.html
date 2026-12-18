@@ -298,6 +298,9 @@ details.ad[open]>summary::after{content:'−'}
 body.popOn{overflow:hidden}
 .sp{position:fixed;inset:0;z-index:95;background:linear-gradient(160deg,#052E22 0%,#065F46 48%,#0F766E 100%);color:#fff;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(28px + env(safe-area-inset-bottom,0px))}
 .sp[hidden]{display:none}
+.sp-set{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;font:inherit;font-weight:800;font-size:15px;border:2px dashed rgba(253,230,138,.8);border-radius:14px;padding:10px;margin:0 0 10px;background:rgba(253,230,138,.14);color:#FDE68A;cursor:pointer}.sp-set small{font-size:11px;font-weight:600;color:rgba(255,255,255,.8)}.sp-set.ok{background:#FDE68A;color:#78350F;border-style:solid}.sp-set.ok small{color:#78350F}.sp-set:disabled{opacity:.5;cursor:default}
+.sp-cancel{display:block;width:100%;margin:12px 0 4px;font:inherit;font-weight:700;font-size:14px;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;padding:11px;cursor:pointer}
+#startPop.sp{display:block;width:auto;height:auto;border:0;border-radius:0;animation:none;vertical-align:baseline}#startPop.sp[hidden]{display:none}
 .sp-w{max-width:520px;margin:0 auto;position:relative}
 .sp-x{position:absolute;top:0;right:0;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
 .sp-k{text-align:center;font-size:12px;font-weight:800;letter-spacing:4px;color:#FCD34D;text-transform:uppercase;padding-top:10px}
@@ -305,6 +308,7 @@ body.popOn{overflow:hidden}
 .sp-t .g{background:linear-gradient(90deg,#FDE68A,#FB923C,#F472B6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sp-s{text-align:center;font-size:13.5px;font-weight:700;color:#FDE68A}
 .sp-s2{text-align:center;font-size:12px;color:rgba(255,255,255,.75);margin-top:4px}
+.sp-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:4px;margin:10px 0}.sp-mode button{font:inherit;font-weight:800;font-size:14px;border:0;border-radius:11px;padding:10px 4px;background:transparent;color:#fff;cursor:pointer}.sp-mode button.on{background:#FDE68A;color:#78350F;box-shadow:0 3px 8px rgba(0,0,0,.25)}.sp-mode button:disabled{opacity:.6;cursor:default}
 .sp-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 10px}
 .sp-f{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:12px 4px 8px;text-align:center}
 .sp-f label{font-size:11px;font-weight:800;color:rgba(255,255,255,.85);display:block;letter-spacing:.3px}
@@ -1056,22 +1060,25 @@ body.popOn{overflow:hidden}
   <div class="sp-t"><span class="g">SET</span> dulu Target Tilawahmu<br>di Sesi Kali Ini</div>
   <div class="sp-s">Satu Kali Duduk · Satu Kali Jeda Tilawah</div>
   <div class="sp-s2">Niatkan karena Allah, tetapkan targetnya, lalu mulai. Bismillah 🌙</div>
+  <div class="sp-mode" id="spMode"><button type="button" data-m="cd" class="on">⏳ Timer</button><button type="button" data-m="sw">⏱ Stopwatch</button></div>
   <div class="sp-3">
-    <div class="sp-f"><label for="spDur">⏱ DURASI (MENIT)</label><input type="number" id="spDur" inputmode="numeric" min="0" max="600" placeholder="0"></div>
+    <div class="sp-f" id="spDurF"><label for="spDur">⏱ DURASI (MENIT)</label><input type="number" id="spDur" inputmode="numeric" min="0" max="600" placeholder="0"></div>
     <div class="sp-f"><label for="spPg">📄 HALAMAN</label><input type="number" id="spPg" inputmode="decimal" min="0" step="0.5" placeholder="0"></div>
     <div class="sp-f"><label for="spAy">📜 AYAT</label><input type="number" id="spAy" inputmode="numeric" min="0" placeholder="0"></div>
   </div>
+  <button type="button" class="sp-set" id="spSet">🎯 Set Target Sesi Ini <small>hanya untuk sekali duduk ini</small></button>
   <div class="sp-c" id="spChips"></div>
   <div class="sp-h" id="spHint"></div>
   <div class="sp-clks">
     <div class="sp-clk a"><div><small>Waktu Sekarang</small><em id="spNowD"></em></div><b id="spNow">--:--:--</b></div>
-    <div class="sp-clk b"><div><small>⏳ Timer</small><em id="spTmL">hitung mundur</em></div><b id="spTm">--:--:--</b></div>
-    <div class="sp-clk c"><div><small>⏱ Stopwatch</small><em>hitung maju</em></div><b id="spSw">00:00:00</b></div>
+    <div class="sp-clk b" id="spClkB"><div><small>⏳ Timer</small><em id="spTmL">hitung mundur</em></div><b id="spTm">--:--:--</b></div>
+    <div class="sp-clk c" id="spClkC"><div><small>⏱ Stopwatch</small><em>hitung maju</em></div><b id="spSw">00:00:00</b></div>
   </div>
   <button class="sp-go" id="spMain">▶ Start Tilawah</button>
   <div class="sp-r"><button id="spEnd">Selesai</button><button id="spPip">🪟 Selalu tampil</button><button id="spReset">Reset</button></div>
   <div class="sp-rc" id="spRecap"></div>
-  <p class="sp-n">Timer dan stopwatch berjalan bersamaan. Di Chrome/Edge desktop, jendela mengambang terbuka otomatis agar tetap tampil di atas aplikasi lain. Di HP, browser tidak bisa menampilkan jendela di atas aplikasi lain: mini bar tampil di atas layar saat Anda berpindah halaman di aplikasi ini, dan layar tetap menyala selama sesi.</p>
+  <button type="button" class="sp-cancel" id="spCancel">✕ Batal / Tutup — kembali ke Start Tilawah</button>
+  <p class="sp-n">Pilih Timer (hitung mundur dengan durasi) atau Stopwatch (hitung maju). Di Chrome/Edge desktop, jendela mengambang terbuka otomatis agar tetap tampil di atas aplikasi lain. Di HP, browser tidak bisa menampilkan jendela di atas aplikasi lain: mini bar tampil di atas layar saat Anda berpindah halaman di aplikasi ini, dan layar tetap menyala selama sesi.</p>
 </div></div>
 <div class="sheet" id="sheet" hidden><div class="sh" id="shIn"></div></div>
 <div class="mbadge" id="modeBadge" hidden>Preview Mode (Data Lokal)</div>
@@ -2089,8 +2096,18 @@ function spHint(){
   if(pg>0&&pace>0){const est=Math.max(1,Math.round(pg/pace));el.textContent=`⚡ Kecepatan baca Anda ±${fmt(pace)} hal/menit → perkiraan ${est} menit. Ketuk untuk memakai.`;el.dataset.m=est}
   else{el.textContent='';delete el.dataset.m}
 }
+let spSel='cd',spSetOn=false;
+function spApplyMode(){
+  const on=active();if(on)spSel=mode==='cd'?'cd':'sw';
+  $('spMode').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.m===spSel);b.disabled=on});
+  const cd=spSel==='cd';
+  $('spDurF').style.display=cd?'':'none';$('spChips').style.display=cd?'':'none';$('spClkB').style.display=cd?'':'none';$('spClkC').style.display=cd?'none':'';
+  $('spPg').closest('.sp-3').style.gridTemplateColumns=cd?'':'1fr 1fr';
+}
+$('spMode').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;spSel=b.dataset.m;spApplyMode();updatePop()};
 function updatePop(){
   const el=$('startPop');if(!el||el.hidden)return;
+  spApplyMode();
   const now=Date.now(),e=elapsed(),on=active();
   $('spNow').textContent=nowTxt();$('spNowD').textContent=fmtD(now,1);
   $('spSw').textContent=hmsUp(e);
@@ -2106,12 +2123,14 @@ function updatePop(){
   ['spDur','spPg','spAy'].forEach(id=>$(id).disabled=on);
   $('spChips').querySelectorAll('button').forEach(x=>x.disabled=on);
   $('spPip').textContent=pip?'🪟 Tutup jendela':'🪟 Selalu tampil';
+  const sb=$('spSet');sb.disabled=on;sb.classList.toggle('ok',spSetOn&&!on);sb.firstChild.textContent=(spSetOn&&!on?'✅ Target Sesi Ditetapkan ':'🎯 Set Target Sesi Ini ');
   const t=window.SESS_T;
-  $('spRecap').textContent=on&&t?`Target sesi: ${t.dur?t.dur+' menit · ':''}${t.pg?fmt(t.pg)+' halaman · ':''}${t.ay?t.ay+' ayat':''}`.replace(/ · $/,'')+(ended?` — terpakai ${durText(e)}`:''):'';
+  $('spRecap').textContent=(on||spSetOn)&&t?`Target sesi: ${t.dur?t.dur+' menit · ':''}${t.pg?fmt(t.pg)+' halaman · ':''}${t.ay?t.ay+' ayat':''}`.replace(/ · $/,'')+(ended?` — terpakai ${durText(e)}`:''):'';
 }
 function openStartPop(){
   if(!ME){toast('Pilih profil dulu');return}
   if(!active()){
+    spSel='cd';spSetOn=false;
     let t=null;try{t=JSON.parse(lsGet('tilawah-sess-t')||'null')}catch(e){}
     if($('spDur').value===''&&$('spPg').value===''&&$('spAy').value===''){
       $('spDur').value=t&&t.dur>=0?t.dur:15;$('spPg').value=t&&t.pg>=0?t.pg:1;$('spAy').value=t&&t.ay>=0?t.ay:Math.round((t&&t.pg>=0?t.pg:1)*tgTA()/TOTAL_PAGES);
@@ -2127,11 +2146,21 @@ $('spPg').addEventListener('input',()=>{const v=parseFloat($('spPg').value);$('s
 $('spAy').addEventListener('input',()=>{const v=parseFloat($('spAy').value);$('spPg').value=v>0?Math.round(v*TOTAL_PAGES/tgTA()*10)/10:'';spHint()});
 $('spHint').onclick=()=>{const m=$('spHint').dataset.m;if(m&&!active()){$('spDur').value=m;updatePop()}};
 $('spClose').onclick=closeStart;
+$('spCancel').onclick=()=>{closeStart();goTab('timer')};
+$('spSet').onclick=()=>{
+  if(active())return;
+  const m=spSel==='cd'?(parseInt($('spDur').value)||0):0,pg=parseFloat($('spPg').value)||0,ay=parseInt($('spAy').value)||0;
+  if(!m&&!pg&&!ay){toast('Isi dulu durasi, halaman, atau ayat target sesi ini');return}
+  window.SESS_T={dur:m,pg,ay};lsPut('tilawah-sess-t',JSON.stringify(window.SESS_T));
+  spSetOn=true;updatePop();toast('Target sesi ini ditetapkan ✓ (target tilawah keseluruhan tidak berubah)');
+};
+['spDur','spPg','spAy'].forEach(id=>$(id).addEventListener('input',()=>{spSetOn=false;updatePop()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('startPop').hidden)closeStart()});
 $('spMain').onclick=()=>{
   if(ended){closeStart();recordSession();return}
   if(!active()){
-    const m=parseInt($('spDur').value)||0;
+    const m=spSel==='cd'?(parseInt($('spDur').value)||0):0;
+    if(spSel==='cd'&&m<=0){toast('Isi durasi Timer (menit) dulu, atau pilih Stopwatch');try{$('spDur').focus()}catch(e){}return}
     if(m>0){$('cdMin').value=m;$('cdSec').value=0;setMode('cd');readCd()}else setMode('sw');
     window.SESS_T={dur:m,pg:parseFloat($('spPg').value)||0,ay:parseInt($('spAy').value)||0};
     lsPut('tilawah-sess-t',JSON.stringify(window.SESS_T));

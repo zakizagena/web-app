@@ -57,7 +57,7 @@ select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--gr
 .latebtn{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:18px;cursor:pointer;text-align:left;font:inherit;color:#fff;background:linear-gradient(135deg,#B45309,#EA580C 55%,#BE185D);box-shadow:0 10px 22px rgba(234,88,12,.32)}
 .latebtn .lbi{font-size:28px}.latebtn .lbt{flex:1;display:flex;flex-direction:column;gap:2px}.latebtn b{font-size:15px}.latebtn small{opacity:.9;font-size:12px}.latebtn .lbg{font-size:26px;opacity:.9}
 .hscroll{overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:#10B981 #E7F5EE}
-.tinfo{margin:10px 12px 4px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#FEF3C7,#FFE4E6);font-size:12.5px;font-weight:700;color:#7C2D12}.tsub{margin:10px 12px 4px;font-size:12px;font-weight:800;color:#065F46}#cHist .hscroll,#tHist .hscroll,#dHist .hscroll{margin:0 12px 12px}
+.tinfo{margin:10px 12px 4px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#FEF3C7,#FFE4E6);font-size:12.5px;font-weight:700;color:#7C2D12}.tsub{margin:10px 12px 4px;font-size:12px;font-weight:800;color:#065F46}#cHist .hscroll,#tHist .hscroll,#dHist .hscroll,#xHist .hscroll{margin:0 12px 12px}
 .hscroll.cap{max-height:440px}.hscroll.cap5{max-height:330px}
 .hscroll::-webkit-scrollbar{width:7px}.hscroll::-webkit-scrollbar-track{background:#E7F5EE;border-radius:8px}.hscroll::-webkit-scrollbar-thumb{background:#10B981;border-radius:8px}
 .log .ic.dt{width:66px;height:auto;min-height:40px;padding:6px 4px;font-size:11px;line-height:1.2;text-align:center;border-radius:10px}
@@ -196,6 +196,16 @@ input[readonly]{opacity:.7}
 .chart.dense{gap:3px}
 .chart.dense div{font-size:9px}
 .chart .bw{flex:1;min-height:0;width:100%;position:relative;display:block}.chart .bw i{position:absolute;left:0;bottom:0}.chart .bw .vv{position:absolute;left:0;right:0;padding-bottom:2px}.chart .gh{position:absolute;left:-4px;bottom:0;width:calc(100% + 8px);border-radius:6px 6px 2px 2px;background:repeating-linear-gradient(135deg,rgba(100,116,139,.18) 0 5px,rgba(100,116,139,.08) 5px 10px);border:1.5px dashed rgba(100,116,139,.55);box-sizing:border-box}
+/* grafik tabung 3D */
+.chart .bw{position:relative;flex:1;min-height:0;width:100%;display:block;filter:drop-shadow(0 6px 5px rgba(6,78,59,.22))}
+.chart .tube{position:absolute;left:8%;right:8%;bottom:0;height:86%;border-radius:12px 12px 8px 8px;background:linear-gradient(90deg,rgba(15,23,42,.16) 0%,rgba(255,255,255,.85) 30%,rgba(255,255,255,.35) 62%,rgba(15,23,42,.16) 100%),#E2E8F0;box-shadow:inset 0 2px 6px rgba(15,23,42,.25),inset 0 -2px 4px rgba(255,255,255,.7);border:1px solid rgba(100,116,139,.4)}
+.chart .fl{position:absolute;left:8%;right:8%;bottom:0;border-radius:12px 12px 8px 8px;background:linear-gradient(90deg,#065F46 0%,#34D399 32%,#10B981 58%,#047857 100%);box-shadow:inset 0 3px 5px rgba(255,255,255,.5),inset 0 -3px 5px rgba(0,0,0,.25);transition:height .5s}
+.chart .fl::before{content:"";position:absolute;left:12%;right:12%;top:0;height:6px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px)}
+.chart div.hit .fl{background:linear-gradient(90deg,#B45309 0%,#FDE68A 32%,#F59E0B 58%,#B45309 100%)}
+.chart .ov{position:absolute;left:8%;right:8%;bottom:86%;border-radius:12px 12px 4px 4px;background:linear-gradient(90deg,#B45309 0%,#FDE68A 32%,#FBBF24 58%,#B45309 100%);box-shadow:0 0 10px rgba(251,191,36,.9),inset 0 2px 3px rgba(255,255,255,.7)}
+.chart .bw .pc{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;font-size:var(--pf,11px);line-height:1.15;color:#022C22;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;pointer-events:none;z-index:2}
+.chart .bw .pc b{font-size:1.15em;font-weight:800}.chart .bw .pc small{font-size:.8em;font-weight:600;opacity:.85}
+.chart div.t .tube{border-color:#0D9488;box-shadow:inset 0 2px 6px rgba(15,23,42,.25),0 0 0 2px rgba(13,148,136,.35)}
 .chart span.lb{white-space:nowrap}
 .chart div.t span.lb{color:var(--green);font-weight:800}
 .chart span.l2{opacity:.7;font-size:9px;white-space:nowrap}
@@ -484,7 +494,9 @@ body.popOn{overflow:hidden}
 .cbh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .cbh h2{margin:0!important}
 #v-timer .cb.b .row{grid-template-columns:1fr 92px 46px}.svic{font-size:20px;border:0;border-radius:12px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(217,119,6,.3)}
-.pbar{margin-top:10px}.pbar .lgd{font-size:11px;color:var(--muted);margin-bottom:6px}.lgs,.lgb{display:inline-block;width:12px;height:10px;border-radius:3px;vertical-align:-1px}.lgs{background:repeating-linear-gradient(135deg,rgba(100,116,139,.3) 0 3px,rgba(100,116,139,.12) 3px 6px);border:1px dashed #64748B}.lgb{background:#10B981}
+.dcapc{background:linear-gradient(135deg,#ECFDF5,#EEF2FF);border:1px solid #BBF7D0}.dcapc .hm-cap{margin:0}
+.ctt{font-size:17px;font-weight:800;color:#064E3B;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid #BBF7D0}
+.pbar{margin-top:10px}.pbar .lgd{font-size:11px;color:var(--muted);margin-bottom:6px}.lgs,.lgb{display:inline-block;width:12px;height:10px;border-radius:3px;vertical-align:-1px}.lgs{background:linear-gradient(90deg,#B45309,#FDE68A,#F59E0B)}.lgb{background:#10B981}
 .pbar .pt{font-size:12.5px;font-weight:700;color:#064E3B;margin-bottom:5px}.pbar .pt b{font-size:14px}.pbar .tr{height:16px;border-radius:999px;background:#E7E5E4;overflow:hidden}.pbar .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#10B981,#0D9488);transition:width .4s}.pbar.hit .tr i{background:linear-gradient(90deg,#F59E0B,#D97706)}
 .kpisec{margin:18px 0 14px;padding:12px 10px 4px;border-radius:20px;background:linear-gradient(160deg,#F0FDFA,#EEF2FF);border:2px solid #99F6E4;box-shadow:0 8px 20px rgba(13,148,136,.12);position:relative}.kpisec::before{content:"";position:absolute;left:12%;right:12%;top:-11px;height:0;border-top:2px dashed #94A3B8}.kpisec .tgh{margin-top:0}
 #instBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:9000;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#064E3B,#0F766E);color:#fff;border-radius:16px;padding:10px 12px;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.3)}#instBar span{flex:1}#instBar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#FDE68A;color:#78350F;cursor:pointer}#instBar #instBarX{background:transparent;color:#fff;padding:6px 8px}
@@ -646,13 +658,15 @@ body.popOn{overflow:hidden}
     <div class="seg four" id="pSeg"><button data-p="day">Harian</button><button data-p="week" class="on">Pekanan</button><button data-p="month" id="pMonth">Bulanan</button><button data-p="custom">Periode</button></div></div>
         <div class="cus" id="cusBox" hidden></div>
     <div class="plabel" id="pLabel" hidden></div>
-    <div class="card" id="chartCard"><h2><span id="chartTitle">Halaman per hari</span> <span id="chartSub" style="color:var(--muted);font-weight:500;font-size:12px"></span></h2><div class="seg chartu" id="chartU"><button data-u="jz">Juz</button><button data-u="pg" class="on">Halaman</button><button data-u="ay">Ayat</button></div><div class="chart" id="chart"></div><div class="pbar" id="chartNote"></div></div>
+    <div class="card" id="chartCard"><div class="ctt">📊 Grafik Progres Tilawah</div><h2><span id="chartTitle">Halaman per hari</span> <span id="chartSub" style="color:var(--muted);font-weight:500;font-size:12px"></span></h2><div class="seg chartu" id="chartU"><button data-u="jz">Juz</button><button data-u="pg" class="on">Halaman</button><button data-u="ay">Ayat</button></div><div class="chart" id="chart"></div><div class="pbar" id="chartNote"></div></div>
     <div class="hm-cols dcols" hidden><div class="hm-c t" id="dTg"></div><div class="hm-c p" id="dPr"></div></div>
-    <details class="card dhist" id="dHist"><summary>📜 Riwayat Tilawah <span id="dHistN"></span></summary><div class="tsub">📅 Tilawah Hari Ini</div><div class="hscroll" id="dHistToday"></div><div class="tsub">📚 Riwayat Periode Terpilih</div><div class="hscroll" id="dHistList"></div></details>
+    <details class="card dhist" id="dHist" hidden><summary>📜 Riwayat Tilawah <span id="dHistN"></span></summary><div class="tsub">📅 Tilawah Hari Ini</div><div class="hscroll" id="dHistToday"></div><div class="tsub">📚 Riwayat Periode Terpilih</div><div class="hscroll" id="dHistList"></div></details>
     <div class="hm-b dbar"><div class="hm-bh"><i><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b id="dBarT">Grafik Progres Tilawah</b><span id="dBarS">Realisasi dibanding target</span></div></div>
-      <div id="dBars"></div><div class="hm-cap" id="dCap"></div>
+      <div id="dBars"></div>
+      <details class="card dhist" id="xHist" style="margin-top:12px"><summary>📜 Historical Tilawah <span id="xHistN"></span></summary><div class="tinfo" id="xHistInfo"></div><div class="tsub">📅 Tilawah Hari Ini</div><div class="hscroll" id="xHistToday"></div><div class="tsub">📚 Riwayat Semua Tilawah</div><div class="hscroll" id="xHistList"></div></details>
       <div class="dkpi" id="dKpi"></div>
       <button class="btn dset" id="dSet" type="button">✎ Set / Ubah Target</button></div>
+    <div class="card dcapc"><div class="hm-cap" id="dCap"></div></div>
     <div class="stats" id="statGrid" hidden></div>
     <div class="card kpi" id="kpiCard" hidden></div>
     <div class="card" id="khCard" hidden><h2>🌙 Target Khatam Ramadhan</h2>
@@ -1414,8 +1428,8 @@ function renderLogs(){
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLog(b.dataset.del));
   document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLog(b.dataset.edit));
   {const info=T.length?`📅 Tilawah hari ini: <b>${T.length}</b> sesi · ${ta.toLocaleString('id-ID')} ayat · ${fmt(tp)} halaman${tm?' · '+tm+' menit':''}`:'📅 Tilawah hari ini: belum ada sesi';
-   ['tHistInfo','cHistInfo'].forEach(id=>{if($(id))$(id).innerHTML=info});
-   ['t','c'].forEach(p=>{if(!$(p+'HistList'))return;const H=DB.logs.slice(0,200);$(p+'HistN').textContent='· '+DB.logs.length+' sesi';$(p+'HistToday').innerHTML=T.length?T.map(l=>itemHtml(l,false)).join(''):'<div class="empty">Belum ada sesi hari ini.</div>';$(p+'HistList').innerHTML=H.length?H.map(l=>itemHtml(l,true)).join(''):'<div class="empty">Belum ada riwayat.</div>';
+   ['tHistInfo','cHistInfo','xHistInfo'].forEach(id=>{if($(id))$(id).innerHTML=info});
+   ['t','c','x'].forEach(p=>{if(!$(p+'HistList'))return;const H=DB.logs.slice(0,200);$(p+'HistN').textContent='· '+DB.logs.length+' sesi';$(p+'HistToday').innerHTML=T.length?T.map(l=>itemHtml(l,false)).join(''):'<div class="empty">Belum ada sesi hari ini.</div>';$(p+'HistList').innerHTML=H.length?H.map(l=>itemHtml(l,true)).join(''):'<div class="empty">Belum ada riwayat.</div>';
     [p+'HistToday',p+'HistList'].forEach(id=>{$(id).classList.toggle('cap5',$(id).children.length>5);$(id).querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLog(b.dataset.del));$(id).querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLog(b.dataset.edit))})})}
   ['logList','oldList'].forEach(id=>{const e=$(id);if(e)e.classList.toggle('cap',e.children.length>7)});
   renderLast();
@@ -1753,15 +1767,16 @@ function renderStats(){
   $('chart').innerHTML=CB.bins.map((b,i)=>{
     const need=needs[i];const cls=(now>=b.from&&now<b.to?'t':'')+(need>0&&vals[i]>=need&&vals[i]>0?' hit':'');
     const pc=pNeed>0?Math.round(vals[i]/pNeed*100):null;
-    const Y=Math.max(vals[i]/m2*80,showPc&&pc!==null?16:0),G=need>0?Math.min(100,need/m2*80):0;
-    return`<div class="${cls.trim()}"><span class="bw">${G?`<b class="gh" style="height:${G}%" title="Target batang ini"></b>`:''}<span class="vv" style="bottom:${Y}%">${vals[i]?vf(vals[i]):''}</span><i style="height:${Y}%">${showPc&&pc!==null?`<span class="pc">dari ${pNeed>=100?Math.round(pNeed).toLocaleString('id-ID'):fmt(pNeed)} - ${pc}%</span>`:''}</i></span><span class="lb">${b.lab}</span>${b.lab2?`<span class="l2">${b.lab2}</span>`:''}</div>`;
+    const pb=need>0?vals[i]/need*100:null,fillH=pb!==null?Math.min(100,pb):vals[i]/mx*100,ovh=pb!==null&&pb>100?Math.min(14,Math.max(3,(pb-100)*.14)):0;
+    const nt=need>=100?Math.round(need).toLocaleString('id-ID'):fmt(need);
+    return`<div class="${cls.trim()}"><span class="vv">${vals[i]?vf(vals[i]):''}</span><span class="bw"><b class="tube"></b><em class="fl" style="height:${vals[i]>0?Math.max(3,fillH*.86):0}%"></em>${ovh?`<u class="ov" style="height:${ovh}%"></u>`:''}${showPc&&pb!==null?`<span class="pc"><b>${Math.round(pb)}%</b><small>dari ${nt}</small></span>`:''}</span><span class="lb">${b.lab}</span>${b.lab2?`<span class="l2">${b.lab2}</span>`:''}</div>`;
   }).join('');
   document.querySelectorAll('#chartU button').forEach(x=>x.classList.toggle('on',x.dataset.u===CU));
   $('chartTitle').textContent={pg:'Halaman',ay:'Ayat',jz:'Juz'}[CU]+' per '+CB.unit;
   $('chartSub').textContent='('+rangeText(R)+')';
   {const un={pg:'halaman',ay:'ayat',jz:'juz'}[CU],nf=v=>CU==='ay'?Math.round(v).toLocaleString('id-ID'):fmt(v),pp=pNeed>0?pTot/pNeed*100:0;
    $('chartNote').className='pbar'+(pNeed>0&&pTot>=pNeed?' hit':'');
-   $('chartNote').innerHTML=pNeed>0?`<div class="lgd"><span class="lgs"></span> bayangan = target batang · <span class="lgb"></span> realisasi</div><div class="pt">Total <b>${nf(pTot)}</b> ${un} (realisasi); <b>${fmt(pp)}%</b> dari ${nf(pNeed)} ${un} (target)</div><div class="tr"><i style="width:${Math.min(100,pp)}%"></i></div>`:`<div class="pt">Total <b>${nf(pTot)}</b> ${un} (realisasi). Target belum diatur.</div>`}
+   $('chartNote').className='pbar';$('chartNote').innerHTML=pNeed>0?`<div class="lgd"><span class="lgb"></span> isi tabung = progres terhadap target batang · <span class="lgs"></span> emas = target terlampaui</div>`:''}
   if(document.activeElement!==$('khN'))$('khN').value=khInfo().n;
   $('khS').value=DB.kh.start;
   const st=parseYMD(DB.kh.start);

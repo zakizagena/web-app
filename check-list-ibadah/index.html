@@ -181,6 +181,93 @@ textarea.ibd-arab-in{direction:rtl;text-align:right;font-family:'Amiri',serif;fo
 .ibd-ic{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.ibd-ic button{font-size:20px;border:1.5px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;cursor:pointer}
 .ibd-chk{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600}.ibd-chk input{width:20px;height:20px;min-height:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.seg.four{grid-template-columns:repeat(4,1fr)}
+/* kelola: lipat/buka */
+.ibd-kgh{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;margin:0}
+.ibd-kgh .chev{color:var(--muted);transition:transform .2s;flex:none;font-size:18px}.ibd-kg.open .chev{transform:rotate(90deg)}
+.ibd-kbody{display:none;margin-top:8px}.ibd-kg.open .ibd-kbody{display:block}
+/* input angka + ikon simpan */
+.ibd-ent{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.ibd-inp{width:112px;min-height:44px;padding:8px 12px;border-radius:14px;font-weight:800;font-size:16px;color:var(--green);text-align:center;border:1.5px solid #CFE3DA;background:#fff}
+.ibd-save{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(145deg,#34D399,#059669 55%,#065F46);box-shadow:0 5px 0 #064E3B,0 8px 14px rgba(6,78,59,.28),inset 0 2px 3px rgba(255,255,255,.5);opacity:.55;transition:transform .08s,box-shadow .08s,opacity .2s}
+.ibd-save svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ibd-save:active{transform:translateY(4px);box-shadow:0 1px 0 #064E3B,0 2px 5px rgba(6,78,59,.3)}
+.ibd-save.dirty{opacity:1;background:linear-gradient(145deg,#FBBF24,#D97706 55%,#B45309);box-shadow:0 5px 0 #78350F,0 8px 14px rgba(180,83,9,.35),inset 0 2px 3px rgba(255,255,255,.55);animation:ibdpulse 1.4s ease-in-out infinite}
+@keyframes ibdpulse{50%{transform:scale(1.07)}}
+/* dashboard */
+.ibd-dlab{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:800;font-size:14px;color:var(--green);line-height:1.3}
+.ibd-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ibd-tile{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 6px;text-align:center}.ibd-tile b{display:block;font-size:20px;font-weight:800}.ibd-tile small{font-size:10.5px;opacity:.92;font-weight:600;line-height:1.2;display:block}
+.ibd-thr{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;font-weight:600;opacity:.95}.ibd-thr input{width:64px;min-height:34px;padding:4px 8px;text-align:center;font-weight:800;border-radius:10px}
+.ibd-svg{width:100%;height:auto;display:block}
+.ibd-ch h2,.ibd-ct{display:flex;align-items:center;gap:8px}
+.ibd-hm{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.ibd-hm .hd{font-size:10.5px;font-weight:800;color:var(--muted);text-align:center}
+.ibd-hc{font:inherit;font-size:12px;font-weight:800;aspect-ratio:1;border:0;border-radius:10px;cursor:pointer;color:#064E3B;background:#EEF3F0}
+.ibd-hc.l0{background:#F3E8E4;color:#9A3412}.ibd-hc.l1{background:#CFEBDD}.ibd-hc.l2{background:#8FD3B2}.ibd-hc.l3{background:#3FAE80;color:#fff}.ibd-hc.l4{background:linear-gradient(145deg,#059669,#065F46);color:#fff}
+.ibd-hc.f{background:#F6F5F1;color:#C4C0B4;cursor:default}.ibd-hc.td{box-shadow:0 0 0 2.5px var(--gold)}.ibd-hc.sel{outline:3px solid #1D4ED8;outline-offset:1px}
+.ibd-leg{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:10px;flex-wrap:wrap}.ibd-leg i{width:14px;height:14px;border-radius:5px;display:inline-block}
+.ibd-rk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ibd-rk:first-of-type{border-top:0}
+.ibd-rk .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--green-soft);color:var(--green);flex:none}
+.ibd-rk.bad .n{background:#FEE2E2;color:var(--danger)}
+.ibd-rk .t{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.3}.ibd-rk .t small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.ibd-rk .bar{height:6px;margin-top:5px}
+.ibd-dd{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;font-weight:600}.ibd-dd:first-of-type{border-top:0}
+.ibd-dd .m{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;background:#EEF3F0;color:#9CA3AF}.ibd-dd.ok .m{background:var(--green);color:#fff}
+.ibd-dd span.v{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.ibd-qk.row1{flex-wrap:nowrap;align-items:center;gap:5px}
+.ibd-qk.row1 button:not(.ibd-save){padding:6px 8px;min-width:0;flex:none;min-height:38px;font-size:12px}
+.ibd-qk.row1 .ibd-inp{flex:1 1 52px;width:auto;min-width:46px;max-width:76px;min-height:38px;padding:4px 6px;font-size:15px;border-radius:12px}
+.ibd-un{flex:0 1 auto;font-size:11.5px;font-weight:700;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:54px}
+.ibd-qk.row1 .ibd-save{width:38px;height:38px;flex:none;box-shadow:0 4px 0 #064E3B,0 6px 10px rgba(6,78,59,.25),inset 0 2px 3px rgba(255,255,255,.5)}
+.ibd-qk.row1 .ibd-save.dirty{box-shadow:0 4px 0 #78350F,0 6px 10px rgba(180,83,9,.3),inset 0 2px 3px rgba(255,255,255,.55)}
+.ibd-qk.row1 .ibd-save svg{width:19px;height:19px}
+
+.ibd-tool{display:flex!important;gap:8px;margin-bottom:10px}
+.ibd-tool .btn{flex:1;width:auto;padding:8px 6px;font-size:12.5px;white-space:nowrap;min-width:0}
+.ibd-fold{display:flex;justify-content:flex-end;margin:0 0 10px}
+.ibd-fold .chip{font-size:12.5px;padding:6px 14px}
+/* ikon simpan: datar, jelas, tetap cantik */
+.ibd-qk.row1 .ibd-save,.ibd-save{--sv:#059669;background:#059669!important;box-shadow:none!important;opacity:1!important;border-radius:12px;width:40px;height:40px;animation:none;transition:background .2s,box-shadow .2s,transform .1s}
+.ibd-qk.row1 .ibd-save svg,.ibd-save svg{width:26px;height:26px;stroke:none;fill:none}
+.ibd-qk.row1 .ibd-save:active,.ibd-save:active{transform:scale(.92)!important}
+.ibd-qk.row1 .ibd-save.dirty,.ibd-save.dirty{--sv:#D97706;background:#D97706!important;box-shadow:0 0 0 4px rgba(217,119,6,.25)!important;animation:none}
+
+.ibd-hero .top .nm{min-width:0;flex:1}.ibd-hero .top h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibd-hero .top .dt{margin-left:auto;align-self:flex-start;flex:none;max-width:52%;text-align:right;font-size:11px;font-weight:700;line-height:1.45;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:6px 10px}
+.ibd-hero .top{margin-bottom:8px}.ibd-hmsg{font-size:13px;font-weight:600;line-height:1.5}
+.ibd-ps{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:10px 16px;margin:0 0 14px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.ibd-ps .rg{position:relative;width:64px;height:64px;flex:none}.ibd-ps .rg svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ibd-ps .rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:800;color:var(--green)}
+.ibd-ps .tx b{display:block;font-size:17px;color:var(--green)}.ibd-ps .tx small{font-size:12px;color:var(--muted);font-weight:600}
+.hs-b{background:linear-gradient(160deg,#FFF7ED,#F5F3FF)}.hs-b .hst{color:#6B21A8}
+.hst span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12),inset 0 1px 2px rgba(255,255,255,.9);font-size:16px}
+.t3.c-emerald{--c1:#34D399;--c2:#059669;--cb:#064E3B}.t3.c-rose{--c1:#FB7185;--c2:#BE123C;--cb:#881337}.t3.c-gold{--c1:#FDE047;--c2:#CA8A04;--cb:#713F12}
+.ibd-var{margin-top:12px;padding-top:10px;border-top:1px dashed #D9C79A}.ibd-var .vh{font-size:12px;font-weight:800;color:var(--gold);margin-bottom:2px}
+.ibd-arab.lg{font-size:1.3rem;line-height:2.1}
+.t3.c-teal{--c1:#2DD4BF;--c2:#0E7490;--cb:#134E4A}
+.ibd-lg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:11.5px;font-weight:700}.ibd-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+
+.ibd-top{position:fixed;right:max(14px,calc(50% - 280px + 14px));bottom:88px;width:44px;height:44px;border-radius:50%;border:0;background:var(--green);box-shadow:0 4px 14px rgba(6,95,70,.4);display:grid;place-items:center;cursor:pointer;z-index:40;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.ibd-top.show{opacity:1;pointer-events:auto;transform:none}.ibd-top svg{width:24px;height:24px}.ibd-top:active{background:#047857}
+.ibd-qk.row1{gap:4px}
+.ibd-qk.row1 button:not(.ibd-save):not(.ibd-del):not(.ibd-lfbtn){padding:4px 5px;min-width:30px;font-size:11.5px;min-height:36px}
+.ibd-qk.row1 .ibd-inp{flex:1 1 36px;min-width:34px;max-width:60px;padding:4px 2px;font-size:14px}
+.ibd-qk.row1 .ibd-un{max-width:30px;font-size:10.5px}
+.ibd-qk.row1 .ibd-save,.ibd-qk.row1 .ibd-del{width:36px;height:36px;min-height:0;flex:none;padding:0;border-radius:11px}
+.ibd-qk.row1 .ibd-save svg{width:24px;height:24px}
+.ibd-del{--dv:#DC2626;background:#DC2626!important;border:0!important;display:grid;place-items:center;box-shadow:none!important}.ibd-del svg{width:22px;height:22px}.ibd-del:active{transform:scale(.92)}
+.ibd-qk.row1 .ibd-lfbtn.rt{flex:0 1 54px;min-width:44px;font-size:10px;line-height:1.15;padding:3px 3px;min-height:36px;white-space:normal;text-align:center;border-radius:10px;margin:0}
+.ibd-qk.row1{gap:3px}
+.ibd-qk.row1 button:not(.ibd-save):not(.ibd-del):not(.ibd-lfbtn){padding:3px 3px;min-width:26px;font-size:11px}
+.ibd-qk.row1 .ibd-inp{flex:1 1 30px;min-width:30px;max-width:52px;font-size:13.5px}
+.ibd-qk.row1 .ibd-un{max-width:24px;font-size:10px}
+.ibd-qk.row1 .ibd-save,.ibd-qk.row1 .ibd-del{width:34px;height:34px}
+.ibd-qk.row1 .ibd-lfbtn.rt{flex:0 1 46px;min-width:38px;font-size:9.5px}
+@media(min-width:380px){.ibd-qk.row1 .ibd-un{max-width:34px;font-size:10.5px}.ibd-qk.row1 .ibd-inp{max-width:46px}}
+.ibd-tool{gap:5px!important}.ibd-tool .btn{padding:8px 4px;font-size:12px}.ibd-tool #ibdFoldAll{flex:0 0 auto;padding:8px 9px;color:var(--green);border-color:var(--green)}
+.ibd-gfoot{display:flex!important;gap:8px;align-items:center}.ibd-gfoot .btn{flex:0 0 auto;width:auto}.ibd-gfoot .ibd-up{margin-left:auto;color:var(--green);border-color:var(--green)}
 </style>
 </head>
 <body>
@@ -204,9 +291,10 @@ textarea.ibd-arab-in{direction:rtl;text-align:right;font-family:'Amiri',serif;fo
     <div id="ibdPast"></div>
     <div class="card ibd-tot" id="ibdTot"></div>
     <div class="ibd-tool">
-      <button class="btn sm ghost" id="ibdAddI">+ Item</button>
-      <button class="btn sm ghost" id="ibdAddG">+ Kelompok</button>
-      <button class="btn sm ghost full" id="ibdClr">Kosongkan hari ini</button>
+      <button class="btn sm ghost" id="ibdAddI" type="button">+ Item</button>
+      <button class="btn sm ghost" id="ibdAddG" type="button">+ Kelompok</button>
+      <button class="btn sm ghost" id="ibdClr" type="button">🧹 Kosongkan</button>
+      <button class="btn sm ghost" id="ibdFoldAll" type="button" title="Buka / tutup semua kelompok">▾ Semua</button>
     </div>
     <div id="ibdGroups"></div>
     <button class="btn homebtn" data-go="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Kembali ke Beranda</button>
@@ -217,25 +305,21 @@ textarea.ibd-arab-in{direction:rtl;text-align:right;font-family:'Amiri',serif;fo
     <div class="card"><h2>⚙️ Kelola Kelompok &amp; Item</h2>
       <p class="note" style="margin:0 0 10px">Susun check list ibadah Anda sendiri. Ubah, urutkan, sembunyikan, atau hapus kapan saja.</p>
       <div class="acts2"><button class="btn sm" id="ibdKAddG">+ Kelompok</button><button class="btn sm gold" id="ibdKAddI">+ Item</button></div></div>
+    <div class="ibd-fold"><button class="chip" id="ibdKFold" type="button">▾ Buka semua</button></div>
     <div id="ibdKList"></div>
-    <div class="card"><h2>📦 Paket Awal</h2>
-      <p class="note" style="margin:0 0 10px">Mengembalikan kelompok dan item paket awal yang pernah Anda hapus. Yang sudah ada tidak diubah.</p>
-      <button class="btn ghost" id="ibdRestore">↺ Kembalikan paket awal</button>
-      <p class="note">Backup &amp; Restore JSON hadir di Tahap 3.</p></div>
     <button class="btn homebtn" data-go="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Kembali ke Beranda</button>
   </section>
 
   <!-- DASHBOARD (Tahap 2) -->
   <section class="view" id="ibd-v-dash">
-    <div class="card"><h2>📊 Dashboard</h2>
-      <p class="note" style="margin:0 0 6px">Hadir di Tahap 2:</p>
-      <ul class="ibd-bl"><li>% penyelesaian, streak, dan jumlah item selesai</li><li>Grafik per hari/pekan, peta panas bulan</li><li>Perbandingan antar kelompok, item paling konsisten dan terlewat</li><li>Blok KPI dan laporan WhatsApp</li></ul></div>
+    <div id="ibdDash"></div>
     <button class="btn homebtn" data-go="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Kembali ke Beranda</button>
   </section>
 
   <div class="appfoot">Check List IBADAH ANDA by @ANZ Family</div>
 </div>
 
+<button id="ibdTop" class="ibd-top" type="button" aria-label="Ke atas" title="Ke atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <nav class="bottom"><div class="in">
   <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</button>
   <button data-v="list"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Check List</button>
@@ -306,12 +390,22 @@ const fmtAlt=k=>{const t=parseYMD(k);return(CAL==='h'&&HIJRI_OK)?mFull(t):(HIJRI
 /* ===== PAKET AWAL (boleh diubah/dihapus pengguna) ===== */
 /* item: [kunci, nama, jenis, target, satuan, lafaz Arab, perlu_verifikasi, catatan] */
 const AR_TAUHID='لَا إِلَٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ';
+const AR_IBR='اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ';
+const NOTE_IBR="Sholawat Ibrahimiyah (bawaan). HR. Al-Bukhari 3370 dan Muslim 406, dari Ka'b bin 'Ujrah";
+const AR_IBR_OLD='صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ';
+/* variasi sholawat dari hadits shahih (diverifikasi di sunnah.com); berganti tiap hari */
+const SHOL=[
+ {n:'Riwayat Abu Humaid As-Sa\'idi',a:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ',r:'HR. Al-Bukhari 3369 dan 6360; Muslim 407'},
+ {n:'Riwayat Abu Sa\'id Al-Khudri',a:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ عَبْدِكَ وَرَسُولِكَ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَآلِ إِبْرَاهِيمَ',r:'HR. Al-Bukhari 6358'},
+ {n:'Riwayat Abu Mas\'ud Al-Anshari',a:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ فِي الْعَالَمِينَ إِنَّكَ حَمِيدٌ مَجِيدٌ',r:'HR. Muslim 405'}
+];
+const sholToday=day=>SHOL[((Math.round(parseYMD(day)/864e5)%SHOL.length)+SHOL.length)%SHOL.length];
 const C=(k,n,t,u,ar,v,note)=>[k,n,'count',t,u,ar||'',!!v,note||''];
 const K=(k,n,ar,v,note)=>[k,n,'check',0,'',ar||'',!!v,note||''];
 const SEED=[
  {k:'dzikir',n:'Dzikir',ic:'🤲',col:'#065F46',ar:'الأَذْكَار',items:[
   C('tauhid','Kalimat Tauhid',100,'kali',AR_TAUHID,false,"La ilaha illallahu wahdahu la syarika lah, lahul mulku wa lahul hamdu wa huwa 'ala kulli syai'in qadir"),
-  C('sholawat','Sholawat',1000,'kali','صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ',true,"Shallallahu 'alaihi wa sallam"),
+  C('sholawat','Sholawat',1000,'kali',AR_IBR,false,NOTE_IBR),
   C('istighfar','Istighfar (variasi), minimal',1000,'kali','أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ',false,"Astaghfirullahal 'azhim alladzi la ilaha illa huwal hayyul qayyum wa atubu ilaih (HR. Abu Dawud no. 1517 dan At-Tirmidzi). Boleh diganti variasi lain."),
   C('tasbih','Subhanallahi wa bihamdihi subhanallahil \'azhim',1000,'kali','سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ',false,"Subhanallahi wa bihamdihi, subhanallahil 'azhim"),
   C('hauqalah','Hauqalah',1000,'kali','لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ',false,'La haula wa la quwwata illa billah'),
@@ -327,8 +421,8 @@ const SEED=[
   K('isya','Sholat Isya di Masjid'),K('bisya','Sholat Sunnah 2 Rakaat setelah Isya'),K('taubatmalam','Sholat Taubat sebelum istirahat malam')]},
  {k:'quran',n:'Al Quran & Hadits',ic:'📖',col:'#B45309',ar:'الْقُرْآنُ وَالْحَدِيثُ',items:[
   C('juz7','One Day 7 Juz',7,'juz'),C('hafal','Hafal & Tadabbur 5 baris',5,'baris'),C('murojaah','Murojaah 5 lembar',5,'lembar'),
-  K('mulk','Al Mulk','سُورَةُ الْمُلْكِ',false,'QS. 67'),
-  K('imran','10 ayat terakhir Al Imran','سُورَةُ آلِ عِمْرَانَ ١٩٠–٢٠٠',false,'QS. 3:190–200'),
+  K('mulk','Al Mulk','',false,'QS. 67'),
+  K('imran','10 ayat terakhir Al Imran','',false,'QS. 3:190–200'),
   C('hadits','OneDay One Hadits plus tadabbur',1,'hadits'),C('ayat100','100 ayat di malam hari',100,'ayat')]},
  {k:'muamalah',n:'Muamalah',ic:'🤝',col:'#7C3AED',ar:'الْمُعَامَلَات',items:[
   C('silaturahim','Silaturahim minimal 2 keluarga',2,'keluarga'),C('doaorang','Mendoakan orang lain minimal 10 orang',10,'orang'),
@@ -437,7 +531,8 @@ function initClient(){if(sb)return true;sb=MODE==='local'?makeLocal():makeRest(S
 
 /* ===== STATE DATA ===== */
 let ME=null,GR=[],IT=[],CH={},curDay=todayKey(),curTab='home',tablesOk=true;
-const COLL=new Set((()=>{try{return JSON.parse(lsGet('ibd-coll.v1')||'[]')}catch(e){return[]}})());
+const OPEN=new Set((()=>{try{return JSON.parse(lsGet('ibd-open.v1')||'[]')}catch(e){return[]}})());
+const KOPEN=new Set((()=>{try{return JSON.parse(lsGet('ibd-kopen.v1')||'[]')}catch(e){return[]}})());
 const LAFOPEN=new Set();
 const cacheKey=()=>'ibd-cache.'+ME.id,chkKey=()=>'ibd-chk.'+ME.id;
 function saveCache(){if(ME)lsPut(cacheKey(),JSON.stringify({g:GR,i:IT}))}
@@ -512,10 +607,18 @@ async function loadDay(day){
   const cur=CH[day]||{};Object.keys(cur).forEach(id=>{const s=SV[day+'|'+id];if(s&&s.q)m[id]=cur[id]});
   CH[day]=m;saveChk();
 }
+/* bersihkan lafaz lama yang hanya berisi nama surah (Al Mulk, Al Imran) */
+async function cleanLegacy(){
+  const old={'quran.mulk':'سُورَةُ الْمُلْكِ','quran.imran':'سُورَةُ آلِ عِمْرَانَ ١٩٠–٢٠٠'};
+  let ch=false;
+  for(const it of IT){const o=old[it.seed_key];if(o&&it.arab===o){const r=await net(sb.from(T_I).update({arab:null}).eq('id',it.id));if(!r.error){it.arab=null;ch=true}}}
+  for(const it of IT){if(it.seed_key==='dzikir.sholawat'&&it.arab===AR_IBR_OLD){const r=await net(sb.from(T_I).update({arab:AR_IBR,arab_verify:false,note:NOTE_IBR}).eq('id',it.id));if(!r.error){it.arab=AR_IBR;it.arab_verify=false;it.note=NOTE_IBR;ch=true}}}
+  if(ch)saveCache();
+}
 async function refreshAll(){
   if(!ME)return;
   try{
-    await loadStruct();
+    if(await loadStruct())await cleanLegacy();
     if(tablesOk){if(!GR.length&&!lsGet('ibd-seeded.'+ME.id)){await seedPackage(false)}await Promise.all([loadDay(curDay),curDay!==todayKey()?loadDay(todayKey()):0])}
   }catch(e){toast('Sinkron gagal: '+errMsg(e))}
   renderAll();
@@ -569,18 +672,29 @@ const dname=t=>new Date(t).toLocaleDateString('id-ID',{weekday:'long'});
 const noticeHtml=()=>tablesOk?'':`<div class="card" style="border-color:#F0DFC8;background:var(--gold-soft)"><h2>⚠️ Tabel Supabase belum dibuat</h2><p class="note" style="margin:0">Jalankan SQL <b>ibd_tables.sql</b> di Supabase (SQL Editor → New query → Run), lalu muat ulang halaman ini.</p></div>`;
 
 /* ===== NAVIGASI ===== */
+function updTop(){const b=$('ibdTop');if(b)b.classList.toggle('show',curTab!=='home'&&window.scrollY>120)}
+window.addEventListener('scroll',updTop,{passive:true});
+$('ibdTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 function goTab(v){
   curTab=v;
   document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='ibd-v-'+v));
-  renderAll();window.scrollTo({top:0});
+  renderAll();window.scrollTo({top:0});updTop();
+  if(v==='dash')dashRefresh(true);
 }
 document.querySelectorAll('nav.bottom button').forEach(b=>b.onclick=()=>goTab(b.dataset.v));
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;
   const g=b.dataset.go;
-  if(g==='kpi'){toast('Set KPI hadir di Tahap 2');goTab('dash');return}
+  if(g==='kpi'){toast('Set KPI menyusul di tahap berikutnya');goTab('dash');return}
   goTab(g);
+});
+
+document.addEventListener('click',e=>{
+  const h=e.target.closest&&e.target.closest('[data-href]');if(h){location.href=h.dataset.href;return}
+  const b=e.target.closest&&e.target.closest('[data-soon]');if(!b)return;
+  showSheet(`<h2>⏳ ${esc(b.dataset.soon)}</h2><p style="line-height:1.6;margin:0 0 6px"><b>Aplikasinya segera hadir untuk Anda.</b></p><p class="note">Doakan semoga Allah mudahkan dan berkahi. Jazakumullahu khairan 💚</p><div class="acts"><button class="btn" id="ibdSoonX" type="button">Tutup</button></div>`);
+  on('ibdSoonX',hideSheet);
 });
 
 /* ===== HEADER ===== */
@@ -609,27 +723,36 @@ function renderHome(){
   const day=todayKey(),p=dayProg(day),now=Date.now();
   const nm=ME?ME.username:'';
   const av=ME&&typeof ME.foto==='string'&&/^data:image\//.test(ME.foto)?`<img src="${esc(ME.foto)}" alt="">`:esc(nm.charAt(0).toUpperCase()||'?');
-  const R=48,Cc=2*Math.PI*R,off=Cc*(1-p.pct/100);
+  const R=26,Cc=2*Math.PI*R,off=Cc*(1-p.pct/100);
   const msg=!p.total?'Belum ada item. Buka menu Kelola untuk menyusun check list Anda.':p.pct>=100?"MasyaAllah, lengkap hari ini! 🎉":p.pct>=80?'Hampir sempurna, teruskan! 💪':p.pct>0?'Bismillah, lanjutkan amal Anda hari ini.':'Mulai hari ini dengan Bismillah. 🌅';
-  const gb=shownGroups().map(g=>{const q=prog(liveItems(g),day),col=g.color||'#065F46';return`<div class="ibd-gbar"><div class="t"><span>${esc(g.icon||'📌')} ${esc(g.name)}</span><span>${q.done}/${q.total} · ${q.pct}%</span></div><div class="bar"><i style="width:${q.pct}%;background:${esc(col)}"></i></div></div>`}).join('');
   $('ibd-v-home').innerHTML=noticeHtml()+`
-  <div class="card ibd-hero"><div class="top"><span class="av">${av}</span><div><div class="hk">Assalamu'alaikum,</div><h2>${esc(nm||'Sahabat')}</h2></div></div>
-    <div class="dt">📅 ${esc(dname(now))}, ${fmtM(now)}${HIJRI_OK?'<br>🌙 '+esc(fmtH(now)):''}</div>
-    <div class="ibd-ringw"><div class="ibd-ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="${R}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="10"/><circle cx="56" cy="56" r="${R}" fill="none" stroke="#FDE68A" stroke-width="10" stroke-linecap="round" stroke-dasharray="${Cc.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="transition:stroke-dashoffset .6s"/></svg><div class="c"><div><b>${p.pct}%</b><small>${p.done}/${p.total} item</small></div></div></div>
-    <div style="flex:1;font-size:13.5px;font-weight:600;line-height:1.5">${esc(msg)}</div></div></div>
-  <div class="card"><h2>Progres hari ini per kelompok</h2>${gb||'<div class="empty">Belum ada kelompok.</div>'}</div>
-  <div class="hsec"><div class="hst">✅ Pintasan</div><div class="t3g">
+  <div class="card ibd-hero"><div class="top"><span class="av">${av}</span><div class="nm"><div class="hk">Assalamu'alaikum,</div><h2>${esc(nm||'Sahabat')}</h2></div>
+    <div class="dt">📅 ${esc(dname(now))}, ${fmtM(now)}${HIJRI_OK?'<br>🌙 '+esc(fmtH(now)):''}</div></div>
+    <div class="ibd-hmsg">${esc(msg)}</div></div>
+  <div class="hsec"><div class="hst"><span>✅</span> Check List Ibadah ANDA</div>
+    <div class="ibd-ps"><div class="rg"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${R}" fill="none" stroke="#D1FAE5" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-dasharray="${Cc.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="transition:stroke-dashoffset .6s"/></svg><b>${p.pct}%</b></div><div class="tx"><b>${p.done}/${p.total} item</b><small>selesai hari ini</small></div></div>
+    <div class="t3g">
     <button class="t3" data-go="list" type="button"><span class="t3i">📝</span><b>Isi Check List Hari Ini</b><small>Centang dan hitung ibadah Anda</small></button>
     <button class="t3 c-amber" data-go="kelola" type="button"><span class="t3i">⚙️</span><b>Kelola Kelompok &amp; Item</b><small>Susun check list sendiri</small></button>
     <button class="t3 c-blue" data-go="dash" type="button"><span class="t3i">📊</span><b>Dashboard</b><small>Progres, streak, grafik</small></button>
     <button class="t3 c-purple" data-go="kpi" type="button"><span class="t3i">🎯</span><b>Set KPI</b><small>Tetapkan target harian Anda</small></button>
+  </div></div>
+  <div class="hsec hs-b"><div class="hst"><span>🤝</span> Teman IBADAH ANDA</div><div class="t3g">
+    <button class="t3 c-emerald" data-href="https://zakizagena.github.io/web-app/tilawah-tracking/" type="button"><span class="t3i">📖</span><b>Tilawah Tracker</b><small>Catat, target, dan pantau tilawah Al Quran Anda</small></button>
+    <button class="t3 c-purple" data-soon="Tadabbur Dzikir &amp; Doa" type="button"><span class="t3i">📿</span><b>Tadabbur Dzikir &amp; Doa</b><small>Sesuai Al Quran &amp; Hadits Shahih</small></button>
+    <button class="t3 c-rose" data-soon="Tadabbur Ayat" type="button"><span class="t3i">💡</span><b>Tadabbur Ayat</b><small>Tadabbur makna ayat-ayat Al Quran</small></button>
+    <button class="t3 c-teal" data-soon="Tadabbur Asmaul Husna" type="button"><span class="t3i">🕋</span><b>Tadabbur Asmaul Husna</b><small>Mengenal dan merenungi nama-nama Allah</small></button>
+    <button class="t3 c-amber" data-soon="Dzikir Pagi &amp; Petang plus Tadabbur" type="button"><span class="t3i">🌅</span><b>Dzikir Pagi &amp; Petang</b><small>Plus tadabbur maknanya</small></button>
+    <button class="t3 c-gold" data-soon="Fadhilah Amal" type="button"><span class="t3i">🌟</span><b>Fadhilah Amal</b><small>Amalan ringan berpahala besar sesuai tuntunan Rasulullah ﷺ</small></button>
   </div></div>`;
 }
 
 /* ===== CHECK LIST ===== */
-function lafBox(it){
+function lafBox(it,day){
   if(!it.arab)return'';
-  return`<div class="ibd-lafaz"><div class="ibd-arab">${esc(it.arab)}</div><div class="ibd-orn">۞</div>${it.note?`<div class="ibd-tr">${esc(it.note)}</div>`:''}${it.arab_verify?'<span class="ibd-ver">⚠ perlu diverifikasi</span>':''}<div class="ibd-lf-act"><button class="ibd-lfbtn" data-act="copy" data-id="${it.id}" type="button">📋 Salin lafaz</button></div></div>`;
+  let vr='';
+  if(it.seed_key==='dzikir.sholawat'){const v=sholToday(day||curDay);vr=`<div class="ibd-var"><div class="vh">🔄 Variasi hari ini · ${esc(v.n)}</div><div class="ibd-arab lg">${esc(v.a)}</div><div class="ibd-tr">${esc(v.r)}</div><div class="ibd-lf-act"><button class="ibd-lfbtn" data-act="copyv" data-t="${esc(v.a)}" type="button">📋 Salin variasi</button></div></div>`}
+  return`<div class="ibd-lafaz"><div class="ibd-arab${it.arab.length>110?' lg':''}">${esc(it.arab)}</div><div class="ibd-orn">۞</div>${it.note?`<div class="ibd-tr">${esc(it.note)}</div>`:''}${it.arab_verify?'<span class="ibd-ver">⚠ perlu diverifikasi</span>':''}<div class="ibd-lf-act"><button class="ibd-lfbtn" data-act="copy" data-id="${it.id}" type="button">📋 Salin lafaz</button></div>${vr}</div>`;
 }
 function itemHtml(it,day){
   const s=st(it,day),open=LAFOPEN.has(it.id),lafBtn=it.arab?`<button class="ibd-lfbtn" data-act="laf" data-id="${it.id}" type="button">📖 ${open?'Tutup lafaz':'Lihat lafaz'}</button>`:'';
@@ -638,9 +761,10 @@ function itemHtml(it,day){
     const t=+it.target||1;
     return`<div class="ibd-it${s.done?' done':''}"><div class="ibd-it-r" style="cursor:default"><span class="ibd-cb">✓</span><span class="ibd-nm"><span>${esc(it.name)}</span>${small}</span><span class="ibd-n"><b>${fmtN(s.count)}</b>/${fmtN(t)} ${esc(it.unit||'')}</span></div>
       <div class="ibd-pb"><i style="width:${s.pct}%"></i></div>
-      <div class="ibd-qk"><button data-act="sub" data-id="${it.id}" type="button">−1</button><button class="pl" data-act="add" data-n="1" data-id="${it.id}" type="button">+1</button>${t>=10?`<button class="pl" data-act="add" data-n="10" data-id="${it.id}" type="button">+10</button>`:''}${t>=100?`<button class="pl" data-act="add" data-n="100" data-id="${it.id}" type="button">+100</button>`:''}<button data-act="man" data-id="${it.id}" type="button" aria-label="Isi manual">✎ Isi</button>${lafBtn}</div>${open?lafBox(it):''}</div>`;
+      <div class="ibd-qk row1"><button data-act="sub" data-id="${it.id}" type="button">−1</button><button class="pl" data-act="add" data-n="1" data-id="${it.id}" type="button">+1</button>${t>=10?`<button class="pl" data-act="add" data-n="10" data-id="${it.id}" type="button">+10</button>`:''}${t>=100?`<button class="pl" data-act="add" data-n="100" data-id="${it.id}" type="button">+100</button>`:''}<input type="number" class="ibd-inp" data-inp="${it.id}" data-cur="${s.count}" inputmode="decimal" min="0" step="any" value="${s.count||''}" placeholder="0" aria-label="Isi angka langsung"><span class="ibd-un">${esc(it.unit||'')}</span><button class="ibd-save" data-act="save" data-id="${it.id}" type="button" aria-label="Simpan angka" title="Simpan"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="7" y="3" width="9" height="5.5" rx="1" style="fill:var(--sv)"/><rect x="12.6" y="4.2" width="2" height="3.1" rx=".5" fill="#fff"/><rect x="7" y="13" width="10" height="8" rx="1.5" style="fill:var(--sv)"/></svg></button><button class="ibd-del" data-act="reset" data-id="${it.id}" type="button" aria-label="Reset ke 0" title="Hapus / reset ke 0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4z" fill="#fff"/><path d="M6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#fff"/><path d="M10 11.5v7M14 11.5v7" stroke="var(--dv)" stroke-width="1.8" stroke-linecap="round"/></svg></button>${lafBtn?lafBtn.replace('class="ibd-lfbtn"','class="ibd-lfbtn rt"'):''}</div>
+      ${open?lafBox(it,day):''}</div>`;
   }
-  return`<div class="ibd-it${s.done?' done':''}"><button class="ibd-it-r" data-act="tg" data-id="${it.id}" type="button"><span class="ibd-cb">✓</span><span class="ibd-nm"><span>${esc(it.name)}</span>${small}</span></button>${lafBtn?`<div>${lafBtn.replace('class="ibd-lfbtn"','class="ibd-lfbtn in"')}</div>`:''}${open?lafBox(it):''}</div>`;
+  return`<div class="ibd-it${s.done?' done':''}"><button class="ibd-it-r" data-act="tg" data-id="${it.id}" type="button"><span class="ibd-cb">✓</span><span class="ibd-nm"><span>${esc(it.name)}</span>${small}</span></button>${lafBtn?`<div>${lafBtn.replace('class="ibd-lfbtn"','class="ibd-lfbtn in"')}</div>`:''}${open?lafBox(it,day):''}</div>`;
 }
 function renderList(){
   const day=curDay,today=todayKey(),p=dayProg(day);
@@ -651,12 +775,13 @@ function renderList(){
   on('ibdToday',()=>setDay(today));
   $('ibdTot').innerHTML=`<div class="big">${p.pct}%</div><div class="sm">${p.done} dari ${p.total} item selesai${p.pct>=100&&p.total?' — MasyaAllah! 🎉':''}</div><div class="bar"><i style="width:${p.pct}%"></i></div>`;
   const gs=shownGroups();
+  $('ibdFoldAll').textContent=gs.length&&gs.every(g=>OPEN.has(g.id))?'▴ Semua':'▾ Semua';
   $('ibdGroups').innerHTML=noticeHtml()+(gs.length?gs.map(g=>{
-    const items=liveItems(g),q=prog(items,day),col=g.color||'#065F46',open=!COLL.has(g.id);
+    const items=liveItems(g),q=prog(items,day),col=g.color||'#065F46',open=OPEN.has(g.id);
     return`<div class="card ibd-g${open?' open':''}"><button class="ibd-gh" data-act="fold" data-id="${g.id}" type="button"><span class="ibd-gic" style="background:${esc(col)}22;color:${esc(col)}">${esc(g.icon||'📌')}</span><span class="ibd-gt"><b>${esc(g.name)}</b>${g.arab?`<span class="ar">${esc(g.arab)}</span>`:''}</span><span class="ibd-gp">${q.done}/${q.total}<small>${q.pct}%</small></span><span class="chev">›</span></button>
       <div class="ibd-gpb bar" style="margin-bottom:0"><i style="width:${q.pct}%;background:${esc(col)}"></i></div>
       <div class="ibd-gbody">${items.length?items.map(i=>itemHtml(i,day)).join(''):'<div class="empty">Belum ada item aktif di kelompok ini.</div>'}
-        <div class="acts2 ibd-gfoot"><button class="btn ghost sm" data-act="all" data-id="${g.id}" type="button">✓ Tandai semua</button><button class="btn ghost sm" data-act="additem" data-id="${g.id}" type="button">+ Item</button></div></div></div>`;
+        <div class="acts2 ibd-gfoot"><button class="btn ghost sm" data-act="all" data-id="${g.id}" type="button">✓ Tandai semua</button><button class="btn ghost sm" data-act="additem" data-id="${g.id}" type="button">+ Item</button><button class="btn ghost sm ibd-up" data-act="fold" data-id="${g.id}" type="button">▴ Tutup</button></div></div></div>`;
   }).join(''):`<div class="card empty">Belum ada kelompok yang tampil. Tambahkan lewat tombol “+ Kelompok”, atau buka menu Kelola.</div>`);
 }
 async function setDay(k){
@@ -687,9 +812,10 @@ function applyCount(it,n){
 $('ibdGroups').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const id=b.dataset.id,act=b.dataset.act,it=IT.find(x=>x.id===id);
-  if(act==='fold'){COLL.has(id)?COLL.delete(id):COLL.add(id);lsPut('ibd-coll.v1',JSON.stringify([...COLL]));renderList();return}
+  if(act==='fold'){const up=b.classList.contains('ibd-up');OPEN.has(id)?OPEN.delete(id):OPEN.add(id);lsPut('ibd-open.v1',JSON.stringify([...OPEN]));renderList();if(up){const h=document.querySelector('.ibd-gh[data-id="'+id+'"]');if(h)window.scrollTo({top:Math.max(0,h.getBoundingClientRect().top+scrollY-70)})}return}
   if(act==='laf'){LAFOPEN.has(id)?LAFOPEN.delete(id):LAFOPEN.add(id);renderList();return}
   if(act==='copy'){if(it)copyText(it.arab);return}
+  if(act==='copyv'){copyText(b.dataset.t||'');return}
   if(act==='additem'){openItemSheet(null,id);return}
   if(act==='all'){
     const g=GR.find(x=>x.id===id);if(!g)return;
@@ -700,7 +826,21 @@ $('ibdGroups').addEventListener('click',e=>{
   if(act==='tg'){setCheck(it,curDay,{done:!st(it,curDay).done});renderAll();return}
   if(act==='add'){applyCount(it,st(it,curDay).count+(+b.dataset.n||1));return}
   if(act==='sub'){applyCount(it,Math.max(0,st(it,curDay).count-1));return}
-  if(act==='man'){openManual(it);return}
+  if(act==='reset'){applyCount(it,0);toast('Direset ke 0');return}
+  if(act==='save'){
+    const inp=b.closest('.ibd-it').querySelector('.ibd-inp'),v=parseFloat(inp.value);
+    if(isNaN(v)||v<0){toast('Masukkan angka 0 atau lebih');return}
+    applyCount(it,v);toast('Tersimpan ✓');return;
+  }
+});
+$('ibdGroups').addEventListener('input',e=>{
+  const inp=e.target.closest('.ibd-inp');if(!inp)return;
+  const sv=inp.closest('.ibd-it').querySelector('.ibd-save'),v=parseFloat(inp.value);
+  sv.classList.toggle('dirty',!isNaN(v)&&v!==(+inp.dataset.cur||0));
+});
+$('ibdGroups').addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;const inp=e.target.closest('.ibd-inp');if(!inp)return;
+  e.preventDefault();inp.closest('.ibd-it').querySelector('.ibd-save').click();
 });
 $('ibdClr').onclick=()=>confirmSheet('Kosongkan hari ini?',`<p class="note" style="margin:0 0 12px">Semua centang dan hitungan pada <b>${esc(fmtKey(curDay))}</b> akan dihapus. Tanggal lain tidak terpengaruh.</p>`,'Ya, kosongkan',async()=>{
   const day=curDay;
@@ -708,19 +848,23 @@ $('ibdClr').onclick=()=>confirmSheet('Kosongkan hari ini?',`<p class="note" styl
   if(r.error)throw r.error;
   CH[day]={};saveChk();renderAll();toast('Hari ini dikosongkan');
 });
+$('ibdFoldAll').onclick=()=>{const gs=shownGroups(),all=gs.every(g=>OPEN.has(g.id));gs.forEach(g=>all?OPEN.delete(g.id):OPEN.add(g.id));lsPut('ibd-open.v1',JSON.stringify([...OPEN]));renderList()};
 $('ibdAddI').onclick=()=>openItemSheet(null,null);
 $('ibdAddG').onclick=()=>openGroupSheet(null);
 
 /* ===== KELOLA ===== */
 function renderKelola(){
   const gs=GR.slice().sort(bySort);
+  $('ibdKFold').textContent=gs.length&&gs.every(g=>KOPEN.has(g.id))?'▴ Tutup semua':'▾ Buka semua';
   $('ibdKList').innerHTML=noticeHtml()+(gs.length?gs.map((g,gi)=>{
     const items=itemsOf(g.id),col=g.color||'#065F46';
-    return`<div class="card ibd-kg"><div class="ibd-kgh"><span class="ibd-gic" style="background:${esc(col)}22;color:${esc(col)}">${esc(g.icon||'📌')}</span><span class="ibd-gt"><b>${esc(g.name)}${g.hidden?' <span class="ibd-tag g">disembunyikan</span>':''}</b>${g.arab?`<span class="ar">${esc(g.arab)}</span>`:''}</span><span style="font-size:12px;color:var(--muted);font-weight:700">${items.length} item</span></div>
+    const open=KOPEN.has(g.id);
+    return`<div class="card ibd-kg${open?' open':''}"><button class="ibd-kgh" data-k="kfold" data-id="${g.id}" type="button" style="display:flex;align-items:center;gap:10px"><span class="ibd-gic" style="background:${esc(col)}22;color:${esc(col)}">${esc(g.icon||'📌')}</span><span class="ibd-gt"><b>${esc(g.name)}${g.hidden?' <span class="ibd-tag g">disembunyikan</span>':''}</b>${g.arab?`<span class="ar">${esc(g.arab)}</span>`:''}</span><span style="font-size:12px;color:var(--muted);font-weight:700">${items.length} item</span><span class="chev">›</span></button>
+     <div class="ibd-kbody">
      <div class="ibd-kb" style="justify-content:flex-end;margin-bottom:6px"><button data-k="gup" data-id="${g.id}" ${gi===0?'disabled':''} aria-label="Naikkan" type="button">↑</button><button data-k="gdn" data-id="${g.id}" ${gi===gs.length-1?'disabled':''} aria-label="Turunkan" type="button">↓</button><button data-k="ged" data-id="${g.id}" aria-label="Ubah" type="button">✎</button><button data-k="ghd" data-id="${g.id}" aria-label="Sembunyikan" type="button">${g.hidden?'👁':'🙈'}</button><button data-k="gdl" data-id="${g.id}" aria-label="Hapus" type="button">🗑</button></div>
      ${items.map((i,ii)=>`<div class="ibd-ki${i.active===false?' off':''}"><div class="nm">${esc(i.name)}${i.active===false?' <span class="ibd-tag g">nonaktif</span>':''}<small>${i.kind==='count'?'🎯 '+fmtN(+i.target||1)+' '+esc(i.unit||''):'✓ Centang'}${i.arab?' · 📖 lafaz':''}</small></div>
       <div class="ibd-kb"><button data-k="iup" data-id="${i.id}" ${ii===0?'disabled':''} aria-label="Naikkan" type="button">↑</button><button data-k="idn" data-id="${i.id}" ${ii===items.length-1?'disabled':''} aria-label="Turunkan" type="button">↓</button><button data-k="ied" data-id="${i.id}" aria-label="Ubah" type="button">✎</button><button data-k="iac" data-id="${i.id}" aria-label="Aktif/nonaktif" type="button">${i.active===false?'▶':'⏸'}</button><button data-k="idl" data-id="${i.id}" aria-label="Hapus" type="button">🗑</button></div></div>`).join('')}
-     <button class="btn ghost sm" style="margin-top:8px" data-k="iad" data-id="${g.id}" type="button">+ Item di kelompok ini</button></div>`;
+     <button class="btn ghost sm" style="margin-top:8px" data-k="iad" data-id="${g.id}" type="button">+ Item di kelompok ini</button></div></div>`;
   }).join(''):'<div class="card empty">Belum ada kelompok. Tambahkan dengan tombol “+ Kelompok” atau kembalikan paket awal.</div>');
 }
 function afterEdit(){saveCache();renderAll()}
@@ -742,6 +886,7 @@ $('ibdKList').addEventListener('click',async e=>{
   const b=e.target.closest('[data-k]');if(!b||b.disabled)return;
   const k=b.dataset.k,id=b.dataset.id,g=GR.find(x=>x.id===id),it=IT.find(x=>x.id===id);
   try{
+  if(k==='kfold'){KOPEN.has(id)?KOPEN.delete(id):KOPEN.add(id);lsPut('ibd-kopen.v1',JSON.stringify([...KOPEN]));renderKelola();return}
   if(k==='gup'||k==='gdn'){await moveList(GR.slice().sort(bySort).map(x=>x),id,k==='gup'?-1:1,T_G).then(()=>{});return}
   if(k==='iup'||k==='idn'){if(!it)return;const arr=itemsOf(it.group_id);await moveList(arr,id,k==='iup'?-1:1,T_I);return}
   if(k==='ged'){openGroupSheet(g);return}
@@ -767,17 +912,9 @@ $('ibdKList').addEventListener('click',async e=>{
   }
   }catch(er){toast('Gagal: '+errMsg(er))}
 });
+$('ibdKFold').onclick=()=>{const gs=GR.slice(),all=gs.every(g=>KOPEN.has(g.id));gs.forEach(g=>all?KOPEN.delete(g.id):KOPEN.add(g.id));lsPut('ibd-kopen.v1',JSON.stringify([...KOPEN]));renderKelola()};
 $('ibdKAddG').onclick=()=>openGroupSheet(null);
 $('ibdKAddI').onclick=()=>openItemSheet(null,null);
-$('ibdRestore').onclick=()=>{
-  if(!tablesOk){toast('Buat tabel Supabase dulu (jalankan SQL)');return}
-  const m=missingSeed();
-  if(!m.g&&!m.i){toast('Paket awal masih lengkap ✓');return}
-  confirmSheet('Kembalikan paket awal?',`<ul class="ibd-bl"><li>Akan ditambahkan kembali: <b>${m.g}</b> kelompok dan <b>${m.i}</b> item paket awal yang hilang.</li><li>Item dan kelompok yang sudah ada <b>tidak diubah</b>.</li><li>Riwayat lama item yang pernah dihapus tidak kembali.</li></ul>`,'Ya, kembalikan',async()=>{
-    const r=await seedPackage(true);renderAll();toast('Dikembalikan: '+r.g+' kelompok, '+r.i+' item');
-  },'');
-};
-
 /* ===== FORM KELOMPOK & ITEM ===== */
 const COLORS=['#065F46','#0F766E','#B45309','#B91C1C','#7C3AED','#1D4ED8','#BE185D','#475569'];
 const ICONS=['🤲','🕌','📖','🤝','🎓','🌙','⭐','💰','🌿','📿','❤️','🕋'];
@@ -846,7 +983,237 @@ function renderAll(){
   if(curTab==='home')renderHome();
   if(curTab==='list')renderList();
   if(curTab==='kelola')renderKelola();
+  if(curTab==='dash')renderDash();
 }
+
+/* ===== DASHBOARD: hari / pekan / bulan / periode, cakupan semua / kelompok / item ===== */
+const DS={per:'week',anchor:todayKey(),cFrom:dayKey(addDays(Date.now(),-13)),cTo:todayKey(),scope:'all',thr:80,hm:null};
+try{const o=JSON.parse(lsGet('ibd-dash.v1')||'{}');if(['day','week','month','custom'].includes(o.per))DS.per=o.per;if(typeof o.scope==='string')DS.scope=o.scope;if(+o.thr>=10&&+o.thr<=100)DS.thr=+o.thr}catch(e){}
+const saveDS=()=>lsPut('ibd-dash.v1',JSON.stringify({per:DS.per,scope:DS.scope,thr:DS.thr}));
+const listDays=(f,t)=>{const a=[];let x=parseYMD(f);const e=parseYMD(t);for(let i=0;x<=e&&i<400;i++){a.push(dayKey(x));x=addDays(x,1)}return a};
+const dnumK=k=>{const t=parseYMD(k);return CAL==='h'&&HIJRI_OK?hij(t).d:new Date(t).getDate()};
+const WD=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+function monthRange(a){
+  const t=parseYMD(a);
+  if(CAL==='h'&&HIJRI_OK){
+    const h=hij(t);let e=t;const s=addDays(t,-(h.d-1));
+    for(let i=0;i<31;i++){const n=addDays(e,1);if(hij(n).m!==h.m)break;e=n}
+    return{from:dayKey(s),to:dayKey(e)};
+  }
+  const d=new Date(t);return{from:dayKey(new Date(d.getFullYear(),d.getMonth(),1)),to:dayKey(new Date(d.getFullYear(),d.getMonth()+1,0))};
+}
+function dashRange(){
+  const today=todayKey();let a=DS.anchor>today?today:DS.anchor;
+  if(DS.per==='day')return{from:a,to:a};
+  if(DS.per==='week')return{from:dayKey(addDays(parseYMD(a),-6)),to:a};
+  if(DS.per==='month')return monthRange(a);
+  let f=DS.cFrom,t=DS.cTo>today?today:DS.cTo;if(f>t)f=t;
+  const min=dayKey(addDays(parseYMD(t),-91));if(f<min)f=min;
+  return{from:f,to:t};
+}
+function rangeLabel(R){
+  if(DS.per==='day')return fmtKey(R.from);
+  if(DS.per==='month'){const t=parseYMD(R.from);if(CAL==='h'&&HIJRI_OK){const h=hij(t);return HNAMES[h.m-1]+' '+h.y+' H'}return new Date(t).toLocaleDateString('id-ID',{month:'long',year:'numeric'})}
+  return fmtKey(R.from)+' → '+fmtKey(R.to);
+}
+function scopeItems(){
+  const live=[];shownGroups().forEach(g=>live.push(...liveItems(g)));
+  let sc=live;
+  if(DS.scope.startsWith('g:'))sc=live.filter(i=>i.group_id===DS.scope.slice(2));
+  else if(DS.scope.startsWith('i:'))sc=live.filter(i=>i.id===DS.scope.slice(2));
+  if(DS.scope!=='all'&&!sc.length){DS.scope='all';saveDS();return live}
+  return sc;
+}
+const scopeName=()=>{
+  if(DS.scope.startsWith('g:')){const g=GR.find(x=>x.id===DS.scope.slice(2));return g?g.name:'Semua ibadah'}
+  if(DS.scope.startsWith('i:')){const i=IT.find(x=>x.id===DS.scope.slice(2));return i?i.name:'Semua ibadah'}
+  return'Semua ibadah';
+};
+/* muat riwayat rentang (halaman 1000 baris) */
+async function loadRange(from,to){
+  const rows=[];let off=0;
+  for(let g=0;g<40;g++){
+    const r=await net(sb.from(T_C).select('*').eq('user_id',ME.id).gte('day',from).lte('day',to).order('day',{ascending:true}).range(off,off+999));
+    if(r.error){if(isNoTable(r.error))tablesOk=false;return}
+    rows.push(...(r.data||[]));if((r.data||[]).length<1000)break;off+=1000;
+  }
+  const keep={};listDays(from,to).forEach(d=>{keep[d]={};const cur=CH[d]||{};Object.keys(cur).forEach(id=>{const s=SV[d+'|'+id];if(s&&s.q)keep[d][id]=cur[id]})});
+  rows.forEach(x=>{const d=String(x.day).slice(0,10);if(!keep[d])keep[d]={};if(!keep[d][x.item_id])keep[d][x.item_id]={id:x.id,done:!!x.done,count:+x.count||0}});
+  Object.keys(keep).forEach(d=>CH[d]=keep[d]);saveChk();
+}
+let dashKey='',dashT=0;
+async function dashRefresh(force){
+  if(!ME||!tablesOk)return;
+  const R=dashRange(),today=todayKey(),end=R.to>today?today:R.to;
+  const w=dayKey(addDays(parseYMD(end),-59)),from2=R.from<w?R.from:w;
+  if(from2>end)return;
+  const key=from2+'|'+end;
+  if(!force&&key===dashKey&&Date.now()-dashT<30000)return;
+  await loadRange(from2,end);dashKey=key;dashT=Date.now();
+  if(curTab==='dash')renderDash();
+}
+function streakAt(sc,end,thr){
+  if(!sc.length)return 0;
+  const today=todayKey();let t=parseYMD(end),n=0;
+  if(end===today&&prog(sc,end).pct<thr)t=addDays(t,-1);
+  for(let i=0;i<365;i++){const k=dayKey(t);if(prog(sc,k).pct>=thr){n++;t=addDays(t,-1)}else break}
+  return n;
+}
+function bestRun(dp,thr){let b=0,c=0;dp.forEach(x=>{if(x.total&&x.pct>=thr){c++;b=Math.max(b,c)}else c=0});return b}
+function barSvg(items,thr){
+  const W=340,H=178,L=30,B=28,T=12,R=6,pw=W-L-R,ph=H-T-B,n=items.length,slot=pw/n,bw=Math.min(36,slot*.64);
+  const Y=v=>T+ph*(1-v/100);
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="ibd-svg" role="img" aria-label="Grafik batang penyelesaian"><defs><linearGradient id="ibdGg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#065F46"/></linearGradient><linearGradient id="ibdGg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#B45309"/></linearGradient><linearGradient id="ibdGg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCA5A5"/><stop offset="1" stop-color="#DC2626"/></linearGradient></defs>`;
+  [0,50,100].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E5E7EB" stroke-width="1"/><text x="${L-5}" y="${Y(v)+3}" font-size="9" fill="#6B7280" text-anchor="end">${v}</text>`});
+  items.forEach((it,i)=>{
+    const x=L+slot*i+(slot-bw)/2,cx=x+bw/2;
+    if(it.v!=null){
+      const h=Math.max(it.v>0?3:1.5,ph*it.v/100),y=T+ph-h,f=it.v>=thr?'ibdGg1':it.v>=50?'ibdGg2':'ibdGg3';
+      s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="url(#${f})"/>`;
+      if(n<=16)s+=`<text x="${cx.toFixed(1)}" y="${(y-3).toFixed(1)}" font-size="9" font-weight="700" fill="#064E3B" text-anchor="middle">${it.v}%</text>`;
+    }
+    if(n<=16||i%Math.ceil(n/12)===0)s+=`<text x="${cx.toFixed(1)}" y="${H-12}" font-size="9" fill="#4B5563" text-anchor="middle">${esc(it.l)}</text>`;
+    if(it.s)s+=`<text x="${cx.toFixed(1)}" y="${H-3}" font-size="7.5" fill="#9CA3AF" text-anchor="middle">${esc(it.s)}</text>`;
+  });
+  s+=`<line x1="${L}" x2="${W-R}" y1="${Y(thr)}" y2="${Y(thr)}" stroke="#B45309" stroke-width="1.4" stroke-dasharray="5 4"/><text x="${W-R}" y="${Y(thr)-3}" font-size="8.5" font-weight="800" fill="#B45309" text-anchor="end">ambang ${thr}%</text></svg>`;
+  return s;
+}
+const hmLevel=p=>p>=90?4:p>=70?3:p>=40?2:p>0?1:0;
+function gbarSvg(cl,gs){
+  const n=cl.length,k=gs.length,bw=n===1?24:7,gap=n===1?6:1.5,gp=n===1?30:9,L=30,R=6,T=14,B=26,H=190,ph=H-T-B;
+  const cw=k*bw+(k-1)*gap,W=Math.max(340,L+R+n*(cw+gp)),Y=v=>T+ph*(1-v/100);
+  let s=`<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" width="${W}" class="ibd-svg" style="min-width:100%;max-width:none" role="img" aria-label="Grafik batang realisasi per kategori">`;
+  [0,50,100].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E5E7EB"/><text x="${L-5}" y="${Y(v)+3}" font-size="9" fill="#6B7280" text-anchor="end">${v}</text>`});
+  const sx=n===1?(W-L-R-cw)/2:gp/2;
+  cl.forEach((c,i)=>{const x0=L+sx+i*(cw+gp);
+    c.vals.forEach((v,j)=>{if(v==null)return;const h=Math.max(v>0?2.5:1,ph*v/100),x=x0+j*(bw+gap);
+      s+=`<rect x="${x.toFixed(1)}" y="${(T+ph-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="${bw>10?5:2.5}" fill="${esc(gs[j].color||'#065F46')}"/>`;
+      if(n===1)s+=`<text x="${(x+bw/2).toFixed(1)}" y="${(T+ph-h-3).toFixed(1)}" font-size="9" font-weight="700" fill="#064E3B" text-anchor="middle">${v}%</text>`});
+    const cx=x0+cw/2;
+    if(n<=16||i%Math.ceil(n/12)===0)s+=`<text x="${cx.toFixed(1)}" y="${H-12}" font-size="9" fill="#4B5563" text-anchor="middle">${esc(c.l)}</text>`;
+    if(c.s)s+=`<text x="${cx.toFixed(1)}" y="${H-3}" font-size="7.5" fill="#9CA3AF" text-anchor="middle">${esc(c.s)}</text>`});
+  return s+'</svg></div>';
+}
+function heatHtml(days,today,sc){
+  const first=parseYMD(days[0]),pad0=(new Date(first).getDay()+6)%7;
+  let h=`<div class="ibd-hm">`+WD.map(x=>`<div class="hd">${x}</div>`).join('')+'<div></div>'.repeat(pad0);
+  days.forEach(d=>{
+    if(d>today){h+=`<button type="button" class="ibd-hc f" disabled>${dnumK(d)}</button>`;return}
+    const p=prog(sc,d);
+    h+=`<button type="button" class="ibd-hc l${p.total?hmLevel(p.pct):0}${d===today?' td':''}${DS.hm===d?' sel':''}" data-hm="${d}">${dnumK(d)}</button>`;
+  });
+  return h+`</div><div class="ibd-leg">Kurang <i style="background:#F3E8E4"></i><i style="background:#CFEBDD"></i><i style="background:#8FD3B2"></i><i style="background:#3FAE80"></i><i style="background:#065F46"></i> Penuh · lingkaran emas = hari ini</div>`;
+}
+function rankHtml(list,bad,thr){
+  if(!list.length)return`<div class="empty">${bad?'Tidak ada item yang terlewat 🎉':'Belum ada data'}</div>`;
+  return list.map((x,i)=>`<div class="ibd-rk${bad?' bad':''}"><span class="n">${i+1}</span><div class="t">${esc(x.i.name)}<small>${bad?x.miss+' hari terlewat dari '+x.n:x.dn+' dari '+x.n+' hari selesai'}</small><div class="bar"><i style="width:${Math.round(x.rate*100)}%;${bad?'background:linear-gradient(90deg,#FCA5A5,#DC2626)':''}"></i></div></div><b style="font-size:13px;color:${bad?'var(--danger)':'var(--green)'}">${Math.round(x.rate*100)}%</b></div>`).join('');
+}
+let DASH=null;
+function renderDash(){
+  const el=$('ibdDash');if(!el)return;
+  const today=todayKey(),R=dashRange(),end=R.to>today?today:R.to,thr=DS.thr;
+  const sc=scopeItems(),days=listDays(R.from,R.to),upto=days.filter(d=>d<=today);
+  const dp=upto.map(d=>Object.assign({d},prog(sc,d)));
+  const avg=dp.length?Math.round(dp.reduce((s,x)=>s+x.pct,0)/dp.length):0;
+  const doneT=dp.reduce((s,x)=>s+x.done,0),totT=dp.reduce((s,x)=>s+x.total,0);
+  const stk=streakAt(sc,end,thr),best=bestRun(dp,thr);
+  const Rr=48,Cc=2*Math.PI*Rr,off=Cc*(1-avg/100);
+  const ist=sc.map(i=>{let dn=0,sum=0;upto.forEach(d=>{const s=st(i,d);if(s.done)dn++;sum+=s.pct});const n=upto.length;return{i,dn,n,miss:n-dn,rate:n?dn/n:0,avgp:n?sum/n:0}});
+  const top=ist.filter(x=>x.dn>0).sort((a,b)=>b.rate-a.rate||b.avgp-a.avgp).slice(0,5);
+  const low=ist.filter(x=>x.miss>0).sort((a,b)=>b.miss-a.miss||a.avgp-b.avgp).slice(0,5);
+  /* grafik batang */
+  let bars=[],barTitle='',barNote='';
+  if(DS.per==='month'||dp.length>14){
+    for(let i=0;i<dp.length;i+=7){const ch=dp.slice(i,i+7);bars.push({l:dnumK(ch[0].d)+'–'+dnumK(ch[ch.length-1].d),v:Math.round(ch.reduce((s,x)=>s+x.pct,0)/ch.length)})}
+    barTitle='Grafik per 7 hari';barNote='Rata-rata penyelesaian tiap 7 hari.';
+  }else if(DS.per!=='day'){
+    bars=days.map(d=>{const t=parseYMD(d);return{l:String(dnumK(d)),s:WD[(new Date(t).getDay()+6)%7],v:d>today?null:prog(sc,d).pct}});
+    barTitle='Grafik per hari';barNote='Warna hijau = mencapai ambang, emas = sedang, merah = rendah.';
+  }
+  /* cakupan, rentang */
+  let opt=`<option value="all"${DS.scope==='all'?' selected':''}>📊 Semua ibadah</option><optgroup label="Per kelompok">`+shownGroups().map(g=>`<option value="g:${g.id}"${DS.scope==='g:'+g.id?' selected':''}>${esc((g.icon||'')+' '+g.name)}</option>`).join('')+'</optgroup>';
+  shownGroups().forEach(g=>{const its=liveItems(g);if(its.length)opt+=`<optgroup label="Item · ${esc(g.name)}">`+its.map(i=>`<option value="i:${i.id}"${DS.scope==='i:'+i.id?' selected':''}>${esc(i.name)}</option>`).join('')+'</optgroup>'});
+  const next=R.to>=today;
+  let h=noticeHtml()+`<div class="card"><div class="seg four" id="ibdDPer">${[['day','Hari'],['week','Pekan'],['month','Bulan'],['custom','Periode']].map(([k,l])=>`<button type="button" data-p="${k}" class="${DS.per===k?'on':''}">${l}</button>`).join('')}</div>
+   ${DS.per==='custom'?`<div class="grid2" style="margin-bottom:10px"><div><label class="lbl" for="ibdDFrom">Dari</label><input type="date" id="ibdDFrom" value="${R.from}" max="${today}"></div><div><label class="lbl" for="ibdDTo">Sampai</label><input type="date" id="ibdDTo" value="${R.to}" max="${today}"></div></div>`:`<div class="dbar"><button class="nb" data-d="prev" type="button" aria-label="Sebelumnya">‹</button><div class="ibd-dlab">${esc(rangeLabel(R))}</div><button class="nb" data-d="next" type="button" aria-label="Berikutnya"${next?' disabled':''}>›</button></div>`}
+   <div class="seg" id="ibdDCal" style="margin-bottom:10px"><button type="button" data-c="m" class="${CAL==='m'?'on':''}">📅 Masehi</button><button type="button" data-c="h" class="${CAL==='h'?'on':''}"${HIJRI_OK?'':' disabled'}>🌙 Hijriah</button></div>
+   <label class="lbl" for="ibdDScope">Cakupan</label><select id="ibdDScope">${opt}</select></div>`;
+  h+=`<div class="card ibd-hero"><div class="hk">${esc(scopeName())} · ${esc(rangeLabel(R))}</div>
+   <div class="ibd-ringw"><div class="ibd-ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="${Rr}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="10"/><circle cx="56" cy="56" r="${Rr}" fill="none" stroke="#FDE68A" stroke-width="10" stroke-linecap="round" stroke-dasharray="${Cc.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><div class="c"><div><b>${avg}%</b><small>rata-rata</small></div></div></div>
+   <div style="flex:1;font-size:13px;font-weight:600;line-height:1.5">${!sc.length?'Belum ada item aktif.':avg>=thr?'Penyelesaian di atas ambang. MasyaAllah, pertahankan! 🌟':avg>=50?'Cukup baik, tingkatkan lagi sedikit demi sedikit. 💪':'Mari mulai lebih konsisten, sedikit tapi rutin. 🌱'}</div></div>
+   <div class="ibd-tiles"><div class="ibd-tile"><b>${avg}%</b><small>Rata-rata selesai</small></div><div class="ibd-tile"><b>${doneT}<span style="font-size:12px;opacity:.8">/${totT}</span></b><small>Item selesai</small></div><div class="ibd-tile"><b>🔥 ${stk}</b><small>Streak hari<br>terbaik ${best}</small></div></div>
+   <div class="ibd-thr">Ambang streak &amp; grafik: <input type="number" id="ibdDThr" min="10" max="100" step="5" value="${thr}" inputmode="numeric" aria-label="Ambang persen">%</div></div>`;
+  if(sc.length===1&&sc[0].kind==='count'){
+    const it=sc[0];let sum=0,hit=0;upto.forEach(d=>{const s=st(it,d);sum+=s.count;if(s.done)hit++});
+    h+=`<div class="card"><h2>🎯 Hitungan ${esc(it.name)}</h2><div class="ibd-tiles" style="margin-top:0"><div class="ibd-tile" style="background:var(--green-soft);color:var(--green)"><b>${fmtN(sum)}</b><small>Total ${esc(it.unit||'')}</small></div><div class="ibd-tile" style="background:var(--green-soft);color:var(--green)"><b>${fmtN(upto.length?sum/upto.length:0)}</b><small>Rata-rata / hari</small></div><div class="ibd-tile" style="background:var(--gold-soft);color:var(--gold)"><b>${hit}/${upto.length}</b><small>Hari target tercapai (${fmtN(+it.target||1)})</small></div></div></div>`;
+  }
+  if(DS.scope==='all'){
+    const gb=shownGroups().map(g=>{const q=prog(liveItems(g),today),col=g.color||'#065F46';return`<div class="ibd-gbar"><div class="t"><span>${esc(g.icon||'📌')} ${esc(g.name)}</span><span>${q.done}/${q.total} · ${q.pct}%</span></div><div class="bar"><i style="width:${q.pct}%;background:${esc(col)}"></i></div></div>`}).join('');
+    h+=`<div class="card"><h2>🗂️ Progres hari ini per kelompok</h2>${gb||'<div class="empty">Belum ada kelompok.</div>'}</div>`;
+  }
+  if(bars.length)h+=`<div class="card ibd-ch"><h2>📊 ${barTitle}</h2>${barSvg(bars,thr)}<p class="note" style="margin-top:4px">${barNote}</p></div>`;
+  if(DS.scope==='all'){
+    const gs=shownGroups().filter(g=>liveItems(g).length),pv=(g,x)=>x>today?null:prog(liveItems(g),x).pct;
+    let cl=[];
+    if(days.length>14){for(let k=0;k<days.length;k+=7){const ch=days.slice(k,k+7);cl.push({l:dnumK(ch[0])+'–'+dnumK(ch[ch.length-1]),vals:gs.map(g=>{const a=ch.map(x=>pv(g,x)).filter(v=>v!=null);return a.length?Math.round(a.reduce((s,v)=>s+v,0)/a.length):null})})}}
+    else cl=days.map(x=>({l:String(dnumK(x)),s:DS.per==='day'?'':WD[(new Date(parseYMD(x)).getDay()+6)%7],vals:gs.map(g=>pv(g,x))}));
+    h+=`<div class="card ibd-ch"><h2>🗂️ Realisasi per kategori</h2>${gs.length?gbarSvg(cl,gs):'<div class="empty">Belum ada kelompok.</div>'}<div class="ibd-lg">${gs.map(g=>`<span><i style="background:${esc(g.color||'#065F46')}"></i>${esc(g.icon||'')} ${esc(g.name)}</span>`).join('')}</div><p class="note" style="margin-top:6px">Satu batang = satu kategori. ${days.length>14?'Rata-rata per 7 hari.':'Per hari.'} Geser ke samping bila grafik lebar.</p></div>`;
+  }
+  if(DS.scope==='all'){
+    const gs=shownGroups();
+    h+=`<div class="card"><h2>⚖️ Perbandingan antar kelompok</h2>${gs.length?gs.map(g=>{const its=liveItems(g);const v=upto.length&&its.length?Math.round(upto.reduce((s,d)=>s+prog(its,d).pct,0)/upto.length):0;const col=g.color||'#065F46';return`<div class="ibd-gbar"><div class="t"><span>${esc(g.icon||'📌')} ${esc(g.name)}</span><span>${v}%</span></div><div class="bar"><i style="width:${v}%;background:${esc(col)}"></i></div></div>`}).join(''):'<div class="empty">Belum ada kelompok.</div>'}</div>`;
+  }
+  if(DS.per==='day'){
+    h+=`<div class="card"><h2>📝 Rincian item · ${esc(fmtKey(R.from))}</h2>${sc.map(i=>{const s=st(i,R.from);return`<div class="ibd-dd${s.done?' ok':''}"><span class="m">${s.done?'✓':'○'}</span><span>${esc(i.name)}</span>${i.kind==='count'?`<span class="v">${fmtN(s.count)}/${fmtN(+i.target||1)} ${esc(i.unit||'')}</span>`:''}</div>`}).join('')||'<div class="empty">Belum ada item.</div>'}</div>`;
+  }else if(sc.length>1){
+    h+=`<div class="card"><h2>🏅 Item paling konsisten</h2>${rankHtml(top,false)}</div><div class="card"><h2>⚠️ Item paling sering terlewat</h2>${rankHtml(low,true)}</div>`;
+  }
+  h+=`<button class="btn wa" id="ibdDWa" type="button" style="background:#128C7E;margin-bottom:12px">📲 Salin laporan WhatsApp</button>`;
+  el.innerHTML=h;
+  DASH={R,sc,avg,doneT,totT,stk,best,top,low,upto,thr};
+}
+function waReport(){
+  if(!DASH)return'';
+  const {R,avg,doneT,totT,stk,top,low,thr,upto}=DASH;
+  let t=`*LAPORAN IBADAH — Check List IBADAH ANDA*\nNama: ${ME?ME.username:''}\nPeriode: ${rangeLabel(R)}\nCakupan: ${scopeName()}\n\n`;
+  t+=`✅ Rata-rata penyelesaian: *${avg}%*\n📌 Item selesai: ${doneT} dari ${totT}\n🔥 Streak: ${stk} hari (ambang ${thr}%)\n`;
+  if(DS.scope==='all'){t+='\n*Per kelompok*\n';shownGroups().forEach(g=>{const its=liveItems(g);const v=upto.length&&its.length?Math.round(upto.reduce((s,d)=>s+prog(its,d).pct,0)/upto.length):0;t+=`• ${g.name}: ${v}%\n`})}
+  if(top.length){t+='\n*Paling konsisten*\n';top.slice(0,3).forEach(x=>t+=`• ${x.i.name} (${Math.round(x.rate*100)}%)\n`)}
+  if(low.length){t+='\n*Perlu ditingkatkan*\n';low.slice(0,3).forEach(x=>t+=`• ${x.i.name} (${x.miss} hari terlewat)\n`)}
+  return t+'\n_Check List IBADAH ANDA by @ANZ Family_';
+}
+function dashShift(dir){
+  const today=todayKey(),R=dashRange();let a;
+  if(DS.per==='day')a=addDays(parseYMD(R.from),dir);
+  else if(DS.per==='week')a=addDays(parseYMD(R.to),7*dir);
+  else a=dir<0?addDays(parseYMD(R.from),-1):addDays(parseYMD(R.to),1);
+  const k=dayKey(a);if(k>today)return;
+  DS.anchor=k;DS.hm=null;renderDash();dashRefresh();
+}
+const dashEl=$('ibdDash');
+dashEl.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.p){DS.per=b.dataset.p;DS.hm=null;if(DS.per==='custom'){const R=dashRange();DS.cFrom=R.from;DS.cTo=R.to}saveDS();renderDash();dashRefresh();return}
+  if(b.dataset.d){dashShift(b.dataset.d==='prev'?-1:1);return}
+  if(b.dataset.c){CAL=b.dataset.c;lsPut('ibd-cal.v1',CAL);renderAll();return}
+  if(b.dataset.hm){
+    DS.hm=b.dataset.hm;const p=prog(DASH.sc,DS.hm);
+    dashEl.querySelectorAll('.ibd-hc').forEach(x=>x.classList.toggle('sel',x===b));
+    $('ibdHmInfo').innerHTML=`<b>${esc(fmtKey(DS.hm))}</b> · ${p.pct}% (${p.done}/${p.total} item)<br>${esc(fmtAlt(DS.hm))}`;$('ibdHmGo').hidden=false;return;
+  }
+  if(b.id==='ibdHmGo'&&DS.hm){const k=DS.hm;goTab('list');setDay(k);return}
+  if(b.id==='ibdDWa'){copyText(waReport());return}
+});
+dashEl.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='ibdDScope'){DS.scope=t.value;DS.hm=null;saveDS();renderDash()}
+  else if(t.id==='ibdDThr'){const v=Math.round(+t.value);if(v>=10&&v<=100){DS.thr=v;saveDS();renderDash()}else toast('Ambang 10–100%')}
+  else if(t.id==='ibdDFrom'||t.id==='ibdDTo'){
+    const f=$('ibdDFrom').value,to=$('ibdDTo').value;
+    if(!f||!to||f>to){toast('Tanggal “Dari” harus sebelum “Sampai”');renderDash();return}
+    DS.cFrom=f;DS.cTo=to;DS.hm=null;renderDash();dashRefresh();
+  }
+});
 
 /* ===== LOGIN / AKUN (No Akun = No HP atau email, PIN opsional) ===== */
 const gate=$('ibdGate'),gin=$('ibdGin');

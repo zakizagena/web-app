@@ -1,5 +1,5 @@
 /* Service worker TEMAN IBADAH ANDA — ganti VERSI bila index.html berubah agar cache diperbarui */
-var VERSI='tia-v2';
+var VERSI='tia-v3';
 var INTI=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 var FONT=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 

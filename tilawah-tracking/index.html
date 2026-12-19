@@ -539,7 +539,7 @@ body.popOn{overflow:hidden}
 .kpisec{margin:18px 0 14px;padding:12px 10px 4px;border-radius:20px;background:linear-gradient(160deg,#F0FDFA,#EEF2FF);border:2px solid #99F6E4;box-shadow:0 8px 20px rgba(13,148,136,.12);position:relative}.kpisec::before{content:"";position:absolute;left:12%;right:12%;top:-11px;height:0;border-top:2px dashed #94A3B8}.kpisec .tgh{margin-top:0}
 #instBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:9000;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#064E3B,#0F766E);color:#fff;border-radius:16px;padding:10px 12px;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.3)}#instBar span{flex:1}#instBar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#FDE68A;color:#78350F;cursor:pointer}#instBar #instBarX{background:transparent;color:#fff;padding:6px 8px}
 .tgsv{font-size:20px;border:0;border-radius:12px;background:#fff;color:#065F46;cursor:pointer;padding:6px 12px;box-shadow:0 3px 8px rgba(0,0,0,.25);margin-top:4px;align-self:flex-start}
-.akrow{display:flex;gap:8px;align-items:center}.aini{flex:0 0 auto;min-width:74px;text-align:center;font-weight:800;font-size:18px;letter-spacing:3px;padding:11px 10px;border-radius:12px;background:#ECFDF5;color:#065F46;border:1.5px solid #A7F3D0}.akrow input{flex:1;min-width:0;letter-spacing:3px;font-weight:700}.akprev{margin-top:8px;font-size:13px;color:#065F46}.akprev b{font-size:16px;letter-spacing:2px;color:#B45309}
+.akrow{display:flex;gap:8px;align-items:center}.akrow input.aini{flex:0 0 auto;width:92px;text-align:center;text-transform:uppercase;font-weight:800;font-size:18px;letter-spacing:3px;padding:11px 10px;border-radius:12px;background:#ECFDF5;color:#065F46;border:1.5px solid #A7F3D0}.akrow input:not(.aini){flex:1;min-width:0;letter-spacing:3px;font-weight:700}.akprev{margin-top:8px;font-size:13px;color:#065F46}.akprev b{font-size:16px;letter-spacing:2px;color:#B45309}
 .rtdate{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin:0 0 12px;padding:9px 10px;border-radius:14px;background:linear-gradient(135deg,#ECFDF5,#E0F2FE 55%,#EDE9FE);border:1px solid #BFE9DC}.rtf label{display:block;font-size:10.5px;font-weight:800;color:#065F46;margin:0 0 3px;text-transform:uppercase;letter-spacing:.3px}.rtf input,.rtf select{width:100%;min-width:0;font:inherit;font-size:12.5px;padding:7px 4px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#0f172a}.rtbtn{position:relative;display:block;width:100%;font:inherit;font-size:12.5px;font-weight:700;text-align:left;padding:8px 8px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#0f172a;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rtbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#rtHijF{position:relative}#rtHPop{position:absolute;right:0;top:100%;width:min(270px,90vw);z-index:30;margin-top:6px;padding:8px;background:#fff;border:1px solid #BFE9DC;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.15)}#rtHPop .chip2{margin-top:6px;width:100%}.rth{display:grid;grid-template-columns:.8fr 1.7fr 1fr;gap:4px}
 .contic{font:inherit;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0284C7,#4F46E5);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;box-shadow:0 4px 10px rgba(79,70,229,.3)}
 .contic[disabled]{opacity:.45;cursor:not-allowed}
@@ -1986,7 +1986,7 @@ function renderHome(){
     const L=DB.logs.filter(l=>dayKey(l.ts)===dayKey(now)),pg=sumP(L),ay=L.reduce((a,l)=>a+l.ayat,0),jz=pg/20;
     const pct=pgT>0?pg/pgT*100:0,ayR=Math.round(ayT).toLocaleString('id-ID');
     if($('dDate')){const n=Date.now(),dt=new Date(n),hr=dt.toLocaleDateString('id-ID',{weekday:'long'}),ms=dt.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});let hj='';try{if(HIJRI_OK){const x=hij(n);hj=x.d+' '+HNAMES[x.m-1]+' '+x.y+' H'}}catch(e){}$('dDate').innerHTML=`<span>${esc(hr)}, ${esc(hj||ms)}</span>${hj?`<i>/</i><span>${esc(ms)}</span>`:''}`}
-    $('hName').textContent=ME?ME.username:'Selamat datang';$('hAv').innerHTML=ME?avInner(ME):'';$('hAv').hidden=!ME;
+    $('hName').textContent=ME?(ME.nama_lengkap||ME.username):'Selamat datang';$('hAv').innerHTML=ME?avInner(ME):'';$('hAv').hidden=!ME;
     $('hMsg').textContent=pct>=100?'Alhamdulillah, target tilawah hari ini tercapai. Semoga Allah menerima amal Anda 🌙':pct>=50?'Sedikit lagi! Teruskan bacaan Anda hari ini, semoga dimudahkan.':pct>0?'Bismillah, Anda sudah memulai. Lanjutkan dengan istiqamah.':'Mulailah hari ini dengan Bismillah. Sedikit tapi rutin lebih baik daripada banyak tapi terputus.';
     $('hStreak').textContent='🔥 Streak '+streak()+' hari';
     $('hDate').innerHTML=(HIJRI_OK?(()=>{const h=hij(now);return`<span class="hd1">🌙 ${String(h.d).padStart(2,'0')} ${HNAMES[h.m-1]} ${h.y} H</span>`})():'')+`<span class="hd2">📅 ${String(new Date(now).getDate()).padStart(2,'0')} ${new Date(now).toLocaleDateString('id-ID',{month:'long'})} ${new Date(now).getFullYear()}</span>`+(HIJRI_OK?'<span class="hd3">✎ Koreksi Hijriah</span>':'');
@@ -2427,6 +2427,7 @@ function makeBuilder(t,exec){
     update(p){q.m='PATCH';q.body=p;return b},
     delete(){q.m='DELETE';return b},
     eq(k,v){q.f.push([k,String(v)]);return b},
+    ilike(k,v){q.f.push([k,String(v),'i']);return b},
     order(c,o){q.ord={c,asc:!(o&&o.ascending===false)};return b},
     range(a,z){q.off=a;q.lim=z-a+1;return b},
     single(){q.one='s';return b},
@@ -2450,7 +2451,7 @@ function makeBuilder(t,exec){
 function makeRest(key){
   const enc=encodeURIComponent;
   const exec=async(t,q)=>{
-    const ps=['select='+enc(q.cols)].concat(q.f.map(([k,v])=>enc(k)+'=eq.'+enc(v)));
+    const ps=['select='+enc(q.cols)].concat(q.f.map(([k,v,i])=>enc(k)+(i?'=ilike.'+enc(v.replace(/[\\%_*]/g,'\\$&')):'=eq.'+enc(v))));
     if(q.ord)ps.push('order='+enc(q.ord.c)+'.'+(q.ord.asc?'asc':'desc'));
     if(q.lim!=null){ps.push('limit='+q.lim);ps.push('offset='+q.off)}
     const opt={method:q.m,headers:{'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json','Prefer':'return=representation'}};
@@ -2476,7 +2477,7 @@ function makeLocal(){
   const cp=r=>Object.assign({},r);
   const exec=async(t,q)=>{
     if(!d[t])return{data:null,error:{code:'42P01',message:'Tabel tidak ditemukan'}};
-    const m=r=>q.f.every(([k,v])=>String(r[k])===v);let data;
+    const m=r=>q.f.every(([k,v,i])=>i?String(r[k]==null?'':r[k]).toLowerCase()===v.toLowerCase():String(r[k])===v);let data;
     if(q.m==='GET'){
       data=d[t].filter(m);
       if(q.ord){const c=q.ord.c,asc=q.ord.asc;data=data.slice().sort((a,b)=>{const x=a[c],y=b[c],r=x<y?-1:x>y?1:0;return asc?r:-r})}
@@ -2630,6 +2631,7 @@ function initials3(name){
   if(r.length<3){r+=ws.map(w=>w.slice(1)).join('').slice(0,3-r.length)}
   return r;
 }
+const normHp=v=>{let d=String(v||'').replace(/\D/g,'');if(d.startsWith('62'))d='0'+d.slice(2);return d};
 const defDigits=hp=>{const d=String(hp||'').replace(/\D/g,'');return d.length>=6?d.slice(-6):'123456'};
 const SQL_FIX=`-- Jalankan di Supabase > SQL Editor
 alter table public.users add column if not exists akun text;
@@ -2660,6 +2662,33 @@ async function findUser(col,val){
   }
   return{data:null};
 }
+/* cari akun lewat No Akun / email / No HP / nama lengkap / nama panggilan (urut prioritas) */
+async function findAny(raw){
+  raw=String(raw||'').trim().replace(/\s+/g,' ');
+  const base=['id,username,pin,foto,akun','id,username,pin'];
+  const q1=async(col,val,ci)=>{
+    for(const cols of base){
+      let b=sb.from(T_USERS).select(cols);b=ci?b.ilike(col,val):b.eq(col,val);
+      const r=await net(b.range(0,2));
+      if(r.error&&isColErr(r.error))continue;
+      if(r.error)throw r.error;
+      return r.data||[];
+    }
+    return[];
+  };
+  const stages=[];
+  const ak=normAkun(raw);
+  if(akunOk(raw)&&akunCloud)stages.push(['akun',ak,false]);
+  if(raw.includes('@'))stages.push(['email',raw.toLowerCase(),true]);
+  const ph=normHp(raw);if(/^0\d{8,14}$/.test(ph)&&!raw.includes('@')){stages.push(['hp',ph,false])}
+  stages.push(['nama_lengkap',raw,true],['username',raw,true]);
+  for(const [c,v,ci] of stages){
+    const rows=await q1(c,v,ci),ids=[...new Set(rows.map(x=>x.id))];
+    if(ids.length===1)return{user:rows[0]};
+    if(ids.length>1)return{amb:true};
+  }
+  return{user:null};
+}
 async function showProfiles(){
   if(!initClient()){viewSetup();return}
   viewProfiles();
@@ -2668,9 +2697,9 @@ function viewProfiles(){
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
   gateShow(gHead('Masuk ke akun Anda')+`<div class="card">
     ${ME?`<div class="note" style="margin:0 0 10px">Akun aktif: <b>${esc(ME.username)}</b></div>`:''}
-    <label class="lbl" for="lIn">No Akun Anda (3 huruf + 6 angka)</label>
-    <input type="text" id="lIn" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="mis. ZKI123456" style="text-transform:uppercase">
-    <p class="note" style="margin-top:6px">No Akun dibuat saat Anda membuka akun: 3 huruf inisial Nama Lengkap + 6 angka pilihan Anda. Akun lama juga masih bisa masuk memakai No HP atau email.</p>
+    <label class="lbl" for="lIn">Masuk dengan salah satu data Anda</label>
+    <input type="text" id="lIn" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="No Akun, Nama, No HP, atau Email">
+    <p class="note" style="margin-top:6px">Boleh isi: <b>No Akun</b> (mis. ZKI123456), <b>Nama Lengkap</b>, <b>Nama Panggilan</b>, <b>No HP</b>, atau <b>Alamat Email</b>.</p>
     <div class="gmsg" id="lMsg"></div>
     <div class="syncinfo"><div class="si-ic">📱 📲 💻 🖥️</div><b>Progres tilawah Anda selalu terupdate</b><span>Di mana pun Anda membuka aplikasi ini: HP, tablet Anda yang lain, bahkan PC di kantor atau di rumah. Cukup masuk dengan No Akun yang sama.</span></div>
     <p class="note">Daftar akun tidak ditampilkan demi privasi. Masukkan No Akun yang Anda daftarkan.${MODE==='local'?'<br>Mode preview: coba <b>081234567890</b> (Zaki) atau <b>aafiyah@contoh.id</b>, atau buka akun baru.':''}${(MODE==='cloud'&&!akunCloud)?'<br>Kolom <b>akun</b> belum ada di database, sementara masuk dengan nama. Jalankan: <code>alter table public.users add column if not exists akun text;</code>':''}</p></div>
@@ -2679,19 +2708,13 @@ function viewProfiles(){
   const inp=$('lIn'),m=$('lMsg');
   const go=async()=>{
     const raw=inp.value.trim();
-    if(raw.length<2){m.textContent='Masukkan No Akun Anda (mis. ZKI123456)';return}
+    if(raw.length<2){m.textContent='Masukkan No Akun, nama, No HP, atau email Anda';return}
     const btn=$('lOk');btn.disabled=true;btn.innerHTML='<i class="sp sm" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></i> Mencari…';m.textContent='';
     try{
-      let u=null,legacy=false;
-      const n=normAkun(raw);
-      if(akunCloud&&akunOk(raw)){const r=await findUser('akun',n);u=r.data}
-      if(!u){
-        for(const nm of [raw,cap(raw)]){
-          const r=await findUser('username',nm);
-          if(r.data&&!r.data.akun){u=r.data;legacy=true;break}
-        }
-      }
-      if(!u){btn.disabled=false;btn.textContent='Masuk';if(akunOk(raw)){m.textContent='';notRegPop()}else m.textContent='No Akun tidak valid. Contoh: ZKI123456';return}
+      const res=await findAny(raw);
+      if(res.amb){btn.disabled=false;btn.textContent='Masuk';m.textContent='Ada lebih dari satu akun dengan data itu. Masuklah dengan No Akun, No HP, atau email Anda.';return}
+      const u=res.user,legacy=!!(u&&!u.akun);
+      if(!u){btn.disabled=false;btn.textContent='Masuk';m.textContent='';notRegPop();return}
       legacyNote=legacy;
       btn.disabled=false;btn.textContent='Masuk';
       pickProfile(u);
@@ -2748,8 +2771,8 @@ function viewCreate(){
     <input type="email" id="nEmail" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nama@email.com">
     <div style="height:14px"></div>
     <label class="lbl">No Akun Anda</label>
-    <div class="akrow"><span class="aini" id="nIni">---</span><input type="text" id="nDig" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="123456" aria-label="6 angka No Akun"></div>
-    <p class="note" style="margin-top:6px">3 huruf otomatis dari inisial Nama Lengkap. Pilih sendiri 6 angkanya (awalnya 6 angka terakhir No HP, atau 123456 jika tidak ada No HP).</p>
+    <div class="akrow"><input type="text" class="aini" id="nIni" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC" aria-label="3 huruf No Akun"><input type="text" id="nDig" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="123456" aria-label="6 angka No Akun"></div>
+    <p class="note" style="margin-top:6px">3 huruf awalnya otomatis dari inisial Nama Lengkap, boleh Anda ubah. Pilih sendiri 6 angkanya (awalnya 6 angka terakhir No HP, atau 123456 jika tidak ada No HP).</p>
     <div class="akprev" id="nPrev"></div>
     <div style="height:8px"></div>
     <label class="lbl" for="nPin">PIN angka 4 digit (opsional)</label>
@@ -2757,13 +2780,14 @@ function viewCreate(){
     <p class="note">Kosongkan PIN jika ingin masuk hanya dengan No Akun.</p>
     <div class="gmsg" id="nMsg"></div></div>
     <button class="btn" id="nOk">Buat &amp; Masuk</button><button class="btn ghost" id="nBack" style="margin-top:10px">Kembali</button>`);
-  let digManual=false;
+  let digManual=false,iniManual=false;
   const upd=()=>{
-    $('nIni').textContent=initials3($('nFull').value)||'---';
+    if(!iniManual)$('nIni').value=initials3($('nFull').value);
     if(!digManual)$('nDig').value=defDigits($('nHp').value);
-    const ini=initials3($('nFull').value),dg=$('nDig').value;
+    const ini=$('nIni').value,dg=$('nDig').value;
     $('nPrev').innerHTML=ini.length===3&&/^\d{6}$/.test(dg)?'No Akun Anda: <b>'+ini+dg+'</b>':'';
   };
+  $('nIni').addEventListener('input',()=>{$('nIni').value=$('nIni').value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);iniManual=!!$('nIni').value;upd()});
   $('nFull').addEventListener('input',upd);$('nHp').addEventListener('input',upd);
   $('nDig').addEventListener('input',()=>{digManual=true;$('nDig').value=$('nDig').value.replace(/\D/g,'').slice(0,6);upd()});
   $('nPin').addEventListener('input',()=>{$('nPin').value=$('nPin').value.replace(/\D/g,'').slice(0,4)});
@@ -2771,10 +2795,11 @@ function viewCreate(){
   on('nBack',viewProfiles);
   on('nOk',async()=>{
     const full=$('nFull').value.trim().replace(/\s+/g,' '),name=$('nName').value.trim().replace(/\s+/g,' '),pin=$('nPin').value.trim(),m=$('nMsg'),btn=$('nOk');
-    const hp=$('nHp').value.trim(),email=$('nEmail').value.trim().toLowerCase(),ini=initials3(full),dg=$('nDig').value.trim(),akun=ini+dg;
-    if(full.length<2||ini.length<3){m.textContent='Isi Nama Lengkap Anda (untuk 3 huruf inisial No Akun)';return}
+    const hp=normHp($('nHp').value),email=$('nEmail').value.trim().toLowerCase(),ini=$('nIni').value.trim().toUpperCase(),dg=$('nDig').value.trim(),akun=ini+dg;
+    if(full.length<2){m.textContent='Isi Nama Lengkap Anda';return}
+    if(!/^[A-Z]{3}$/.test(ini)){m.textContent='No Akun: isi tepat 3 huruf (A–Z)';return}
     if(name.length<2){m.textContent='Nama panggilan minimal 2 karakter';return}
-    if(hp&&!/^\+?[\d\s-]{8,18}$/.test(hp)){m.textContent='No HP tidak valid (mis. 0812…)';return}
+    if(hp&&!/^0\d{8,14}$/.test(hp)){m.textContent='No HP tidak valid (mis. 0812…)';return}
     if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){m.textContent='Alamat email tidak valid';return}
     if(!/^\d{6}$/.test(dg)){m.textContent='No Akun: isi tepat 6 angka';return}
     if(pin&&!/^\d{4}$/.test(pin)){m.textContent='PIN harus 4 digit angka, atau kosongkan';return}
@@ -2919,8 +2944,8 @@ function viewEdit(){
     const akRaw=akunCloud&&$('edAkun')?$('edAkun').value.trim():'',akNew=akRaw?normAkun(akRaw):'';
     if(akunCloud&&$('edAkun')&&!akRaw){m.textContent='No Akun wajib diisi agar bisa masuk dari perangkat lain';return}
     if(akRaw&&!akunOk(akRaw)){m.textContent='No Akun tidak valid. Contoh: ZKI123456';return}
-    const fullN=$('edFull').value.trim().replace(/\s+/g,' '),hpN=$('edHp').value.trim(),emN=$('edEmail').value.trim().toLowerCase();
-    if(hpN&&!/^\+?[\d\s-]{8,18}$/.test(hpN)){m.textContent='No HP tidak valid (mis. 0812…)';return}
+    const fullN=$('edFull').value.trim().replace(/\s+/g,' '),hpN=normHp($('edHp').value),emN=$('edEmail').value.trim().toLowerCase();
+    if(hpN&&!/^0\d{8,14}$/.test(hpN)){m.textContent='No HP tidak valid (mis. 0812…)';return}
     if(emN&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emN)){m.textContent='Alamat email tidak valid';return}
     const payload={},fotoChanged=photo!=='keep';
     if(fullN!==(ME.nama_lengkap||''))payload.nama_lengkap=fullN;
@@ -2951,7 +2976,7 @@ function viewEdit(){
       ME.username=name;if('pin' in payload)ME.pin=payload.pin;if('akun' in payload)ME.akun=payload.akun;['nama_lengkap','hp','email'].forEach(k=>{if(k in payload)ME[k]=payload[k]});
       lsPut(sess(),JSON.stringify({id:ME.id,username:ME.username}));
       const pr=PROFILES.find(u=>u.id===ME.id);if(pr){pr.username=ME.username;pr.pin=ME.pin;pr.foto=ME.foto||null}
-      renderAcct();gateHide();toast('Profil diperbarui ✓');
+      renderAcct();try{renderHome()}catch(e){}gateHide();toast('Profil diperbarui ✓');
     }catch(e){
       btn.disabled=false;btn.textContent='Simpan Perubahan';
       if(isRls(e)){rlsHelp(m);return}

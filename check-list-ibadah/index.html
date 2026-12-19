@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#065F46">
 <meta name="description" content="Check List IBADAH ANDA: pantau ibadah harian, buat kelompok dan item sendiri, atur target dan KPI.">
-<title>Check List IBADAH ANDA</title>
+<title>Check List Ibadah ANDA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -268,13 +268,63 @@ textarea.ibd-arab-in{direction:rtl;text-align:right;font-family:'Amiri',serif;fo
 @media(min-width:380px){.ibd-qk.row1 .ibd-un{max-width:34px;font-size:10.5px}.ibd-qk.row1 .ibd-inp{max-width:46px}}
 .ibd-tool{gap:5px!important}.ibd-tool .btn{padding:8px 4px;font-size:12px}.ibd-tool #ibdFoldAll{flex:0 0 auto;padding:8px 9px;color:var(--green);border-color:var(--green)}
 .ibd-gfoot{display:flex!important;gap:8px;align-items:center}.ibd-gfoot .btn{flex:0 0 auto;width:auto}.ibd-gfoot .ibd-up{margin-left:auto;color:var(--green);border-color:var(--green)}
+
+/* ===== v-beranda template (hm-*, b3t, tia, nav 3D) ===== */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}.ibd-top{bottom:104px!important}
+.hs-a{background:linear-gradient(160deg,#ECFDF5,#E0F2FE)}.hs-b{background:linear-gradient(160deg,#FFF7ED,#F5F3FF)}
+.hm-g{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#064E3B 0%,#047857 45%,#0E7490 100%);box-shadow:0 12px 30px rgba(4,120,87,.28)}
+.hm-g::after{content:'';position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(253,230,138,.35),rgba(253,230,138,0) 70%)}
+.hm-g .deco{position:absolute;right:10px;top:8px;width:120px;height:120px;opacity:.22;z-index:0}
+.hm-g .deco *{fill:none;stroke:#FDE68A;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.hm-g .in{position:relative;z-index:1;display:flex;gap:14px;align-items:center}
+.hm-ic{flex:none;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;backdrop-filter:blur(4px)}
+.hm-ic svg{width:30px;height:30px;stroke:#FDE68A;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hm-g h2{color:#fff;margin:2px 0 2px;font-size:25px;font-weight:800;letter-spacing:-.4px}
+.hm-msg{position:relative;z-index:1;margin-top:12px;font-size:13px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.95)}
+.hm-dt{cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:flex-end;margin-left:auto;align-self:flex-start;font-size:11.5px;font-weight:700;text-align:right;line-height:1.35;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:6px 10px;max-width:46%}
+.hm-dt .hd1{color:#FDE68A;font-weight:800}.hm-dt .hd3{font-size:10px;opacity:.85;border-top:1px dashed rgba(255,255,255,.4);padding-top:2px;margin-top:1px}
+.hm-nm{display:flex;align-items:center;gap:10px}
+.hm-av{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:20px;font-weight:800;color:#064E3B;background:linear-gradient(135deg,#FDE68A,#FBBF24);border:2.5px solid rgba(255,255,255,.85);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.hm-av[hidden]{display:none}.hm-av img{width:100%;height:100%;object-fit:cover}
+.hm-nm span:last-child{min-width:0;overflow-wrap:anywhere;font-size:21px;line-height:1.15}
+.t3::after{content:"";position:absolute;left:-20%;top:-60%;width:140%;height:90%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));border-radius:50%;pointer-events:none}
+.c-green{--c1:#4ADE80;--c2:#15803D;--cb:#14532D}
+.c-amber{--c1:#FBBF24;--c2:#EA580C;--cb:#9A3412}.c-blue{--c1:#60A5FA;--c2:#4338CA;--cb:#312E81}.c-purple{--c1:#C084FC;--c2:#7E22CE;--cb:#4C1D95}
+.b3{margin-top:12px;border:0!important;border-radius:18px!important;font-weight:800;font-size:16px;letter-spacing:.4px;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.4);gap:10px;min-height:56px}
+.b3 .b3ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.18),inset 0 -2px 3px rgba(0,0,0,.08)}
+.b3t{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:min(100%,290px)!important;min-width:0;margin:4px auto 0!important;border-radius:12px!important;padding:20px 12px 18px!important;min-height:0;text-align:center;white-space:normal;line-height:1.25;gap:10px;font-size:16pt;border:3px solid rgba(255,255,255,.55)!important;text-decoration:none;background:linear-gradient(160deg,#C4B5FD 0%,#8B5CF6 28%,#6D28D9 62%,#C026D3 100%)!important;background-size:200% 200%!important;box-shadow:0 8px 0 #4C1D95,0 14px 24px rgba(109,40,217,.5),inset 0 2px 4px rgba(255,255,255,.6)!important;position:relative;overflow:hidden;animation:b3gl 2.2s ease-in-out infinite,b3bg 5s ease-in-out infinite}
+.b3t:active{transform:translateY(6px);box-shadow:0 2px 0 #4C1D95,0 3px 8px rgba(109,40,217,.45),inset 0 2px 3px rgba(255,255,255,.4)!important}
+.b3t::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:b3sh 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes b3sh{0%{left:-60%}55%,100%{left:130%}}@keyframes b3gl{50%{filter:brightness(1.12) saturate(1.15)}}@keyframes b3bg{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.b3.b3t .b3ic{width:68px;height:68px}.b3.b3t .b3ic svg{width:46px;height:46px}
+.b3t .b3tx{display:block;font-size:16pt;font-weight:800;letter-spacing:0;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.b3t .b3ck{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fff;color:#6D28D9;font-size:14px;font-weight:800;text-shadow:none;box-shadow:0 2px 0 rgba(0,0,0,.2);animation:clkp 1.4s ease-in-out infinite}
+.b3t .b3ck i{font-style:normal;font-size:20px;display:inline-block;animation:clku .9s ease-in-out infinite}
+@keyframes clku{0%,100%{transform:translateY(4px)}50%{transform:translateY(-3px)}}@keyframes clkp{50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.b3t,.b3t::before,.b3ck,.b3ck i{animation:none!important}}
+.tia{margin-top:16px;padding:14px;border-radius:18px;background:linear-gradient(160deg,#FFFBEB,#FDF2F8 60%,#F5F3FF);border:1px solid #FDE68A}.tiah{font-weight:800;font-size:15px;color:#9D174D}.tiat{margin:4px 0 10px;font-size:12.5px;color:#57534e}
+.tia ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tia li{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px;box-shadow:0 2px 0 rgba(0,0,0,.06),0 6px 14px rgba(0,0,0,.05)}
+.tia li i{font-style:normal;flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(145deg,#ECFDF5,#FEF3C7)}
+.tia li b{display:block;font-size:13.5px;color:#065F46}.tia li span{display:block;font-size:12px;color:#57534e;line-height:1.45;margin-top:1px}
+.tilk{cursor:pointer;position:relative;padding-right:28px!important;transition:transform .08s,box-shadow .08s}.tilk::after{content:"›";position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:800;color:#DB2777}.tilk:active{transform:translateY(2px)}.tilk:focus-visible{outline:3px solid #F9A8D4}
+.tia li.more{background:transparent;box-shadow:none;border:1.5px dashed #F9A8D4}
+/* navigasi bawah 3D */
+nav.bottom button{justify-content:flex-start;text-align:center;line-height:1.2;font-size:11px;padding:8px 2px;min-height:54px}
+nav.bottom{background:linear-gradient(180deg,#E7F1EC 0%,#CFE3D9 100%);border-top:1px solid #A7C8B8;box-shadow:0 -6px 16px rgba(6,78,59,.18),inset 0 1px 0 rgba(255,255,255,.8);padding-top:10px}
+nav.bottom .in{gap:7px}
+nav.bottom button{position:relative;color:#065F46;background:linear-gradient(180deg,#FFFFFF 0%,#EAF3EE 100%);border-radius:14px;box-shadow:0 4px 0 #8DB8A4,0 7px 10px rgba(6,78,59,.22),inset 0 1px 1px #fff;transition:transform .08s,box-shadow .08s;margin-bottom:4px}
+nav.bottom button svg{stroke-width:2;filter:drop-shadow(0 1px 1px rgba(6,78,59,.3))}
+nav.bottom button:nth-child(1) svg{stroke:#0D9488}nav.bottom button:nth-child(2) svg{stroke:#16A34A}nav.bottom button:nth-child(3) svg{stroke:#EA580C}nav.bottom button:nth-child(4) svg{stroke:#4338CA}
+nav.bottom button:active{transform:translateY(3px);box-shadow:0 1px 0 #8DB8A4,0 2px 4px rgba(6,78,59,.2),inset 0 1px 1px #fff}
+nav.bottom button.on{color:#fff;background:linear-gradient(180deg,#34D399 0%,#047857 100%);box-shadow:0 1px 0 #064E3B,0 2px 6px rgba(6,78,59,.35),inset 0 3px 6px rgba(0,0,0,.28);transform:translateY(3px);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+nav.bottom button.on svg{stroke:#fff!important}
 </style>
 </head>
 <body>
 <div class="ld" id="ibdLd"><i></i></div>
 <div class="wrap">
   <header class="top">
-    <div><h1>Check List IBADAH ANDA</h1><small id="ibdHj" role="button" tabindex="0" title="Ketuk untuk koreksi tanggal Hijriah"></small></div>
+    <div><h1>Check List Ibadah ANDA</h1><small id="ibdHj" role="button" tabindex="0" title="Ketuk untuk koreksi tanggal Hijriah"></small></div>
     <div class="hr"><span class="badge" id="ibdBadge">✅ 0%</span><button class="acct" id="ibdAcct" aria-label="Akun"><span id="ibdSyc">☁️</span><b id="ibdAcctName">…</b><span class="gx">· Akun ▾</span></button></div>
   </header>
 
@@ -690,11 +740,33 @@ document.addEventListener('click',e=>{
   goTab(g);
 });
 
+function openSoon(name){
+  const old=$('ibdSoonPop');if(old)old.remove();
+  const o=document.createElement('div');o.id='ibdSoonPop';
+  o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,40,30,.65);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)';
+  o.innerHTML=`<div role="alertdialog" aria-modal="true" style="max-width:380px;width:100%;background:linear-gradient(160deg,#fff,#FFF7ED 60%,#F5F3FF);border-radius:24px;padding:26px 20px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)">
+   <div style="font-size:54px;line-height:1">⏳🕌</div>
+   <div style="margin:8px 0 2px;font-size:12px;font-weight:800;letter-spacing:1.5px;color:#B45309;text-transform:uppercase">${esc(name)}</div>
+   <h3 style="margin:0 0 10px;color:#065F46;font-size:22px">Sabar ya... 🌙</h3>
+   <p style="margin:0 0 8px;color:#292524;font-size:15px;line-height:1.5"><b>Aplikasinya segera hadir untuk Anda.</b></p>
+   <p style="margin:0 0 10px;color:#44403c;font-size:14px;line-height:1.5">Doakan semoga Allah mudahkan dan berkahi semuanya... 🤲</p>
+   <p style="margin:0 0 16px;color:#7C2D12;font-size:15px;font-weight:800">Jazakumullahu khairan 💚</p>
+   <button class="btn" id="ibdSoonHome" type="button">🏠 Kembali ke Beranda</button>
+   <button class="btn ghost" id="ibdSoonX" type="button" style="margin-top:10px">Tutup</button></div>`;
+  document.body.appendChild(o);
+  const cl=()=>o.remove();
+  o.querySelector('#ibdSoonX').onclick=cl;o.querySelector('#ibdSoonHome').onclick=()=>{cl();goTab('home')};
+  o.addEventListener('click',e=>{if(e.target===o)cl()});
+}
 document.addEventListener('click',e=>{
-  const h=e.target.closest&&e.target.closest('[data-href]');if(h){location.href=h.dataset.href;return}
-  const b=e.target.closest&&e.target.closest('[data-soon]');if(!b)return;
-  showSheet(`<h2>⏳ ${esc(b.dataset.soon)}</h2><p style="line-height:1.6;margin:0 0 6px"><b>Aplikasinya segera hadir untuk Anda.</b></p><p class="note">Doakan semoga Allah mudahkan dan berkahi. Jazakumullahu khairan 💚</p><div class="acts"><button class="btn" id="ibdSoonX" type="button">Tutup</button></div>`);
-  on('ibdSoonX',hideSheet);
+  const t=e.target.closest?e.target:null;if(!t)return;
+  if(t.closest('#ibdHDate')){openHadj();return}
+  const h=t.closest('[data-href]');if(h){location.href=h.dataset.href;return}
+  const b=t.closest('[data-soon]');if(b)openSoon(b.dataset.soon);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const t=e.target.closest&&e.target.closest('li.tilk,#ibdHDate');if(t){e.preventDefault();t.click()}
 });
 
 /* ===== HEADER ===== */
@@ -721,30 +793,42 @@ $('ibdHj').onclick=openHadj;$('ibdHj').addEventListener('keydown',e=>{if(e.key==
 /* ===== BERANDA ===== */
 function renderHome(){
   const day=todayKey(),p=dayProg(day),now=Date.now();
-  const nm=ME?ME.username:'';
-  const av=ME&&typeof ME.foto==='string'&&/^data:image\//.test(ME.foto)?`<img src="${esc(ME.foto)}" alt="">`:esc(nm.charAt(0).toUpperCase()||'?');
+  const nm=ME?(ME.nama_lengkap||ME.username||''):'';
+  const av=ME&&typeof ME.foto==='string'&&/^data:image\//.test(ME.foto)?`<img src="${esc(ME.foto)}" alt="">`:esc((nm||'?').charAt(0).toUpperCase());
   const R=26,Cc=2*Math.PI*R,off=Cc*(1-p.pct/100);
-  const msg=!p.total?'Belum ada item. Buka menu Kelola untuk menyusun check list Anda.':p.pct>=100?"MasyaAllah, lengkap hari ini! 🎉":p.pct>=80?'Hampir sempurna, teruskan! 💪':p.pct>0?'Bismillah, lanjutkan amal Anda hari ini.':'Mulai hari ini dengan Bismillah. 🌅';
+  const msg=!p.total?'Belum ada item. Buka menu Kelola untuk menyusun check list Anda.':p.pct>=100?'Alhamdulillah, check list ibadah hari ini lengkap. Semoga Allah menerima amal Anda 🌙':p.pct>=50?'Sedikit lagi! Teruskan amal Anda hari ini, semoga dimudahkan.':p.pct>0?'Bismillah, Anda sudah memulai. Lanjutkan dengan istiqamah.':'Mulailah hari ini dengan Bismillah. Sedikit tapi rutin lebih baik daripada banyak tapi terputus.';
+  const dt=new Date(now),hjl=HIJRI_OK?(()=>{const h=hij(now);return`<span class="hd1">🌙 ${pad(h.d)} ${HNAMES[h.m-1]} ${h.y} H</span>`})():'';
+  const mas=`<span class="hd2">📅 ${pad(dt.getDate())} ${dt.toLocaleDateString('id-ID',{month:'long'})} ${dt.getFullYear()}</span>`;
+  const BASE='https://zakizagena.github.io/web-app/';
   $('ibd-v-home').innerHTML=noticeHtml()+`
-  <div class="card ibd-hero"><div class="top"><span class="av">${av}</span><div class="nm"><div class="hk">Assalamu'alaikum,</div><h2>${esc(nm||'Sahabat')}</h2></div>
-    <div class="dt">📅 ${esc(dname(now))}, ${fmtM(now)}${HIJRI_OK?'<br>🌙 '+esc(fmtH(now)):''}</div></div>
-    <div class="ibd-hmsg">${esc(msg)}</div></div>
-  <div class="hsec"><div class="hst"><span>✅</span> Check List Ibadah ANDA</div>
+  <div class="hm-g"><svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><path d="M86 70a34 34 0 1 1-30-50 27 27 0 0 0 30 50z"/><path d="M92 26l2.2 5 5.3.6-4 3.6 1.2 5.3-4.7-2.7-4.7 2.7 1.2-5.3-4-3.6 5.3-.6z"/><path d="M30 84l1.4 3.2 3.4.4-2.6 2.3.8 3.4-3-1.7-3 1.7.8-3.4-2.6-2.3 3.4-.4z"/></svg>
+    <div class="in"><div class="hm-ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+      <div><h2 class="hm-nm"><span class="hm-av"${ME?'':' hidden'}>${av}</span><span>${esc(nm||'Selamat datang')}</span></h2></div>
+      <span id="ibdHDate" class="hm-dt" role="button" tabindex="0" title="Ketuk untuk mengoreksi tanggal Hijriah">${hjl}${mas}${HIJRI_OK?'<span class="hd3">✎ Koreksi Hijriah</span>':''}</span></div>
+    <div class="hm-msg">${esc(msg)}</div></div>
+  <div class="hsec hs-a"><div class="hst"><span>✅</span> Check List Ibadah</div>
     <div class="ibd-ps"><div class="rg"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${R}" fill="none" stroke="#D1FAE5" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round" stroke-dasharray="${Cc.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="transition:stroke-dashoffset .6s"/></svg><b>${p.pct}%</b></div><div class="tx"><b>${p.done}/${p.total} item</b><small>selesai hari ini</small></div></div>
     <div class="t3g">
-    <button class="t3" data-go="list" type="button"><span class="t3i">📝</span><b>Isi Check List Hari Ini</b><small>Centang dan hitung ibadah Anda</small></button>
-    <button class="t3 c-amber" data-go="kelola" type="button"><span class="t3i">⚙️</span><b>Kelola Kelompok &amp; Item</b><small>Susun check list sendiri</small></button>
-    <button class="t3 c-blue" data-go="dash" type="button"><span class="t3i">📊</span><b>Dashboard</b><small>Progres, streak, grafik</small></button>
-    <button class="t3 c-purple" data-go="kpi" type="button"><span class="t3i">🎯</span><b>Set KPI</b><small>Tetapkan target harian Anda</small></button>
-  </div></div>
-  <div class="hsec hs-b"><div class="hst"><span>🤝</span> Teman IBADAH ANDA</div><div class="t3g">
-    <button class="t3 c-emerald" data-href="https://zakizagena.github.io/web-app/tilawah-tracking/" type="button"><span class="t3i">📖</span><b>Tilawah Tracker</b><small>Catat, target, dan pantau tilawah Al Quran Anda</small></button>
-    <button class="t3 c-purple" data-soon="Tadabbur Dzikir &amp; Doa" type="button"><span class="t3i">📿</span><b>Tadabbur Dzikir &amp; Doa</b><small>Sesuai Al Quran &amp; Hadits Shahih</small></button>
-    <button class="t3 c-rose" data-soon="Tadabbur Ayat" type="button"><span class="t3i">💡</span><b>Tadabbur Ayat</b><small>Tadabbur makna ayat-ayat Al Quran</small></button>
-    <button class="t3 c-teal" data-soon="Tadabbur Asmaul Husna" type="button"><span class="t3i">🕋</span><b>Tadabbur Asmaul Husna</b><small>Mengenal dan merenungi nama-nama Allah</small></button>
-    <button class="t3 c-amber" data-soon="Dzikir Pagi &amp; Petang plus Tadabbur" type="button"><span class="t3i">🌅</span><b>Dzikir Pagi &amp; Petang</b><small>Plus tadabbur maknanya</small></button>
-    <button class="t3 c-gold" data-soon="Fadhilah Amal" type="button"><span class="t3i">🌟</span><b>Fadhilah Amal</b><small>Amalan ringan berpahala besar sesuai tuntunan Rasulullah ﷺ</small></button>
-  </div></div>`;
+      <button class="t3 c-green" data-go="list" type="button"><span class="t3i">📝</span><b>Isi Check List Hari Ini</b><small>Centang dan hitung ibadah Anda</small></button>
+      <button class="t3 c-amber" data-go="kelola" type="button"><span class="t3i">⚙️</span><b>Kelola Kelompok &amp; Item</b><small>Susun check list sendiri</small></button>
+      <button class="t3 c-blue" data-go="dash" type="button"><span class="t3i">📊</span><b>Dashboard</b><small>Progres, streak, grafik</small></button>
+      <button class="t3 c-purple" data-go="kpi" type="button"><span class="t3i">🎯</span><b>Set KPI</b><small>Tetapkan target harian Anda</small></button>
+    </div></div>
+  <div class="hsec hs-b">
+    <a class="btn b3 b3t" id="ibdTiGo" href="${BASE}teman-ibadah/"><span class="b3ic"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 28S4 20.5 4 12.2C4 8.2 7 5.5 10.4 5.5c2.4 0 4.3 1.3 5.6 3.3 1.3-2 3.2-3.3 5.6-3.3C25 5.5 28 8.2 28 12.2 28 20.5 16 28 16 28z" fill="#F43F5E"/><path d="M9 12c1-2 3-2.600 4.500-1.500" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="23" cy="23" r="6" fill="#FBBF24"/><path d="M20.500 23h5M23 20.500v5" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></svg></span><span class="b3tx">Buka<br><span style="white-space:nowrap">TEMAN IBADAH ANDA</span><br>Lainnya....</span><span class="b3ck" aria-hidden="true"><i>👆</i>CLICK Disini...</span></a>
+    <div class="tia">
+      <div class="tiah">✨ Apa yang akan Anda dapatkan di sana?</div>
+      <p class="tiat">Check list baru satu langkah. Ada banyak ibadah lain yang layak Anda pantau dan dalami, semuanya dalam satu tempat.</p>
+      <ul>
+        <li class="tilk" role="link" tabindex="0" data-href="${BASE}tilawah-tracking/"><i>📖</i><div><b>Tilawah Tracker</b><span>Catat bacaan Al-Qur'an, atur target, dan pantau progres tilawah Anda setiap hari.</span></div></li>
+        <li class="tilk" role="link" tabindex="0" data-soon="Tadabbur Dzikir &amp; Doa"><i>📿</i><div><b>Tadabbur Dzikir &amp; Doa</b><span>Dzikir dan doa bukan sekadar dibaca. Pahami maknanya, sesuai Al-Qur'an &amp; hadits shahih.</span></div></li>
+        <li class="tilk" role="link" tabindex="0" data-href="${BASE}tadabbur-ayat/"><i>💡</i><div><b>Tadabbur Ayat</b><span>Sudah membaca tapi belum meresapi? Selami makna ayat-ayat Al-Qur'an per rentang ayat.</span></div></li>
+        <li class="tilk" role="link" tabindex="0" data-soon="Fadhilah Amal"><i>🌟</i><div><b>Fadhilah Amal</b><span>Amalan ringan, keutamaan besar sesuai tuntunan Rasulullah ﷺ. Jangan sampai terlewat yang mudah-mudah ini!</span></div></li>
+        <li class="tilk" role="link" tabindex="0" data-soon="Tadabbur Asmaul Husna"><i>🕌</i><div><b>Tadabbur Asmaul Husna</b><span>Kenali Allah lewat nama-nama-Nya yang terindah.</span></div></li>
+        <li class="tilk" role="link" tabindex="0" data-soon="Dzikir Pagi &amp; Petang plus Tadabbur"><i>🌅</i><div><b>Dzikir Pagi &amp; Petang</b><span>Dzikir harian dari Al-Qur'an dan hadits shahih, plus tadabbur maknanya.</span></div></li>
+        <li class="more"><i>➕</i><div><b>Dan terus bertambah…</b><span>Aplikasi ibadah baru akan hadir menyusul.</span></div></li>
+      </ul>
+    </div></div>`;
 }
 
 /* ===== CHECK LIST ===== */
@@ -1319,7 +1403,7 @@ async function enterUser(u,restore){
     else{viewError('Tidak dapat terhubung ke server: '+errMsg(e),[{label:'Coba lagi',fn:()=>enterUser(u,restore)},{label:'Masuk dengan No Akun lain',fn:viewProfiles,cls:'ghost'}]);return}
   }
   if(!row){ME=null;lsDel(sess());GR=[];IT=[];CH={};viewProfiles();toast('Profil tidak ditemukan');return}
-  ME={id:row.id,username:row.username,foto:row.foto||null,pin:row.pin==null?null:row.pin,akun:row.akun||null};
+  ME={id:row.id,username:row.username,nama_lengkap:row.nama_lengkap||null,foto:row.foto||null,pin:row.pin==null?null:row.pin,akun:row.akun||null};
   lsPut(sess(),JSON.stringify({id:ME.id,username:ME.username}));
   loadCache();curDay=todayKey();tablesOk=true;
   gateHide();renderHj();goTab('home');

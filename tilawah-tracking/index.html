@@ -31,7 +31,7 @@ header.top small{display:block;color:var(--muted);font-weight:500;font-size:12px
 .card h2{font-size:15px;margin:0 0 12px;font-weight:700}
 .lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
 .row{display:grid;grid-template-columns:1fr 92px;gap:10px;margin-bottom:12px}
-select,input[type=number],input[type=text],input[type=date],input[type=password]{width:100%;font:inherit;font-weight:500;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;outline:none;min-height:46px}
+select,input[type=number],input[type=text],input[type=tel],input[type=email],input[type=date],input[type=password]{width:100%;font:inherit;font-weight:500;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;outline:none;min-height:46px}
 select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
 .sep{height:1px;background:var(--line);margin:4px 0 14px}
 .result{background:linear-gradient(160deg,var(--green) 0%,#04473a 100%);color:#fff;border:0}
@@ -539,6 +539,7 @@ body.popOn{overflow:hidden}
 .kpisec{margin:18px 0 14px;padding:12px 10px 4px;border-radius:20px;background:linear-gradient(160deg,#F0FDFA,#EEF2FF);border:2px solid #99F6E4;box-shadow:0 8px 20px rgba(13,148,136,.12);position:relative}.kpisec::before{content:"";position:absolute;left:12%;right:12%;top:-11px;height:0;border-top:2px dashed #94A3B8}.kpisec .tgh{margin-top:0}
 #instBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:9000;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#064E3B,#0F766E);color:#fff;border-radius:16px;padding:10px 12px;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.3)}#instBar span{flex:1}#instBar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#FDE68A;color:#78350F;cursor:pointer}#instBar #instBarX{background:transparent;color:#fff;padding:6px 8px}
 .tgsv{font-size:20px;border:0;border-radius:12px;background:#fff;color:#065F46;cursor:pointer;padding:6px 12px;box-shadow:0 3px 8px rgba(0,0,0,.25);margin-top:4px;align-self:flex-start}
+.akrow{display:flex;gap:8px;align-items:center}.aini{flex:0 0 auto;min-width:74px;text-align:center;font-weight:800;font-size:18px;letter-spacing:3px;padding:11px 10px;border-radius:12px;background:#ECFDF5;color:#065F46;border:1.5px solid #A7F3D0}.akrow input{flex:1;min-width:0;letter-spacing:3px;font-weight:700}.akprev{margin-top:8px;font-size:13px;color:#065F46}.akprev b{font-size:16px;letter-spacing:2px;color:#B45309}
 .rtdate{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin:0 0 12px;padding:9px 10px;border-radius:14px;background:linear-gradient(135deg,#ECFDF5,#E0F2FE 55%,#EDE9FE);border:1px solid #BFE9DC}.rtf label{display:block;font-size:10.5px;font-weight:800;color:#065F46;margin:0 0 3px;text-transform:uppercase;letter-spacing:.3px}.rtf input,.rtf select{width:100%;min-width:0;font:inherit;font-size:12.5px;padding:7px 4px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#0f172a}.rtbtn{position:relative;display:block;width:100%;font:inherit;font-size:12.5px;font-weight:700;text-align:left;padding:8px 8px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#0f172a;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rtbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#rtHijF{position:relative}#rtHPop{position:absolute;right:0;top:100%;width:min(270px,90vw);z-index:30;margin-top:6px;padding:8px;background:#fff;border:1px solid #BFE9DC;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.15)}#rtHPop .chip2{margin-top:6px;width:100%}.rth{display:grid;grid-template-columns:.8fr 1.7fr 1fr;gap:4px}
 .contic{font:inherit;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0284C7,#4F46E5);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;box-shadow:0 4px 10px rgba(79,70,229,.3)}
 .contic[disabled]{opacity:.45;cursor:not-allowed}
@@ -2619,8 +2620,33 @@ function viewSetup(msg){
   on('kBack',()=>gateHide());
 }
 /* --- Login dengan No Akun (No HP atau email); daftar akun tidak ditampilkan --- */
-const normAkun=v=>{v=String(v||'').trim();if(v.includes('@'))return v.toLowerCase();let d=v.replace(/\D/g,'');if(d.startsWith('62'))d='0'+d.slice(2);return d};
-const akunOk=v=>{const n=normAkun(v);return n.includes('@')?/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(n):/^0\d{8,14}$/.test(n)};
+const AKUN_RE=/^[A-Za-z]{3}\d{6}$/;
+const normAkun=v=>{v=String(v||'').trim().replace(/\s+/g,'');if(AKUN_RE.test(v))return v.toUpperCase();if(v.includes('@'))return v.toLowerCase();let d=v.replace(/\D/g,'');if(d.startsWith('62'))d='0'+d.slice(2);return d};
+const akunOk=v=>{const n=normAkun(v);if(AKUN_RE.test(n))return true;return n.includes('@')?/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(n):/^0\d{8,14}$/.test(n)};
+/* No Akun = 3 huruf inisial Nama Lengkap + 6 angka pilihan pengguna */
+function initials3(name){
+  const ws=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().split(/\s+/).map(w=>w.replace(/[^A-Z]/g,'')).filter(Boolean);
+  let r=ws.map(w=>w[0]).slice(0,3).join('');
+  if(r.length<3){r+=ws.map(w=>w.slice(1)).join('').slice(0,3-r.length)}
+  return r;
+}
+const defDigits=hp=>{const d=String(hp||'').replace(/\D/g,'');return d.length>=6?d.slice(-6):'123456'};
+const SQL_FIX=`-- Jalankan di Supabase > SQL Editor
+alter table public.users add column if not exists akun text;
+alter table public.users add column if not exists nama_lengkap text;
+alter table public.users add column if not exists hp text;
+alter table public.users add column if not exists email text;
+alter table public.users enable row level security;
+alter table public.tilawah_logs enable row level security;
+drop policy if exists "tt_users_all" on public.users;
+create policy "tt_users_all" on public.users for all to anon, authenticated using (true) with check (true);
+drop policy if exists "tt_logs_all" on public.tilawah_logs;
+create policy "tt_logs_all" on public.tilawah_logs for all to anon, authenticated using (true) with check (true);`;
+const isRls=e=>!!e&&(e.code==='42501'||/row-level security|permission denied/i.test(e.message||''));
+function rlsHelp(m){
+  m.innerHTML='Database menolak penyimpanan (kebijakan keamanan/RLS di Supabase belum mengizinkan). Jalankan SQL perbaikan di Supabase › SQL Editor, lalu coba lagi.<br><button class="btn ghost sm" id="sqlCp" type="button" style="margin-top:8px">📋 Salin SQL perbaikan</button>';
+  const b=m.querySelector('#sqlCp');if(b)b.onclick=()=>{try{navigator.clipboard.writeText(SQL_FIX).then(()=>toast('SQL disalin ✓'),()=>{const t=document.createElement('textarea');t.value=SQL_FIX;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('SQL disalin ✓')})}catch(e){const t=document.createElement('textarea');t.value=SQL_FIX;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove();toast('SQL disalin ✓')}};
+}
 let legacyNote=false;
 /* cari satu akun; kolom yang belum ada di database dilewati dengan halus */
 async function findUser(col,val){
@@ -2642,17 +2668,18 @@ function viewProfiles(){
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
   gateShow(gHead('Masuk ke akun Anda')+`<div class="card">
     ${ME?`<div class="note" style="margin:0 0 10px">Akun aktif: <b>${esc(ME.username)}</b></div>`:''}
-    <label class="lbl" for="lIn">No Akun Anda (No HP atau email)</label>
-    <input type="text" id="lIn" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="08xxxxxxxxxx atau nama@email.com">
+    <label class="lbl" for="lIn">No Akun Anda (3 huruf + 6 angka)</label>
+    <input type="text" id="lIn" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="mis. ZKI123456" style="text-transform:uppercase">
+    <p class="note" style="margin-top:6px">No Akun dibuat saat Anda membuka akun: 3 huruf inisial Nama Lengkap + 6 angka pilihan Anda. Akun lama juga masih bisa masuk memakai No HP atau email.</p>
     <div class="gmsg" id="lMsg"></div>
     <div class="syncinfo"><div class="si-ic">📱 📲 💻 🖥️</div><b>Progres tilawah Anda selalu terupdate</b><span>Di mana pun Anda membuka aplikasi ini: HP, tablet Anda yang lain, bahkan PC di kantor atau di rumah. Cukup masuk dengan No Akun yang sama.</span></div>
-    <p class="note">Daftar akun tidak ditampilkan demi privasi. Masukkan No Akun yang Anda daftarkan.${MODE==='local'?'<br>Mode preview: coba <b>081234567890</b> (Zaki) atau <b>aafiyah@contoh.id</b>.':''}${(MODE==='cloud'&&!akunCloud)?'<br>Kolom <b>akun</b> belum ada di database, sementara masuk dengan nama. Jalankan: <code>alter table public.users add column if not exists akun text;</code>':''}</p></div>
+    <p class="note">Daftar akun tidak ditampilkan demi privasi. Masukkan No Akun yang Anda daftarkan.${MODE==='local'?'<br>Mode preview: coba <b>081234567890</b> (Zaki) atau <b>aafiyah@contoh.id</b>, atau buka akun baru.':''}${(MODE==='cloud'&&!akunCloud)?'<br>Kolom <b>akun</b> belum ada di database, sementara masuk dengan nama. Jalankan: <code>alter table public.users add column if not exists akun text;</code>':''}</p></div>
     <button class="btn" id="lOk">Masuk</button>
     <button class="btn gold" id="gNew" style="margin-top:10px">+ Buka Akun Baru</button>`+(ME?`<button class="btn ghost" id="gEdit" style="margin-top:10px">✏️ Edit Profil Akun Saya</button><button class="btn ghost" id="gCancel" style="margin-top:10px">Batal</button>`:''));
   const inp=$('lIn'),m=$('lMsg');
   const go=async()=>{
     const raw=inp.value.trim();
-    if(raw.length<2){m.textContent='Masukkan No HP atau email Anda';return}
+    if(raw.length<2){m.textContent='Masukkan No Akun Anda (mis. ZKI123456)';return}
     const btn=$('lOk');btn.disabled=true;btn.innerHTML='<i class="sp sm" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></i> Mencari…';m.textContent='';
     try{
       let u=null,legacy=false;
@@ -2664,7 +2691,7 @@ function viewProfiles(){
           if(r.data&&!r.data.akun){u=r.data;legacy=true;break}
         }
       }
-      if(!u){btn.disabled=false;btn.textContent='Masuk';if(akunOk(raw)){m.textContent='';notRegPop()}else m.textContent='Masukkan No HP (mis. 0812…) atau email yang valid';return}
+      if(!u){btn.disabled=false;btn.textContent='Masuk';if(akunOk(raw)){m.textContent='';notRegPop()}else m.textContent='No Akun tidak valid. Contoh: ZKI123456';return}
       legacyNote=legacy;
       btn.disabled=false;btn.textContent='Masuk';
       pickProfile(u);
@@ -2708,40 +2735,81 @@ function viewPin(u){
 }
 function viewCreate(){
   gateShow(gHead('Buka akun baru')+`<div class="card">
+    <label class="lbl" for="nFull">Nama lengkap</label>
+    <input type="text" id="nFull" maxlength="60" autocomplete="name" placeholder="mis. Zaki Ramadhan">
+    <div style="height:14px"></div>
     <label class="lbl" for="nName">Nama panggilan</label>
     <input type="text" id="nName" maxlength="20" autocomplete="off" placeholder="mis. Ayah, Aisyah, Budi">
     <div style="height:14px"></div>
-    ${akunCloud?`<label class="lbl" for="nAkun">No Akun (No HP atau email)</label>
-    <input type="text" id="nAkun" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="08xxxxxxxxxx atau nama@email.com">
-    <p class="note" style="margin-top:6px">No Akun dipakai untuk masuk dari perangkat mana pun.</p>
-    <div style="height:8px"></div>`:''}
+    <label class="lbl" for="nHp">No HP <small style="font-weight:600;color:#78716c">(opsional)</small></label>
+    <input type="tel" id="nHp" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
+    <div style="height:14px"></div>
+    <label class="lbl" for="nEmail">Alamat email <small style="font-weight:600;color:#78716c">(opsional)</small></label>
+    <input type="email" id="nEmail" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nama@email.com">
+    <div style="height:14px"></div>
+    <label class="lbl">No Akun Anda</label>
+    <div class="akrow"><span class="aini" id="nIni">---</span><input type="text" id="nDig" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="123456" aria-label="6 angka No Akun"></div>
+    <p class="note" style="margin-top:6px">3 huruf otomatis dari inisial Nama Lengkap. Pilih sendiri 6 angkanya (awalnya 6 angka terakhir No HP, atau 123456 jika tidak ada No HP).</p>
+    <div class="akprev" id="nPrev"></div>
+    <div style="height:8px"></div>
     <label class="lbl" for="nPin">PIN angka 4 digit (opsional)</label>
     <input type="password" id="nPin" class="pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="PIN">
     <p class="note">Kosongkan PIN jika ingin masuk hanya dengan No Akun.</p>
     <div class="gmsg" id="nMsg"></div></div>
     <button class="btn" id="nOk">Buat &amp; Masuk</button><button class="btn ghost" id="nBack" style="margin-top:10px">Kembali</button>`);
+  let digManual=false;
+  const upd=()=>{
+    $('nIni').textContent=initials3($('nFull').value)||'---';
+    if(!digManual)$('nDig').value=defDigits($('nHp').value);
+    const ini=initials3($('nFull').value),dg=$('nDig').value;
+    $('nPrev').innerHTML=ini.length===3&&/^\d{6}$/.test(dg)?'No Akun Anda: <b>'+ini+dg+'</b>':'';
+  };
+  $('nFull').addEventListener('input',upd);$('nHp').addEventListener('input',upd);
+  $('nDig').addEventListener('input',()=>{digManual=true;$('nDig').value=$('nDig').value.replace(/\D/g,'').slice(0,6);upd()});
   $('nPin').addEventListener('input',()=>{$('nPin').value=$('nPin').value.replace(/\D/g,'').slice(0,4)});
+  upd();
   on('nBack',viewProfiles);
   on('nOk',async()=>{
-    const name=$('nName').value.trim().replace(/\s+/g,' '),pin=$('nPin').value.trim(),m=$('nMsg'),btn=$('nOk');
-    const akunRaw=akunCloud?$('nAkun').value.trim():'',akun=akunRaw?normAkun(akunRaw):'';
+    const full=$('nFull').value.trim().replace(/\s+/g,' '),name=$('nName').value.trim().replace(/\s+/g,' '),pin=$('nPin').value.trim(),m=$('nMsg'),btn=$('nOk');
+    const hp=$('nHp').value.trim(),email=$('nEmail').value.trim().toLowerCase(),ini=initials3(full),dg=$('nDig').value.trim(),akun=ini+dg;
+    if(full.length<2||ini.length<3){m.textContent='Isi Nama Lengkap Anda (untuk 3 huruf inisial No Akun)';return}
     if(name.length<2){m.textContent='Nama panggilan minimal 2 karakter';return}
-    if(akunCloud&&!akunOk(akunRaw)){m.textContent='Masukkan No HP (mis. 0812…) atau email yang valid';return}
+    if(hp&&!/^\+?[\d\s-]{8,18}$/.test(hp)){m.textContent='No HP tidak valid (mis. 0812…)';return}
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){m.textContent='Alamat email tidak valid';return}
+    if(!/^\d{6}$/.test(dg)){m.textContent='No Akun: isi tepat 6 angka';return}
     if(pin&&!/^\d{4}$/.test(pin)){m.textContent='PIN harus 4 digit angka, atau kosongkan';return}
     btn.disabled=true;btn.innerHTML='<i class="sp sm" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></i> Membuat…';m.textContent='';
+    const reset=()=>{btn.disabled=false;btn.textContent='Buat & Masuk'};
     try{
-      if(akunCloud){const ex=await findUser('akun',akun);if(ex.data){btn.disabled=false;btn.textContent='Buat & Masuk';m.textContent='No Akun ini sudah terdaftar. Silakan masuk dengan No Akun tersebut.';return}}
-      const row={username:name,pin:pin||null};if(akunCloud)row.akun=akun;
-      let r=await net(sb.from(T_USERS).insert(row).select('*').single());
-      if(r.error&&isColErr(r.error)&&'akun' in row){akunCloud=false;delete row.akun;r=await net(sb.from(T_USERS).insert(row).select('*').single())}
+      if(akunCloud){const ex=await findUser('akun',akun);if(ex.data){reset();m.textContent='No Akun '+akun+' sudah dipakai. Ganti 6 angkanya, lalu coba lagi.';return}}
+      const row={username:name,pin:pin||null,nama_lengkap:full};if(hp)row.hp=hp;if(email)row.email=email;if(akunCloud)row.akun=akun;
+      let r,dropped=false;
+      for(let k=0;k<4;k++){
+        r=await net(sb.from(T_USERS).insert(row).select('*').single());
+        if(r.error&&isColErr(r.error)){
+          if('nama_lengkap' in row||'hp' in row||'email' in row){delete row.nama_lengkap;delete row.hp;delete row.email;dropped=true;continue}
+          if('akun' in row){akunCloud=false;delete row.akun;continue}
+        }
+        break;
+      }
       if(r.error)throw r.error;
       await enterUser(r.data);
+      toast(dropped?'Akun dibuat. No Akun: '+akun+' (kolom nama_lengkap/hp/email belum ada di database)':'Akun dibuat ✓ No Akun Anda: '+akun);
+      showAkunPop(akun,name);
     }catch(e){
-      btn.disabled=false;btn.textContent='Buat & Masuk';
-      m.textContent=(e&&e.code==='23505')?'Nama atau No Akun itu sudah dipakai':'Gagal membuat akun: '+errMsg(e);
+      reset();
+      if(isRls(e)){rlsHelp(m);return}
+      m.textContent=(e&&e.code==='23505')?'Nama panggilan atau No Akun itu sudah dipakai. Coba ganti salah satunya.':'Gagal membuat akun: '+errMsg(e);
     }
   });
-  setTimeout(()=>{try{$('nName').focus()}catch(e){}},60);
+  setTimeout(()=>{try{$('nFull').focus()}catch(e){}},60);
+}
+function showAkunPop(akun,name){
+  if($('akPop'))$('akPop').remove();
+  const o=document.createElement('div');o.id='akPop';
+  o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,40,30,.6);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)';
+  o.innerHTML=`<div role="dialog" aria-modal="true" style="max-width:380px;width:100%;background:linear-gradient(160deg,#fff,#ECFDF5);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)"><div style="font-size:42px;line-height:1">🎉</div><h3 style="margin:8px 0 4px;color:#065F46;font-size:19px">Selamat datang, ${esc(name)}!</h3><p style="margin:0 0 8px;color:#44403c;font-size:14px">No Akun Anda untuk masuk dari perangkat mana pun:</p><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#B45309;background:#fff;border:2px dashed #FCD34D;border-radius:14px;padding:10px 6px;margin-bottom:12px">${esc(akun)}</div><p style="margin:0 0 14px;color:#78716c;font-size:12.5px">Catat No Akun ini. Anda bisa mengubahnya di Edit Profil.</p><button class="btn" id="akOk">Siap, Lanjut</button></div>`;
+  document.body.appendChild(o);o.querySelector('#akOk').onclick=()=>o.remove();
 }
 function teardown(){unsub();clearInterval(pollIv);clearTimeout(khT)}
 async function enterUser(u,restore){
@@ -2758,7 +2826,7 @@ async function enterUser(u,restore){
   if(!row){teardown();ME=null;lsDel(sess());DB=newDB();renderAcct();renderLogs();renderHeader();toast('Profil tidak ditemukan');await showProfiles();return}
   const changed=!ME||ME.id!==row.id;
   teardown();
-  ME={id:row.id,username:row.username,foto:row.foto||null,pin:row.pin,akun:row.akun||null};lsPut(sess(),JSON.stringify({id:ME.id,username:ME.username}));
+  ME={id:row.id,username:row.username,foto:row.foto||null,pin:row.pin,akun:row.akun||null,nama_lengkap:row.nama_lengkap||'',hp:row.hp||'',email:row.email||''};lsPut(sess(),JSON.stringify({id:ME.id,username:ME.username}));
   khCloud=!offline&&('target_khatam' in row)&&('mulai_ramadhan' in row);
   fotoCloud=offline?fotoCloud:('foto' in row);
   akunCloud=offline?akunCloud:('akun' in row);
@@ -2805,11 +2873,20 @@ function viewEdit(){
     <div class="photo-row"><div class="avx xl" id="edAv">${avInner(ME)}</div>
       <div class="phb"><button class="btn ghost sm" id="edPick" type="button">📷 ${hadPhoto?'Ganti Foto':'Pilih Foto'}</button><button class="btn ghost sm" id="edDel" type="button"${hadPhoto?'':' hidden'}>Hapus Foto</button></div></div>
     <input type="file" id="edFile" accept="image/*" hidden>
+    <label class="lbl" for="edFull">Nama lengkap</label>
+    <input type="text" id="edFull" maxlength="60" autocomplete="name" value="${esc(ME.nama_lengkap||'')}" placeholder="mis. Zaki Ramadhan">
+    <div style="height:14px"></div>
     <label class="lbl" for="edName">Nama panggilan</label>
     <input type="text" id="edName" maxlength="20" autocomplete="off" value="${esc(ME.username)}">
     <div style="height:14px"></div>
-    ${akunCloud?`<label class="lbl" for="edAkun">No Akun (No HP atau email)</label>
-    <input type="text" id="edAkun" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="08xxxxxxxxxx atau nama@email.com" value="${esc(ME.akun||'')}">
+    <label class="lbl" for="edHp">No HP <small style="font-weight:600;color:#78716c">(opsional)</small></label>
+    <input type="tel" id="edHp" inputmode="tel" autocomplete="tel" value="${esc(ME.hp||'')}" placeholder="08xxxxxxxxxx">
+    <div style="height:14px"></div>
+    <label class="lbl" for="edEmail">Alamat email <small style="font-weight:600;color:#78716c">(opsional)</small></label>
+    <input type="email" id="edEmail" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(ME.email||'')}" placeholder="nama@email.com">
+    <div style="height:14px"></div>
+    ${akunCloud?`<label class="lbl" for="edAkun">No Akun (3 huruf + 6 angka)</label>
+    <input type="text" id="edAkun" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="mis. ZKI123456" value="${esc(ME.akun||'')}" style="text-transform:uppercase">
     <div style="height:14px"></div>`:''}
     ${pinOn?`<label class="lbl" for="edCur">PIN saat ini</label><input type="password" id="edCur" class="pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="PIN saat ini"><div style="height:14px"></div>`:''}
     <label class="lbl" for="edPin">${pinOn?'PIN baru (4 digit)':'Pasang PIN (4 digit, opsional)'}</label>
@@ -2841,8 +2918,14 @@ function viewEdit(){
     if(pinOn&&(np||rmPin)&&cp!==String(ME.pin)){m.textContent='PIN saat ini salah';return}
     const akRaw=akunCloud&&$('edAkun')?$('edAkun').value.trim():'',akNew=akRaw?normAkun(akRaw):'';
     if(akunCloud&&$('edAkun')&&!akRaw){m.textContent='No Akun wajib diisi agar bisa masuk dari perangkat lain';return}
-    if(akRaw&&!akunOk(akRaw)){m.textContent='Masukkan No HP (mis. 0812…) atau email yang valid';return}
+    if(akRaw&&!akunOk(akRaw)){m.textContent='No Akun tidak valid. Contoh: ZKI123456';return}
+    const fullN=$('edFull').value.trim().replace(/\s+/g,' '),hpN=$('edHp').value.trim(),emN=$('edEmail').value.trim().toLowerCase();
+    if(hpN&&!/^\+?[\d\s-]{8,18}$/.test(hpN)){m.textContent='No HP tidak valid (mis. 0812…)';return}
+    if(emN&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emN)){m.textContent='Alamat email tidak valid';return}
     const payload={},fotoChanged=photo!=='keep';
+    if(fullN!==(ME.nama_lengkap||''))payload.nama_lengkap=fullN;
+    if(hpN!==(ME.hp||''))payload.hp=hpN;
+    if(emN!==(ME.email||''))payload.email=emN;
     if(name!==ME.username)payload.username=name;
     if(akRaw&&akNew!==(ME.akun||'')){
       try{const ex=await findUser('akun',akNew);if(ex.data&&ex.data.id!==ME.id){m.textContent='No Akun itu sudah dipakai akun lain';return}}catch(e){m.textContent='Gagal memeriksa No Akun: '+errMsg(e);return}
@@ -2856,6 +2939,7 @@ function viewEdit(){
       if(Object.keys(payload).length){
         let r=await run();
         if(r.error&&isColErr(r.error)&&'foto' in payload){fotoCloud=false;delete payload.foto;r=Object.keys(payload).length?await run():{error:null}}
+        if(r.error&&isColErr(r.error)&&('nama_lengkap' in payload||'hp' in payload||'email' in payload)){delete payload.nama_lengkap;delete payload.hp;delete payload.email;toast('Kolom nama_lengkap/hp/email belum ada di database');r=Object.keys(payload).length?await run():{error:null}}
         if(r.error&&isColErr(r.error)&&'akun' in payload){akunCloud=false;delete payload.akun;r=Object.keys(payload).length?await run():{error:null}}
         if(r.error)throw r.error;
       }
@@ -2864,12 +2948,13 @@ function viewEdit(){
         else if(photo)lsPut('tilawah-photo.'+ME.id,photo);else lsDel('tilawah-photo.'+ME.id);
         ME.foto=photo;
       }
-      ME.username=name;if('pin' in payload)ME.pin=payload.pin;if('akun' in payload)ME.akun=payload.akun;
+      ME.username=name;if('pin' in payload)ME.pin=payload.pin;if('akun' in payload)ME.akun=payload.akun;['nama_lengkap','hp','email'].forEach(k=>{if(k in payload)ME[k]=payload[k]});
       lsPut(sess(),JSON.stringify({id:ME.id,username:ME.username}));
       const pr=PROFILES.find(u=>u.id===ME.id);if(pr){pr.username=ME.username;pr.pin=ME.pin;pr.foto=ME.foto||null}
       renderAcct();gateHide();toast('Profil diperbarui ✓');
     }catch(e){
       btn.disabled=false;btn.textContent='Simpan Perubahan';
+      if(isRls(e)){rlsHelp(m);return}
       m.textContent=(e&&e.code==='23505')?'Nama atau No Akun itu sudah dipakai':'Gagal menyimpan: '+errMsg(e);
     }
   });

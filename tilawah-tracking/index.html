@@ -1523,12 +1523,13 @@ function editLog(id){
     const b=q('eSave');b.disabled=true;b.textContent='Menyimpan…';
     try{
       const row=logToRow(nl,ME.id);delete row.user_id;
-      const {error}=await net(sb.from(T_LOGS).update(row).eq('id',l.id).eq('user_id',ME.id));
+      const {data:ud,error}=await net(sb.from(T_LOGS).update(row).eq('id',l.id).eq('user_id',ME.id));
       if(error)throw error;
+      if(MODE==='cloud'&&Array.isArray(ud)&&ud.length===0){b.disabled=false;b.textContent='💾 Simpan Perubahan';toast('Perubahan tidak tersimpan di database (sesi tidak ditemukan atau izin UPDATE belum aktif)');return}
       Object.assign(l,nl);DB.logs.sort((a,b)=>b.ts-a.ts);cacheLogs();renderLogs();renderHeader();
       try{if(curTab==='stat')renderStats()}catch(e){}
       cl();toast('Sesi tilawah diperbarui ✓');
-    }catch(e){b.disabled=false;b.textContent='Simpan Perubahan';toast('Gagal menyimpan, periksa koneksi lalu coba lagi')}
+    }catch(e){b.disabled=false;b.textContent='💾 Simpan Perubahan';toast('Gagal menyimpan, periksa koneksi lalu coba lagi')}
   };
 }
 function renderLogs(){

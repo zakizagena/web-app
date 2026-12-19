@@ -1492,8 +1492,8 @@ function editLog(id){
    <button class="btn gold savebig" id="eSave">💾 Simpan Perubahan</button><button class="btn ghost" id="eClose" style="margin-top:10px">Tutup</button></div>`;
   document.body.appendChild(o);
   const q=i=>o.querySelector('#'+i);
-  const E1=makeCombo(q('ec1'),n=>{q('ea1').value=1;E2.set(n);q('ea2').value=SURAH_AYAT[n-1];chk()});
-  const E2=makeCombo(q('ec2'),n=>{q('ea2').value=SURAH_AYAT[n-1];chk()});
+  const E1=makeCombo(q('ec1'),n=>{q('ea1').value=1;E2.set(n);q('ea2').value=SURAH_AYAT[n-1];chk();autoSave()});
+  const E2=makeCombo(q('ec2'),n=>{q('ea2').value=SURAH_AYAT[n-1];chk();autoSave()});
   E1.set(l.s1);E2.set(l.s2);q('ea1').value=l.a1;q('ea2').value=l.a2;
   q('eD').value=dayKey(l.ts);q('eD').max=dayKey(Date.now());{const sh=()=>{const v=q('eD').value;if(!v){q('eDTxt').textContent='dd mmm yyyy';return}const p=v.split('-').map(Number);q('eDTxt').textContent=_p2(p[2])+' '+MON3[p[1]-1]+' '+p[0]};sh();q('eD').addEventListener('change',sh);q('eD').addEventListener('click',()=>{try{q('eD').showPicker()}catch(e){}})}q('eT').value=_p2(d.getHours())+':'+_p2(d.getMinutes());q('eU').value=l.dur||0;
   let r=null,ts=NaN;
@@ -1509,7 +1509,7 @@ function editLog(id){
   chk();
   const cl=()=>o.remove();
   q('eClose').onclick=cl;o.addEventListener('click',e=>{if(e.target===o)cl()});
-  q('eSave').onclick=()=>{
+  q('eSave').onclick=()=>{clearTimeout(tmE);
     if(!r||r.err||isNaN(ts))return;
     const c=document.createElement('div');c.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(6,40,30,.6);display:flex;align-items:center;justify-content:center;padding:20px';
     c.innerHTML=`<div role="alertdialog" aria-modal="true" style="max-width:400px;width:100%;background:linear-gradient(160deg,#fff,#FFF7ED);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)"><div style="font-size:42px;line-height:1">🧐</div><h3 style="margin:8px 0 6px;color:#065F46;font-size:19px">Check sekali lagi data sesi ini</h3><p style="margin:0 0 10px;color:#44403c;font-size:14px">Apakah data tilawah berikut sudah benar?</p><div style="background:#fff;border:1px solid #fde68a;border-radius:14px;padding:12px;margin-bottom:16px;text-align:left;font-size:14px;line-height:1.6"><div>📖 <b>Awal:</b> ${esc(SURAH_NAMES[r.s1-1])} ayat ${r.a1}</div><div>🏁 <b>Akhir:</b> ${esc(SURAH_NAMES[r.s2-1])} ayat ${r.a2}</div><div>📅 ${esc(q('eD').value)} · 🕐 ${esc(q('eT').value)} · ⏱ ${parseInt(q('eU').value)||0} mnt</div><div style="color:#065F46">${fmt(r.ayat)} ayat · ${fmt(r.pages)} halaman · Juz ${r.j1===r.j2?r.j1:r.j1+'–'+r.j2}</div></div><button class="btn" id="ecYes">Iya, Sudah BENAR — Simpan</button><button class="btn gold" id="ecNo" style="margin-top:10px">Belum, Saya Check Lagi..</button></div>`;
@@ -1517,20 +1517,25 @@ function editLog(id){
     c.querySelector('#ecNo').onclick=()=>c.remove();
     c.querySelector('#ecYes').onclick=()=>{c.remove();doEdit()};
   };
-  const doEdit=async()=>{
+  let busyE=false,pendE=false,tmE=0;
+  const doEdit=async(silent)=>{
     if(!r||r.err||isNaN(ts))return;
+    if(busyE){pendE=true;return}busyE=true;
     const nl=Object.assign({},l,{ts,s1:r.s1,a1:r.a1,s2:r.s2,a2:r.a2,ayat:r.ayat,pages:r.pages,p1:r.p1,p2:r.p2,j1:r.j1,j2:r.j2,dur:q('eU').value===''?(l.dur||0):Math.min(1440,Math.max(0,parseInt(q('eU').value)||0))});
-    const b=q('eSave');b.disabled=true;b.textContent='Menyimpan…';
+    const b=q('eSave');if(!silent){b.disabled=true;b.textContent='Menyimpan…'}
     try{
       const row=logToRow(nl,ME.id);delete row.user_id;
       const {data:ud,error}=await net(sb.from(T_LOGS).update(row).eq('id',l.id).eq('user_id',ME.id));
       if(error)throw error;
-      if(MODE==='cloud'&&Array.isArray(ud)&&ud.length===0){b.disabled=false;b.textContent='💾 Simpan Perubahan';toast('Perubahan tidak tersimpan di database (sesi tidak ditemukan atau izin UPDATE belum aktif)');return}
+      if(MODE==='cloud'&&Array.isArray(ud)&&ud.length===0){b.disabled=false;b.textContent='💾 Simpan Perubahan';busyE=false;toast('Perubahan TIDAK tersimpan di database: izin UPDATE (RLS) di tabel log belum aktif atau sesi tidak ditemukan');return}
       Object.assign(l,nl);DB.logs.sort((a,b)=>b.ts-a.ts);cacheLogs();renderLogs();renderHeader();
       try{if(curTab==='stat')renderStats()}catch(e){}
-      cl();toast('Sesi tilawah diperbarui ✓');
-    }catch(e){b.disabled=false;b.textContent='💾 Simpan Perubahan';toast('Gagal menyimpan, periksa koneksi lalu coba lagi')}
+      busyE=false;
+      if(silent){toast('Sesi diperbarui otomatis ✓');if(pendE){pendE=false;chk();if(!q('eSave').disabled)doEdit(true)}}else{cl();toast('Sesi tilawah diperbarui ✓')}
+    }catch(e){busyE=false;b.disabled=false;b.textContent='💾 Simpan Perubahan';toast('Gagal menyimpan: '+((e&&e.message)||'periksa koneksi')+(silent?' (perubahan belum tersimpan)':''))}
   };
+  const autoSave=()=>{clearTimeout(tmE);tmE=setTimeout(()=>{chk();if(q('eSave').disabled||!o.isConnected)return;doEdit(true)},500)};
+  ['ea1','ea2','eD','eT','eU'].forEach(i=>q(i).addEventListener('change',autoSave));
 }
 function renderLogs(){
   const today=dayKey(Date.now()),T=DB.logs.filter(l=>dayKey(l.ts)===today),O=DB.logs.filter(l=>dayKey(l.ts)!==today).slice(0,200);

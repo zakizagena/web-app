@@ -4,489 +4,258 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#065F46">
-<meta name="description" content="Daftar isi Tadabbur Dzikir &amp; Doa ANDA: kumpulan artikel tadabbur dzikir dan doa, diperbarui otomatis dari folder GitHub.">
-<title>Tadabbur Dzikir &amp; Doa ANDA - Daftar Isi</title>
+<meta name="application-name" content="Teman Ibadah">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teman Ibadah">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="TEMAN IBADAH ANDA: pintu utama ke aplikasi-aplikasi ibadah Anda.">
+<title>TEMAN IBADAH ANDA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23059669'/%3E%3Cstop offset='1' stop-color='%23064E3B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M38 8a15 15 0 1 0 8 27 12 12 0 0 1-8-27z' fill='%23FCD34D'/%3E%3Cpath d='M10 40c7-3 15-2 22 3 7-5 15-6 22-3v13c-7-3-15-2-22 3-7-5-15-6-22-3z' fill='%23fff'/%3E%3Cpath d='M32 43v13' stroke='%23059669' stroke-width='2'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#FAF9F6;--card:#FFFFFF;--green:#065F46;--green-soft:#E6F2EE;--gold:#B45309;--gold-soft:#FBF1E4;--text:#1F2937;--muted:#6B7280;--line:#ECE9E1;--danger:#B91C1C;--r:18px}
+:root{--bg:#FAF9F6;--card:#FFFFFF;--green:#065F46;--green-soft:#E6F2EE;--gold:#B45309;--gold-soft:#FBF1E4;--text:#1F2937;--muted:#6B7280;--line:#ECE9E1;--r:18px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5}
 body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-
-/* ===== kerangka & header ===== */
-.tdz-wrap{max-width:560px;margin:0 auto;padding:16px}
-.tdz-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
-.tdz-top h1{font-size:20px;margin:0;font-weight:800;color:var(--green);letter-spacing:-.2px;line-height:1.2}
-.tdz-top small{display:block;color:var(--muted);font-weight:500;font-size:12px}
-
-/* ===== kartu sapaan ===== */
-.tdz-g{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#064E3B 0%,#047857 45%,#0E7490 100%);box-shadow:0 12px 30px rgba(4,120,87,.28)}
-.tdz-g::after{content:'';position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(253,230,138,.35),rgba(253,230,138,0) 70%);pointer-events:none}
-.tdz-g .tdz-deco{position:absolute;right:10px;top:8px;width:120px;height:120px;opacity:.22;z-index:0;pointer-events:none}
-.tdz-g .tdz-deco *{fill:none;stroke:#FDE68A;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.tdz-in{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.tdz-ic{flex:none;width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;backdrop-filter:blur(4px)}
-.tdz-ic svg{width:28px;height:28px;stroke:#FDE68A;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tdz-who{min-width:0;flex:1}
-.tdz-sal{font-size:12px;font-weight:600;opacity:.88;letter-spacing:.2px}
-.tdz-nm{display:flex;align-items:center;gap:8px;margin:2px 0 0;color:#fff;font-size:clamp(17px,5.2vw,22px);font-weight:800;letter-spacing:-.3px;line-height:1.2}
-.tdz-nm #tdz-name{min-width:0;overflow-wrap:break-word}
-.tdz-av{flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:17px;font-weight:800;color:#064E3B;background:linear-gradient(135deg,#FDE68A,#FBBF24);border:2.5px solid rgba(255,255,255,.85);box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.tdz-av[hidden]{display:none}.tdz-av img{width:100%;height:100%;object-fit:cover}
-.tdz-dt{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:12px;font-weight:700;line-height:1.35;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:7px 12px}
-.tdz-dt .tdz-d1{color:#FDE68A;font-weight:800}
-.tdz-msg{position:relative;z-index:1;margin-top:12px;font-size:13px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.95)}
-.tdz-msg a{color:#FDE68A;font-weight:800}
-
-/* ===== seksi ===== */
-.tdz-hsec{border-radius:24px;padding:12px 12px 8px;margin-bottom:16px;border:1px solid rgba(0,0,0,.06)}
-.tdz-hs-a{background:linear-gradient(160deg,#ECFDF5,#E0F2FE)}.tdz-hs-b{background:linear-gradient(160deg,#FFF7ED,#F5F3FF)}
-.tdz-hst{font-size:15px;font-weight:800;color:#064E3B;margin:2px 4px 12px;display:flex;align-items:center;gap:8px}.tdz-hs-b .tdz-hst{color:#6B21A8}
-.tdz-hst span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12),inset 0 1px 2px rgba(255,255,255,.9);font-size:16px}
-
-/* ===== cari, filter, penghitung ===== */
-.tdz-tools{margin:0 2px 14px}
-.tdz-search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #CFE3D9;border-radius:14px;padding:0 12px;box-shadow:0 3px 0 rgba(6,78,59,.12)}
-.tdz-search:focus-within{border-color:var(--green);box-shadow:0 3px 0 rgba(6,78,59,.2),0 0 0 3px rgba(6,95,70,.14)}
-.tdz-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--text);padding:11px 0}
-.tdz-search input::placeholder{color:#9CA3AF}
-.tdz-search button{border:0;background:#E5E7EB;color:#4B5563;width:24px;height:24px;border-radius:50%;font:inherit;font-size:13px;line-height:1;cursor:pointer;display:none}
-.tdz-search.has button{display:block}
-.tdz-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tdz-chip{font:inherit;font-size:13px;font-weight:700;color:var(--green);background:linear-gradient(180deg,#fff,#EAF3EE);border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 3px 0 #8DB8A4,inset 0 1px 1px #fff;transition:transform .08s,box-shadow .08s}
-.tdz-chip:active{transform:translateY(2px);box-shadow:0 1px 0 #8DB8A4}
-.tdz-chip[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,#34D399,#047857);box-shadow:0 3px 0 #064E3B,inset 0 1px 1px rgba(255,255,255,.4);text-shadow:0 1px 2px rgba(0,0,0,.3)}
-.tdz-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
-.tdz-count{font-size:13px;font-weight:800;color:var(--green)}
-.tdz-rf{font:inherit;font-size:15px;font-weight:800;line-height:1;color:var(--green);background:#fff;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;box-shadow:0 3px 0 #8DB8A4}
-.tdz-rf:active{transform:translateY(2px);box-shadow:0 1px 0 #8DB8A4}
-.tdz-rf.spin{animation:tdz-spin .9s linear infinite}
-@keyframes tdz-spin{to{transform:rotate(360deg)}}
-.tdz-src{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
-
-/* ===== kartu artikel 3D ===== */
-.tdz-list{display:grid;gap:16px;padding:2px 2px 12px}
-.tdz-card{--c1:#34D399;--c2:#047857;--cb:#065F46;display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;border-radius:20px;padding:12px;min-height:96px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 7px 0 var(--cb),0 13px 18px rgba(0,0,0,.22),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.12);transition:transform .08s,box-shadow .08s}
-.tdz-card::after{content:"";position:absolute;left:-20%;top:-70%;width:140%;height:90%;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0));border-radius:50%;pointer-events:none}
-.tdz-card:active{transform:translateY(6px);box-shadow:0 1px 0 var(--cb),0 3px 6px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.4)}
-.tdz-card:focus-visible{outline:3px solid #F9A8D4;outline-offset:3px}
-.tdz-c-purple{--c1:#A855F7;--c2:#6D28D9;--cb:#4C1D95}
-.tdz-c-emerald{--c1:#10B981;--c2:#047857;--cb:#064E3B}
-.tdz-c-amber{--c1:#D97706;--c2:#B45309;--cb:#78350F}
-.tdz-ci{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:radial-gradient(circle at 32% 28%,#fff 0%,#F1F5F9 55%,#CBD5E1 100%);box-shadow:0 4px 0 rgba(0,0,0,.25),0 7px 10px rgba(0,0,0,.2),inset 0 -3px 5px rgba(0,0,0,.12);position:relative;z-index:1}
-.tdz-cb{flex:1;min-width:0;position:relative;z-index:1}
-.tdz-ct{display:block;font-size:14.5px;font-weight:800;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.35);overflow-wrap:anywhere}
-.tdz-cs{display:block;font-size:12px;font-weight:600;line-height:1.35;opacity:.96;margin-top:3px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
-.tdz-cs.none{font-style:italic;opacity:.85}
-.tdz-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.tdz-tag{font-size:10px;font-weight:800;letter-spacing:.3px;background:rgba(0,0,0,.28);color:#fff;padding:2px 8px;border-radius:999px}
-.tdz-ver{font-size:10px;font-weight:800;background:#FEF3C7;color:#78350F;padding:2px 8px;border-radius:999px;text-shadow:none}
-.tdz-go{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#065F46;display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1;padding-bottom:3px;box-shadow:0 3px 0 rgba(0,0,0,.22);position:relative;z-index:1}
-.tdz-empty{text-align:center;background:#fff;border:1.5px dashed #A7C8B8;border-radius:20px;padding:22px 16px;margin:2px 2px 12px}
-.tdz-empty i{display:block;font-style:normal;font-size:36px;line-height:1.2}
-.tdz-empty b{display:block;color:var(--green);font-size:15px;margin:4px 0 4px}
-.tdz-empty p{margin:0;font-size:13px;color:#57534e;line-height:1.5}
-.tdz-empty button{font:inherit;font-size:13px;font-weight:800;color:#fff;background:var(--green);border:0;border-radius:999px;padding:8px 16px;margin-top:12px;cursor:pointer}
-
-/* ===== tombol ungu 3D: ajakan ke portal ===== */
-.tdz-b3t{display:flex;align-items:center;justify-content:center;flex-direction:column;width:min(100%,290px);min-width:0;margin:4px auto 0;border-radius:12px;padding:20px 12px 18px;text-align:center;white-space:normal;line-height:1.25;gap:10px;font:inherit;font-size:16pt;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);text-decoration:none;cursor:pointer;border:3px solid rgba(255,255,255,.55);background:linear-gradient(160deg,#C4B5FD 0%,#8B5CF6 28%,#6D28D9 62%,#C026D3 100%);background-size:200% 200%;box-shadow:0 8px 0 #4C1D95,0 14px 24px rgba(109,40,217,.5),inset 0 2px 4px rgba(255,255,255,.6);position:relative;overflow:hidden;animation:tdz-gl 2.2s ease-in-out infinite,tdz-bg 5s ease-in-out infinite;transition:transform .08s,box-shadow .08s}
-.tdz-b3t:active{transform:translateY(6px);box-shadow:0 2px 0 #4C1D95,0 3px 8px rgba(109,40,217,.45),inset 0 2px 3px rgba(255,255,255,.4)}
-.tdz-b3t:focus-visible{outline:3px solid #F9A8D4;outline-offset:3px}
-.tdz-b3t::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:tdz-sh 2.8s ease-in-out infinite;pointer-events:none}
-@keyframes tdz-sh{0%{left:-60%}55%,100%{left:130%}}
-@keyframes tdz-gl{50%{filter:brightness(1.12) saturate(1.15)}}
-@keyframes tdz-bg{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
-.tdz-b3ic{display:inline-flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.18),inset 0 -2px 3px rgba(0,0,0,.08)}
-.tdz-b3ic svg{width:46px;height:46px}
-.tdz-b3tx{display:block;font-size:16pt;font-weight:800;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere}
-.tdz-b3ck{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fff;color:#6D28D9;font-size:14px;font-weight:800;text-shadow:none;box-shadow:0 2px 0 rgba(0,0,0,.2);animation:tdz-pu 1.4s ease-in-out infinite}
-.tdz-b3ck i{font-style:normal;font-size:20px;display:inline-block;animation:tdz-up 0.9s ease-in-out infinite}
-@keyframes tdz-up{0%,100%{transform:translateY(4px)}50%{transform:translateY(-3px)}}
-@keyframes tdz-pu{50%{transform:scale(1.05)}}
-@media(prefers-reduced-motion:reduce){.tdz-b3t,.tdz-b3t::before,.tdz-b3ck,.tdz-b3ck i,.tdz-rf.spin{animation:none!important}.tdz-card,.tdz-chip{transition:none}}
-
-/* ===== kartu "Apa yang akan Anda dapatkan di sana?" ===== */
-.tdz-tia{margin-top:16px;padding:14px;border-radius:18px;background:linear-gradient(160deg,#FFFBEB,#FDF2F8 60%,#F5F3FF);border:1px solid #FDE68A}
-.tdz-tiah{font-weight:800;font-size:15px;color:#9D174D}
-.tdz-tiat{margin:4px 0 10px;font-size:12.5px;color:#57534e}
-.tdz-tia ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.tdz-tia li{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px;box-shadow:0 2px 0 rgba(0,0,0,.06),0 6px 14px rgba(0,0,0,.05)}
-.tdz-tia li i{font-style:normal;flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(145deg,#ECFDF5,#FEF3C7)}
-.tdz-tia li b{display:block;font-size:13.5px;color:#065F46}
-.tdz-tia li span{display:block;font-size:12px;color:#57534e;line-height:1.45;margin-top:1px}
-.tdz-tilk{cursor:pointer;position:relative;padding-right:28px!important;transition:transform .08s,box-shadow .08s}
-.tdz-tilk::after{content:"›";position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:800;color:#DB2777}
-.tdz-tilk:active{transform:translateY(2px)}
-.tdz-tilk:focus-visible{outline:3px solid #F9A8D4}
-.tdz-tia li.tdz-more{background:transparent;box-shadow:none;border:1.5px dashed #F9A8D4}
-
-/* ===== tombol kembali, footer, naik ke atas, toast, popup ===== */
-.tdz-homebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 18px;padding:14px 10px;font:inherit;font-size:14.5px;color:#fff;text-decoration:none;background:linear-gradient(180deg,#34D399 0%,#059669 45%,#065F46 100%);border:0;border-radius:18px;letter-spacing:.2px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 7px 0 #064E3B,0 12px 18px rgba(6,78,59,.35),inset 0 2px 3px rgba(255,255,255,.55);transition:transform .08s,box-shadow .08s;cursor:pointer}
-.tdz-homebtn:active{transform:translateY(6px);box-shadow:0 1px 0 #064E3B,0 3px 6px rgba(6,78,59,.35),inset 0 2px 3px rgba(255,255,255,.4)}
-.tdz-homebtn:focus-visible{outline:3px solid #F9A8D4;outline-offset:3px}
-.tdz-foot{text-align:center;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.3px;margin:22px 0 4px}
-.tdz-upb{position:fixed;right:max(14px,calc(50% - 280px + 14px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;font:inherit;font-size:13px;font-weight:800;color:#fff;border:0;border-radius:999px;padding:10px 14px;cursor:pointer;background:linear-gradient(180deg,#34D399,#047857);box-shadow:0 4px 0 #064E3B,0 8px 14px rgba(6,78,59,.35);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
-.tdz-upb.on{opacity:1;pointer-events:auto;transform:none}
-.tdz-upb:active{transform:translateY(3px);box-shadow:0 1px 0 #064E3B}
-.tdz-toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}
-.tdz-toast.on{opacity:1}
-.tdz-btn{font:inherit;font-weight:800;width:100%;padding:12px;border:0;border-radius:14px;background:var(--green);color:#fff;cursor:pointer;font-size:14px}
-.tdz-btn.ghost{background:#F3F4F6;color:#374151}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
+.logo{width:54px;height:54px;flex:none;filter:drop-shadow(0 5px 8px rgba(6,95,70,.35))}
+header.top h1{font-size:21px;margin:0;font-weight:800;color:var(--green);letter-spacing:.6px;line-height:1.1}
+header.top small{display:block;color:var(--gold);font-weight:700;font-size:11.5px;letter-spacing:.3px;margin-top:3px}
+.hero{background:linear-gradient(135deg,var(--green),#047857 60%,#0F766E);color:#fff;border-radius:var(--r);padding:16px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(6,95,70,.22)}
+.hero .deco{position:absolute;right:-14px;bottom:-22px;width:130px;height:130px;fill:rgba(255,255,255,.09);pointer-events:none}
+.hero .top{display:flex;gap:12px;align-items:center;margin-bottom:8px;position:relative}
+.hero .av{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.hero .nm{min-width:0;flex:1}.hero .hk{font-size:12px;font-weight:600;opacity:.88}
+.hero h2{color:#fff;margin:2px 0 0;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .dt{margin-left:auto;align-self:flex-start;flex:none;max-width:52%;text-align:right;font-size:11px;font-weight:700;line-height:1.45;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:6px 10px}
+.hero .msg{font-size:13px;font-weight:600;line-height:1.5;position:relative}
+.hsec{border-radius:24px;padding:12px 12px 8px;margin-bottom:16px;border:1px solid rgba(0,0,0,.06);background:linear-gradient(160deg,#FFF7ED,#F5F3FF)}
+.hst{font-size:15px;font-weight:800;color:#6B21A8;margin:2px 4px 12px;display:flex;align-items:center;gap:8px}
+.hst span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12),inset 0 1px 2px rgba(255,255,255,.9);font-size:16px}
+.t3g{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding-bottom:8px}
+.t3{--c1:#34D399;--c2:#047857;--cb:#065F46;font:inherit;color:#fff;text-align:left;border:0;border-radius:20px;padding:12px;min-height:128px;cursor:pointer;display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 7px 0 var(--cb),0 13px 18px rgba(0,0,0,.2),inset 0 2px 3px rgba(255,255,255,.55);transition:transform .08s,box-shadow .08s}
+.t3:active{transform:translateY(6px);box-shadow:0 1px 0 var(--cb),0 3px 6px rgba(0,0,0,.25)}
+.t3i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:25px;background:radial-gradient(circle at 32% 28%,#fff 0%,#F1F5F9 55%,#CBD5E1 100%);box-shadow:0 4px 0 rgba(0,0,0,.22);margin-bottom:2px}
+.t3 b{font-size:14px;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.35)}.t3 small{font-size:11px;font-weight:600;opacity:.92;line-height:1.25}
+.t3 .tag{position:absolute;top:9px;right:9px;background:rgba(0,0,0,.28);color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.3px}
+.c-amber{--c1:#FBBF24;--c2:#B45309;--cb:#78350F}.c-blue{--c1:#60A5FA;--c2:#1D4ED8;--cb:#1E3A8A}.c-purple{--c1:#C084FC;--c2:#7E22CE;--cb:#581C87}
+.c-emerald{--c1:#34D399;--c2:#059669;--cb:#064E3B}.c-rose{--c1:#FB7185;--c2:#BE123C;--cb:#881337}.c-gold{--c1:#FDE047;--c2:#CA8A04;--cb:#713F12}.c-teal{--c1:#2DD4BF;--c2:#0E7490;--cb:#134E4A}
+.appfoot{text-align:center;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.3px;margin:22px 0 4px}
+.ov{position:fixed;inset:0;background:rgba(6,40,30,.6);display:flex;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(2px)}
+.ov[hidden]{display:none}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));text-align:center}
+.sheet h2{margin:0 0 6px;color:var(--green);font-size:19px}.sheet p{margin:0 0 6px;font-size:14px}.sheet .note{color:var(--muted);font-size:13px}
+.btn{font:inherit;font-weight:800;width:100%;margin-top:12px;padding:12px;border:0;border-radius:14px;background:var(--green);color:#fff;cursor:pointer;font-size:14px}
+.hsub{margin:-6px 4px 14px;font-size:12.5px;font-weight:600;color:#6B21A8;opacity:.85;line-height:1.5}
+.t3g>.t3:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.shr{background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px 12px 16px;text-align:center;box-shadow:0 4px 14px rgba(6,95,70,.06)}
+.shr-t{font-size:15px;font-weight:800;color:var(--green)}.shr-s{margin:2px 6px 14px;font-size:12px;color:var(--muted);font-weight:500}
+.shr-g{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 0}.shr-g .sh{width:25%}
+.sh{font:inherit;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text)}
+.sh i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:0 5px 0 var(--d),0 9px 12px rgba(0,0,0,.18),inset 0 2px 2px rgba(255,255,255,.5);transition:transform .08s,box-shadow .08s}
+.sh:active i{transform:translateY(4px);box-shadow:0 1px 0 var(--d),0 2px 4px rgba(0,0,0,.2)}
+.sh i svg{width:26px;height:26px;fill:#fff}.sh i b{color:#fff;font-size:24px;font-weight:800;line-height:1}
+.sh span{font-size:11px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
+/* ===== PWA ===== */
+html{overscroll-behavior-y:none}
+button,.t3,.sh{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.net{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:7px 12px;border-radius:12px;background:var(--gold-soft);color:var(--gold);font-size:12.5px;font-weight:700;border:1px solid #F3DDBF}
+.net[hidden],.ins[hidden]{display:none}
+.ins{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;margin-bottom:16px;box-shadow:0 4px 14px rgba(6,95,70,.08);position:relative}
+.ins-i{width:42px;height:42px;border-radius:14px;background:var(--green-soft);display:grid;place-items:center;font-size:22px;flex:none}
+.ins-t{flex:1;min-width:0}.ins-t b{display:block;font-size:13.5px;color:var(--green)}.ins-t small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.ins-b{font:inherit;font-weight:800;font-size:13px;border:0;border-radius:12px;background:var(--green);color:#fff;padding:9px 14px;cursor:pointer;flex:none;box-shadow:0 3px 0 #064E3B}
+.ins-b:active{transform:translateY(3px);box-shadow:none}
+.ins-x{font:inherit;position:absolute;top:2px;right:6px;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:4px;cursor:pointer}
+.ios-s{text-align:left;margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+.ios-s li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:0 0 10px}
+.ios-s li:before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+@media (display-mode:standalone){.shr-s+.shr-g{margin-bottom:0}}
 </style>
 </head>
 <body>
-<div class="tdz-wrap">
-
-  <header class="tdz-top">
-    <div><h1>Tadabbur Dzikir &amp; Doa ANDA</h1><small>Daftar isi tadabbur, diperbarui otomatis</small></div>
+<div class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Logo Teman Ibadah Anda">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#064E3B"/></linearGradient>
+        <linearGradient id="mn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+      <circle cx="32" cy="24" r="17" fill="#fff" opacity=".1"/>
+      <path d="M38 8.5a15 15 0 1 0 8 27 12 12 0 0 1-8-27z" fill="url(#mn)"/>
+      <path d="M47 11l1.6 3.6 3.9.4-2.9 2.6.8 3.8-3.4-1.9-3.4 1.9.8-3.8-2.9-2.6 3.9-.4z" fill="#FDE68A"/>
+      <path d="M8 41c8-3.5 16-2.5 24 3 8-5.5 16-6.5 24-3v14c-8-3.5-16-2.5-24 3-8-5.5-16-6.5-24-3z" fill="#fff"/>
+      <path d="M32 44v13" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+      <path d="M13 46.5c5-1.3 10-.8 15 1.6M13 51c5-1.3 10-.8 15 1.6M51 46.5c-5-1.3-10-.8-15 1.6M51 51c-5-1.3-10-.8-15 1.6" stroke="#A7F3D0" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div><h1>TEMAN IBADAH ANDA</h1><small>Sahabat ibadah harian Anda</small></div>
   </header>
 
-  <!-- KARTU SAPAAN -->
-  <section class="tdz-g" aria-label="Sapaan">
-    <svg class="tdz-deco" viewBox="0 0 120 120" aria-hidden="true"><path d="M86 70a34 34 0 1 1-30-50 27 27 0 0 0 30 50z"/><path d="M92 26l2.2 5 5.3.6-4 3.6 1.2 5.3-4.7-2.7-4.7 2.7 1.2-5.3-4-3.6 5.3-.6z"/><path d="M30 84l1.4 3.2 3.4.4-2.6 2.3.8 3.4-3-1.7-3 1.7.8-3.4-2.6-2.3 3.4-.4z"/></svg>
-    <div class="tdz-in">
-      <div class="tdz-ic"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg></div>
-      <div class="tdz-who"><div class="tdz-sal">Assalamu'alaikum,</div>
-        <h2 class="tdz-nm"><span class="tdz-av" id="tdz-av" hidden></span><span id="tdz-name">Selamat datang</span></h2></div>
-      <span class="tdz-dt" id="tdz-date"></span>
-    </div>
-    <div class="tdz-msg" id="tdz-msg">Dzikir dan doa bukan sekadar dibaca. Pahami maknanya, sesuai Al-Qur'an &amp; hadits shahih.</div>
+  <section class="hero">
+    <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><path d="M86 70a34 34 0 1 1-30-50 27 27 0 0 0 30 50z"/><path d="M92 26l2.2 5 5.3.6-4 3.6 1.2 5.3-4.7-2.7-4.7 2.7 1.2-5.3-4-3.6 5.3-.6z"/><path d="M30 84l1.4 3.2 3.4.4-2.6 2.3.8 3.4-3-1.7-3 1.7.8-3.4-2.6-2.3 3.4-.4z"/></svg>
+    <div class="top"><span class="av" id="bAv">?</span><div class="nm"><div class="hk">Assalamu'alaikum,</div><h2 id="bName">Sahabat</h2></div><div class="dt" id="bDt"></div></div>
   </section>
 
-  <!-- DAFTAR TADABBUR -->
-  <div class="tdz-hsec tdz-hs-a"><div class="tdz-hst"><span>📿</span> Daftar Tadabbur</div>
-    <div class="tdz-tools">
-      <label class="tdz-search" id="tdz-sbox"><span aria-hidden="true">🔍</span>
-        <input id="tdz-q" type="search" placeholder="Cari judul tadabbur…" autocomplete="off" enterkeyhint="search" aria-label="Cari judul tadabbur">
-        <button id="tdz-qx" type="button" aria-label="Hapus pencarian">✕</button></label>
-      <div class="tdz-chips" id="tdz-chips" role="group" aria-label="Filter tag"></div>
-      <div class="tdz-meta"><span class="tdz-count" id="tdz-count" aria-live="polite">… artikel</span>
-        <button class="tdz-rf" id="tdz-rf" type="button" aria-label="Muat ulang daftar" title="Muat ulang daftar">⟳</button></div>
-      <div class="tdz-src" id="tdz-src"></div>
-    </div>
-    <div class="tdz-list" id="tdz-list"></div>
+  <div class="net" id="bNet" hidden>⚡ Anda sedang offline. Halaman ini tetap bisa dibuka.</div>
+
+  <div class="hsec"><div class="hst"><span>🤝</span> Teman IBADAH ANDA</div>
+    <p class="hsub">Pilih aplikasi ibadah Anda di bawah ini. Semoga Allah mudahkan dan berkahi amal Anda. 🤲</p>
+    <div class="t3g" id="bApps"></div>
   </div>
 
-  <!-- TEMAN IBADAH ANDA -->
-  <div class="tdz-hsec tdz-hs-b"><div class="tdz-hst"><span>🤝</span> Teman IBADAH ANDA</div>
-    <a class="tdz-b3t" id="tdz-go" href="https://zakizagena.github.io/web-app/teman-ibadah/"><span class="tdz-b3ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S4 20.5 4 12.2C4 8.2 7 5.5 10.4 5.5c2.4 0 4.3 1.3 5.6 3.3 1.3-2 3.2-3.3 5.6-3.3C25 5.5 28 8.2 28 12.2 28 20.5 16 28 16 28z" fill="#F43F5E"/><path d="M9 12c1-2 3-2.6 4.5-1.5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="23" cy="23" r="6" fill="#FBBF24"/><path d="M20.5 23h5M23 20.5v5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="tdz-b3tx">Buka<br><span style="white-space:nowrap">TEMAN IBADAH ANDA</span><br>Lainnya....</span><span class="tdz-b3ck" aria-hidden="true"><i>👆</i>CLICK Disini...</span></a>
-    <div class="tdz-tia">
-      <div class="tdz-tiah">✨ Apa yang akan Anda dapatkan di sana?</div>
-      <p class="tdz-tiat">Tadabbur baru satu langkah. Ada banyak ibadah lain yang layak Anda pantau dan dalami, semuanya dalam satu tempat.</p>
-      <ul id="tdz-tia">
-        <li class="tdz-tilk" role="link" tabindex="0" data-href="https://zakizagena.github.io/web-app/tilawah-tracking/"><i>📖</i><div><b>Tilawah Tracker</b><span>Catat bacaan, set target, dan pantau progres tilawah Al-Qur'an Anda.</span></div></li>
-        <li class="tdz-tilk" role="link" tabindex="0" data-href="https://zakizagena.github.io/web-app/check-list-ibadah/"><i>✅</i><div><b>Check List Ibadah</b><span>Masih mengandalkan ingatan untuk ibadah harian? Susun KPI ibadah Anda sendiri, centang setiap hari, dan lihat progresnya.</span></div></li>
-        <li class="tdz-tilk" role="link" tabindex="0" data-href="https://zakizagena.github.io/web-app/tadabbur-ayat/"><i>💡</i><div><b>Tadabbur Ayat</b><span>Sudah membaca tapi belum meresapi? Selami makna ayat-ayat Al-Qur'an per rentang ayat.</span></div></li>
-        <li class="tdz-tilk" role="link" tabindex="0" data-soon="Fadhilah Amal"><i>🌟</i><div><b>Fadhilah Amal</b><span>Amalan ringan, keutamaan besar sesuai tuntunan Rasulullah ﷺ. Jangan sampai terlewat yang mudah-mudah ini!</span></div></li>
-        <li class="tdz-tilk" role="link" tabindex="0" data-soon="Tadabbur Asmaul Husna"><i>🕌</i><div><b>Tadabbur Asmaul Husna</b><span>Kenali Allah lewat nama-nama-Nya yang terindah.</span></div></li>
-        <li class="tdz-more"><i>➕</i><div><b>Dan terus bertambah…</b><span>Aplikasi ibadah baru akan hadir menyusul.</span></div></li>
-      </ul>
-    </div>
-  </div>
+  <div class="ins" id="bIns" hidden><span class="ins-i">📲</span><div class="ins-t"><b>Pasang sebagai aplikasi</b><small>Buka cepat dari layar utama dan tetap bisa dipakai tanpa internet.</small></div><button class="ins-b" id="bInsBtn" type="button">Pasang</button><button class="ins-x" id="bInsX" type="button" aria-label="Sembunyikan">×</button></div>
 
-  <a class="tdz-homebtn" href="https://zakizagena.github.io/web-app/teman-ibadah/">🏠 Kembali ke TEMAN IBADAH ANDA</a>
+  <div class="shr"><div class="shr-t">📣 Bagikan Teman IBADAH ANDA</div><p class="shr-s">Ajak keluarga dan sahabat Anda beribadah bersama. Jadilah sebab kebaikan. 💚</p>
+    <div class="shr-g" id="bShare"></div></div>
 
-  <div class="tdz-foot">Tadabbur Dzikir &amp; Doa by @ANZ Family</div>
+  <div class="appfoot">TEMAN IBADAH ANDA by @ANZ Family</div>
 </div>
 
-<button class="tdz-upb" id="tdz-up" type="button" aria-label="Kembali ke atas">⬆ ke atas</button>
-<div class="tdz-toast" id="tdz-toast" role="status"></div>
+<div class="toast" id="bToast"></div>
+<div class="ov" id="bIos" hidden><div class="sheet" role="dialog" aria-modal="true">
+  <h2>📲 Pasang di iPhone / iPad</h2><p class="note">Buka halaman ini lewat Safari, lalu:</p>
+  <ol class="ios-s"><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>.</li><li>Ketuk <b>Tambah</b>. Selesai. 💚</li></ol>
+  <button class="btn" id="bIosX" type="button">Mengerti</button></div></div>
+<div class="ov" id="bSoon" hidden><div class="sheet" role="dialog" aria-modal="true">
+  <h2 id="bSoonT">⏳ Segera hadir</h2><p><b>Aplikasinya segera hadir untuk Anda.</b></p><p class="note">Doakan semoga Allah mudahkan dan berkahi. Jazakumullahu khairan 💚</p>
+  <button class="btn" id="bSoonX" type="button">Tutup</button></div></div>
 
 <script>
 (function(){
 'use strict';
-
-/* =====================================================================
-   TADABBUR DZIKIR & DOA ANDA: halaman daftar isi (blog)
-   Semua nama berprefix tdz-. Kode dibungkus IIFE.
-   ===================================================================== */
-
-/* ---------- KONFIGURASI ---------- */
+/* ===== DAFTAR APLIKASI =====
+   url  : alamat aplikasi (halaman terpisah). Isi untuk mengaktifkan tombol.
+   url:null → tombol menampilkan "segera hadir".
+   Alamat Check List di bawah adalah PERKIRAAN, sesuaikan dengan lokasi file Anda. */
 var BASE='https://zakizagena.github.io/web-app/';
-var API_URL='https://api.github.com/repos/zakizagena/web-app/contents/tadabbur-dzikir-doa';
-var SUPABASE_URL='https://aaqjzxelzhyivoxxfrcn.supabase.co';
-var SUPABASE_ANON_KEY='sb_publishable_8p-1B4qQGSKTT9sYuid6ng_3FzZH8fs'; /* publishable/anon, aman di sisi klien */
-var SESS='tilawah-session.v1';        /* sesi bersama semua mini-aplikasi (hanya dibaca) */
-var K_CACHE='tdz-cache.v1',K_USER='tdz-user.v1';
-
-/* ---------- DAFTAR CADANGAN (EDIT DI SINI) ----------
-   Dipakai bila GitHub API gagal/offline dan di Mode Lokal/preview Claude.
-   Isi tiap entri: file, judul, ringkas (satu kalimat), tag ('Doa' / 'Dzikir'), urutan (angka kecil tampil lebih dulu),
-   verif:true menampilkan tanda "perlu diverifikasi" pada ringkasan yang belum Anda periksa (hapus/ubah ke false bila sudah). */
-var TDZ_DAFTAR=[
-  {file:'doa-hati-bertakwa-jiwa-suci-khusyuk.html',
-   judul:'Doa Hati Bertakwa, Jiwa Suci, Khusyuk',
-   ringkas:'Tadabbur doa memohon hati yang bertakwa, jiwa yang suci, dan hati yang khusyuk.',
-   tag:'Doa', urutan:1, verif:true}
+var APPS=[
+ {t:'Tilawah Tracker',i:'📖',c:'c-emerald',d:'Catat, target, dan pantau tilawah Al Quran Anda',url:BASE+'tilawah-tracking/'},
+ {t:'Check List Ibadah ANDA',i:'✅',c:'c-amber',d:'Pantau ibadah harian, kelola item, dan set KPI Anda',url:BASE+'check-list-ibadah/'},
+ {t:'Tadabbur Dzikir & Doa',i:'📿',c:'c-purple',d:'Sesuai Al Quran & Hadits Shahih',url:BASE+'tadabbur-dzikir-doa/'},
+ {t:'Dzikir Pagi & Petang',i:'🌅',c:'c-blue',d:'Plus tadabbur maknanya',url:null},
+ {t:'Tadabbur Ayat',i:'💡',c:'c-rose',d:'Tadabbur makna ayat-ayat Al Quran',url:BASE+'tadabbur-ayat/'},
+ {t:'Tadabbur Asmaul Husna',i:'🕋',c:'c-teal',d:'Mengenal dan merenungi nama-nama Allah',url:null},
+ {t:'Fadhilah Amal',i:'🌟',c:'c-gold',d:'Amalan ringan berpahala besar sesuai tuntunan Rasulullah ﷺ',url:null}
 ];
-
-/* ---------- PETA PENIMPA (OPSIONAL) ----------
-   Untuk merapikan judul/ringkasan/tag sebuah file. Prioritas: TDZ_JUDUL > TDZ_DAFTAR > otomatis dari nama file.
-   Contoh:
-   'dzikir-pagi-petang.html': {judul:'Dzikir Pagi & Petang', ringkas:'Satu kalimat ringkasan.', tag:'Dzikir', urutan:2, verif:false} */
-var TDZ_JUDUL={
-};
-
-/* ---------- UTIL ---------- */
 var $=function(id){return document.getElementById(id)};
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var MEM={};
-function lsGet(k){try{var v=localStorage.getItem(k);return v==null?(k in MEM?MEM[k]:null):v}catch(e){return k in MEM?MEM[k]:null}}
-function lsPut(k,v){MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
-function parse(s,d){try{var v=JSON.parse(s);return v==null?d:v}catch(e){return d}}
-function p2(n){return String(n).padStart(2,'0')}
-var tT=null;
-function toast(m){var t=$('tdz-toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},2600)}
-function fx(url,opt,ms){
-  var ac=typeof AbortController!=='undefined'?new AbortController():null,tm=null;
-  opt=opt||{};
-  if(ac){opt.signal=ac.signal;tm=setTimeout(function(){ac.abort()},ms)}
-  return fetch(url,opt).then(function(r){clearTimeout(tm);return r},function(e){clearTimeout(tm);throw e});
-}
-function norm(s){
-  s=String(s||'').toLowerCase();
-  try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}
-  return s.replace(/[^a-z0-9\u0600-\u06ff\s]+/g,' ').replace(/\s+/g,' ').trim();
-}
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 
-/* ---------- MODE CLOUD / LOKAL (sama dengan template) ---------- */
-var MODE='cloud';
-var inFrame=(function(){try{return window.top!==window.self}catch(e){return true}})();
-var sandboxy=inFrame||!/^https?:$/.test(location.protocol)||/claude|anthropic/i.test(location.hostname||'')||location.origin==='null';
-function probe(){
-  return fx(SUPABASE_URL+'/rest/v1/users?select=id&limit=1',{method:'GET',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY}},4500)
-    .then(function(){return true},function(){return false});
-}
-/* ada respons HTTP apa pun = jaringan tidak diblokir */
-var modeP=(sandboxy?probe():Promise.resolve(true)).then(function(ok){MODE=ok?'cloud':'local';return MODE});
+/* tiles */
+$('bApps').innerHTML=APPS.map(function(a,n){
+  return '<button class="t3 '+a.c+'" data-n="'+n+'" type="button">'+(a.url?'':'<span class="tag">SEGERA</span>')+'<span class="t3i">'+a.i+'</span><b>'+esc(a.t)+'</b><small>'+esc(a.d)+'</small></button>';
+}).join('');
+$('bApps').addEventListener('click',function(e){
+  var b=e.target.closest('[data-n]');if(!b)return;
+  var a=APPS[+b.dataset.n];
+  if(a.url){location.href=a.url;return}
+  $('bSoonT').textContent='⏳ '+a.t;$('bSoon').hidden=false;
+});
+$('bSoonX').onclick=function(){$('bSoon').hidden=true};
+$('bSoon').addEventListener('click',function(e){if(e.target===$('bSoon'))$('bSoon').hidden=true});
 
-/* ---------- TANGGAL HIJRIAH & MASEHI ---------- */
-var BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-var HNAMES=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadan','Syawal','Zulkaidah','Zulhijah'];
-function paintDate(){
-  var now=new Date(),h='';
+
+/* ===== BAGIKAN ===== */
+var SHARE_URL=location.protocol==='file:'?'':location.href.split('#')[0]; /* isi manual bila perlu, mis. 'https://zakizagena.github.io/web-app/' */
+var SHARE_TXT='🌙✨ Assalamu\'alaikum! Yuk jadikan ibadah harian lebih terarah dan istiqamah bersama TEMAN IBADAH ANDA.\n📖 Tilawah  ✅ Check List  📿 Tadabbur & Dzikir, semua dalam satu aplikasi.\n🤲 Semoga jadi amal jariyah untuk kita semua 💚';
+var IC={
+ wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.4z"/></svg>',
+ tg:'<svg viewBox="0 0 24 24"><path d="M21.5 3.3 2.7 10.6c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.2-.5-1.8-1.2-1.9zM9 13.5l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7-.3 3.3z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.6 19.6 7zM4 17h16V9.2l-8 5.7-8-5.7z"/></svg>',
+ link:'<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3-3a3.5 3.5 0 0 1 5 5l-2 2-1.4-1.4 2-2a1.5 1.5 0 0 0-2.2-2.2l-3 3a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3 3a3.5 3.5 0 0 1-5-5l2-2L8.8 9l-2 2a1.5 1.5 0 0 0 2.2 2.2l3-3a1 1 0 0 1 1.4 0z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>',
+ more:'<svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7-4.1a3 3 0 0 0 0-1.6l7-4.1A3 3 0 1 0 15 5a3 3 0 0 0 .1.8l-7 4.1a3 3 0 1 0 0 4.2l7.1 4.1a2.8 2.8 0 0 0-.1.7 2.9 2.9 0 1 0 2.9-2.8z"/></svg>'
+};
+var SH=[
+ {k:'wa',n:'WhatsApp',a:'#4ADE80',b:'#15803D',d:'#14532D',i:IC.wa},
+ {k:'tg',n:'Telegram',a:'#38BDF8',b:'#0369A1',d:'#0C4A6E',i:IC.tg},
+ {k:'fb',n:'Facebook',a:'#60A5FA',b:'#1D4ED8',d:'#1E3A8A',i:'<b>f</b>'},
+ {k:'ig',n:'Instagram',a:'#F472B6',b:'#C026D3',d:'#701A75',i:IC.ig},
+ {k:'x',n:'X',a:'#64748B',b:'#0F172A',d:'#020617',i:'<b>𝕏</b>'},
+ {k:'mail',n:'Email',a:'#FB7185',b:'#BE123C',d:'#881337',i:IC.mail},
+ {k:'link',n:'Salin tautan',a:'#FBBF24',b:'#B45309',d:'#78350F',i:IC.link},
+ {k:'more',n:'Lainnya',a:'#C084FC',b:'#7E22CE',d:'#581C87',i:IC.more}
+];
+$('bShare').innerHTML=SH.map(function(x){return '<button class="sh" data-k="'+x.k+'" type="button" style="--a:'+x.a+';--b:'+x.b+';--d:'+x.d+'"><i>'+x.i+'</i><span>'+x.n+'</span></button>'}).join('');
+var tmr;function toast(m){var t=$('bToast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){toast('Tersalin ✓')},fb);
+  fb();function fb(){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Tersalin ✓')}catch(e){toast('Gagal menyalin')}}
+}
+$('bShare').addEventListener('click',function(e){
+  var b=e.target.closest('[data-k]');if(!b)return;
+  var u=SHARE_URL,txt=SHARE_TXT+(u?'\n\n👉 '+u:''),eu=encodeURIComponent(u),et=encodeURIComponent(SHARE_TXT),all=encodeURIComponent(txt),k=b.dataset.k,w=function(l){window.open(l,'_blank','noopener')};
+  if(k==='wa')w('https://wa.me/?text='+all);
+  else if(k==='tg')w('https://t.me/share/url?url='+eu+'&text='+et);
+  else if(k==='fb')w('https://www.facebook.com/sharer/sharer.php?u='+eu+'&quote='+et);
+  else if(k==='x')w('https://twitter.com/intent/tweet?text='+et+(u?'&url='+eu:''));
+  else if(k==='mail')location.href='mailto:?subject='+encodeURIComponent('TEMAN IBADAH ANDA')+'&body='+all;
+  else if(k==='ig'){copy(txt);setTimeout(function(){toast('Teks tersalin ✓ Tempel di Instagram');w('https://www.instagram.com/')},500)}
+  else if(k==='link')copy(txt);
+  else if(navigator.share)navigator.share({title:'TEMAN IBADAH ANDA',text:SHARE_TXT,url:u||undefined}).catch(function(){});
+  else copy(txt);
+});
+
+/* nama dari sesi bersama (akun yang sama dengan Tilawah Tracking) */
+(function(){
+  var nm='';
+  try{var s=JSON.parse(ls('tilawah-session.v1')||ls('tilawah-session.v1.local')||'null');if(s&&s.username)nm=String(s.username)}catch(e){}
+  if(nm){$('bName').textContent=nm;$('bAv').textContent=nm.charAt(0).toUpperCase()}
+})();
+
+/* tanggal Masehi + Hijriah */
+(function(){
+  var MA=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
+      HA=['Muh','Saf','R.Awl','R.Akh','J.Awl','J.Akh','Raj','Syb','Ram','Syw','Zkd','Zhj'],
+      p2=function(n){return String(n).padStart(2,'0')},now=new Date();
+  var out='📅 '+now.toLocaleDateString('id-ID',{weekday:'long'})+', '+p2(now.getDate())+'-'+MA[now.getMonth()]+'-'+now.getFullYear();
   try{
-    var adj=Math.max(-2,Math.min(2,parseInt(lsGet('tilawah-hadj.v1'),10)||0)); /* koreksi Hijriah yang sama dengan Tilawah Tracking */
-    var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}),
-        pt=f.formatToParts(new Date(now.getTime()+adj*864e5)),
-        g=function(t){var x=pt.find(function(q){return q.type===t});return x?parseInt(x.value,10):0};
-    if(g('year')>0&&g('month')>0&&g('day')>0)h='<span class="tdz-d1">🌙 '+p2(g('day'))+' '+HNAMES[g('month')-1]+' '+g('year')+' H</span>';
+    var adj=Math.max(-2,Math.min(2,parseInt(ls('tilawah-hadj.v1'))||0)),
+        HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}),
+        pt=HF.formatToParts(new Date(now.getTime()+adj*864e5)),
+        g=function(t){var x=pt.find(function(q){return q.type===t});return x?parseInt(x.value):0};
+    if(g('year')>0&&g('month')>0&&g('day')>0)out+='<br>🌙 '+p2(g('day'))+'-'+HA[g('month')-1]+'-'+g('year')+' H';
   }catch(e){}
-  $('tdz-date').innerHTML=h+'<span>📅 '+p2(now.getDate())+' '+BULAN[now.getMonth()]+' '+now.getFullYear()+'</span>';
-}
+  $('bDt').innerHTML=out;
+})();
 
-/* ---------- SAPAAN (sesi bersama; tidak memaksa login) ---------- */
-function setName(nama,foto,guest){
-  $('tdz-name').textContent=nama||'Selamat datang';
-  var av=$('tdz-av');
-  if(guest||!nama){av.hidden=true;av.textContent='';return}
-  av.hidden=false;
-  if(typeof foto==='string'&&/^data:image\//.test(foto)){av.innerHTML='<img alt="" src="'+esc(foto)+'">'}
-  else av.textContent=String(nama).trim().charAt(0).toUpperCase();
-}
-function guestMsg(){
-  $('tdz-msg').innerHTML='Dzikir dan doa bukan sekadar dibaca. Pahami maknanya, sesuai Al-Qur\'an &amp; hadits shahih.'
-    +' <span style="opacity:.9">Ingin disapa dengan nama Anda? Masuk lewat <a href="'+BASE+'tilawah-tracking/">Tilawah Tracker</a>.</span>';
-}
-function greet(){
-  modeP.then(function(m){
-    var s=parse(lsGet(m==='local'?SESS+'.local':SESS),null);
-    if(!s||(!s.username&&s.id==null)){setName('',null,true);guestMsg();return}
-    var cu=parse(lsGet(K_USER),null);
-    if(cu&&String(cu.id)===String(s.id)&&cu.nama)setName(cu.nama,lsGet('tilawah-photo.'+s.id));
-    else setName(s.username,lsGet('tilawah-photo.'+s.id));
-    if(m!=='cloud'||s.id==null)return;
-    fx(SUPABASE_URL+'/rest/v1/users?select=*&id=eq.'+encodeURIComponent(s.id)+'&limit=1',
-       {headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Accept':'application/json'}},6000)
-    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-    .then(function(rows){
-      var row=Array.isArray(rows)?rows[0]:null;if(!row)return;
-      var nama=String(row.nama_lengkap||'').trim()||String(row.username||'').trim()||s.username||'';
-      if(!nama)return;
-      setName(nama,row.foto||lsGet('tilawah-photo.'+s.id));
-      lsPut(K_USER,JSON.stringify({id:s.id,nama:nama}));
-    }).catch(function(){}); /* gagal memuat: tetap pakai sapaan dari sesi */
-  });
-}
-
-/* ---------- DATA ARTIKEL ---------- */
-var DAFTAR_MAP={},JUDUL_MAP={};
-TDZ_DAFTAR.forEach(function(x){if(x&&x.file)DAFTAR_MAP[String(x.file).toLowerCase()]=x});
-Object.keys(TDZ_JUDUL).forEach(function(k){JUDUL_MAP[k.toLowerCase()]=TDZ_JUDUL[k]});
-
-function autoJudul(file){
-  var n=file.replace(/\.html?$/i,'');
-  try{n=decodeURIComponent(n)}catch(e){}
-  return n.replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim().split(' ').map(function(w){return w?w.charAt(0).toUpperCase()+w.slice(1):w}).join(' ');
-}
-function autoTag(file){
-  var n=file.toLowerCase().replace(/\.html?$/,''),first=n.split(/[-_]/)[0];
-  if(first==='doa')return'Doa';
-  if(first==='dzikir'||first==='zikir'||first==='wirid')return'Dzikir';
-  if(/(^|[-_])(dzikir|zikir|wirid)([-_]|$)/.test(n))return'Dzikir';
-  if(/(^|[-_])doa([-_]|$)/.test(n))return'Doa';
-  return'Lainnya';
-}
-function num(v){return v!=null&&v!==''&&isFinite(+v)?+v:null}
-function meta(file){
-  var k=file.toLowerCase(),a=DAFTAR_MAP[k]||{},o=JUDUL_MAP[k]||{};
-  var u=num(o.urutan);if(u==null)u=num(a.urutan);if(u==null)u=9999;
-  return{
-    file:file,
-    judul:o.judul||a.judul||autoJudul(file),
-    ringkas:o.ringkas||a.ringkas||'',
-    tag:o.tag||a.tag||autoTag(file),
-    verif:('verif' in o)?o.verif===true:a.verif===true,
-    urutan:u
+/* ===== PWA: pasang, offline, service worker ===== */
+(function(){
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true,
+      ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+      box=$('bIns'),dip=null,HK='tia-ins-hide.v1';
+  function showIns(){if(!standalone&&ls(HK)!=='1')box.hidden=false}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;showIns()});
+  window.addEventListener('appinstalled',function(){dip=null;box.hidden=true;toast('Aplikasi terpasang ✓')});
+  if(ios)showIns();
+  $('bInsBtn').onclick=function(){
+    if(dip){dip.prompt();dip.userChoice.then(function(){dip=null;box.hidden=true},function(){})}
+    else if(ios)$('bIos').hidden=false;
+    else toast('Pakai menu browser › Pasang aplikasi');
   };
-}
-function uniq(arr){var seen={},out=[];arr.forEach(function(n){var k=n.toLowerCase();if(!seen[k]){seen[k]=1;out.push(n)}});return out}
-function cacheNames(){var c=parse(lsGet(K_CACHE),null);return c&&Array.isArray(c.f)?c.f.filter(function(x){return typeof x==='string'}):[]}
-function arrayNames(){return TDZ_DAFTAR.filter(function(x){return x&&x.file}).map(function(x){return String(x.file)})}
+  $('bInsX').onclick=function(){box.hidden=true;try{localStorage.setItem(HK,'1')}catch(e){}};
+  $('bIosX').onclick=function(){$('bIos').hidden=true};
+  $('bIos').addEventListener('click',function(e){if(e.target===$('bIos'))$('bIos').hidden=true});
 
-/* ---------- STATE & RENDER ---------- */
-var names=[],src='cadangan',srcTime='',q='',tag='Semua',loading=false;
+  function net(){$('bNet').hidden=navigator.onLine!==false}
+  window.addEventListener('online',function(){net();toast('Kembali online ✓')});
+  window.addEventListener('offline',function(){net();toast('Anda sedang offline')});
+  net();
 
-function tagClass(t){return t==='Dzikir'?'tdz-c-emerald':t==='Doa'?'tdz-c-purple':'tdz-c-amber'}
-function tagIcon(t){return t==='Dzikir'?'📿':t==='Doa'?'🤲':'📖'}
-function items(){
-  return names.map(meta).sort(function(a,b){return a.urutan-b.urutan||a.judul.localeCompare(b.judul,'id')});
-}
-function cardHTML(a){
-  return '<a class="tdz-card '+tagClass(a.tag)+'" href="'+encodeURIComponent(a.file)+'">'
-    +'<span class="tdz-ci" aria-hidden="true">'+tagIcon(a.tag)+'</span>'
-    +'<span class="tdz-cb"><span class="tdz-ct">'+esc(a.judul)+'</span>'
-    +(a.ringkas?'<span class="tdz-cs">'+esc(a.ringkas)+'</span>':'<span class="tdz-cs none">Ketuk untuk membaca tadabbur ini.</span>')
-    +'<span class="tdz-tags"><span class="tdz-tag">'+esc(a.tag)+'</span>'+(a.verif&&a.ringkas?'<span class="tdz-ver">ringkasan: perlu diverifikasi</span>':'')+'</span></span>'
-    +'<span class="tdz-go" aria-hidden="true">›</span></a>';
-}
-function renderChips(all){
-  var tags=['Doa','Dzikir'];
-  all.forEach(function(a){if(tags.indexOf(a.tag)<0)tags.push(a.tag)});
-  tags=['Semua'].concat(tags);
-  if(tags.indexOf(tag)<0)tag='Semua';
-  $('tdz-chips').innerHTML=tags.map(function(t){return '<button class="tdz-chip" type="button" data-tag="'+esc(t)+'" aria-pressed="'+(t===tag)+'">'+esc(t)+'</button>'}).join('');
-}
-function render(){
-  var all=items(),qn=norm(q),terms=qn?qn.split(' '):[];
-  renderChips(all);
-  var shown=all.filter(function(a){
-    if(tag!=='Semua'&&a.tag!==tag)return false;
-    if(!terms.length)return true;
-    var t=norm(a.judul);
-    return terms.every(function(w){return t.indexOf(w)>=0});
-  });
-  $('tdz-count').textContent=(shown.length===all.length?all.length:shown.length+' dari '+all.length)+' artikel';
-  var L=$('tdz-list');
-  if(!all.length){
-    L.innerHTML='<div class="tdz-empty"><i>🌱</i><b>Belum ada artikel</b><p>Tadabbur dzikir &amp; doa akan muncul di sini. Upload file .html ke folder <b>tadabbur-dzikir-doa</b> di GitHub, daftar ini ikut terisi otomatis.</p></div>';
-  }else if(!shown.length){
-    L.innerHTML='<div class="tdz-empty"><i>🔎</i><b>Tidak ada yang cocok</b><p>Coba kata kunci lain atau pilih filter <b>Semua</b>.</p><button type="button" id="tdz-reset">Tampilkan semua</button></div>';
-  }else L.innerHTML=shown.map(cardHTML).join('');
-  paintSrc();
-}
-function paintSrc(){
-  var s='';
-  if(loading)s='⟳ Memperbarui daftar dari GitHub…';
-  else if(src==='github')s='✓ Daftar dari GitHub'+(srcTime?' · '+srcTime:'');
-  else if(src==='lokal')s='Mode Lokal/preview: memakai daftar cadangan (TDZ_DAFTAR)';
-  else s='Offline atau batas GitHub API tercapai: memakai daftar tersimpan';
-  $('tdz-src').textContent=s;
-  $('tdz-rf').classList.toggle('spin',loading);
-}
-
-/* ---------- MUAT DAFTAR DARI GITHUB ---------- */
-function fetchApi(){
-  return fx(API_URL,{headers:{'Accept':'application/vnd.github+json'}},7000)
-    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-    .then(function(j){
-      if(!Array.isArray(j))throw new Error('format');
-      return j.filter(function(x){return x&&x.type==='file'&&/\.html$/i.test(x.name)&&x.name.toLowerCase()!=='index.html'}).map(function(x){return x.name});
-    });
-}
-function loadList(manual){
-  if(loading)return;
-  loading=true;paintSrc();
-  fetchApi().then(function(list){
-    names=uniq(list);src='github';
-    var d=new Date();srcTime=p2(d.getHours())+':'+p2(d.getMinutes());
-    lsPut(K_CACHE,JSON.stringify({t:Date.now(),f:names}));
-    loading=false;render();
-    if(manual)toast('Daftar diperbarui ✓');
-  }).catch(function(){
-    modeP.then(function(m){
-      names=uniq(cacheNames().concat(arrayNames()));
-      src=m==='local'?'lokal':'offline';
-      loading=false;render();
-      if(manual)toast('Tidak bisa memuat dari GitHub, memakai daftar tersimpan');
-    });
-  });
-}
-
-/* ---------- POPUP "SEGERA HADIR" ---------- */
-function soon(name){
-  var old=$('tdz-soon');if(old)old.remove();
-  var o=document.createElement('div');o.id='tdz-soon';
-  o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,40,30,.65);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)';
-  o.innerHTML='<div role="alertdialog" aria-modal="true" aria-label="Segera hadir" style="max-width:380px;width:100%;background:linear-gradient(160deg,#fff,#FFF7ED 60%,#F5F3FF);border-radius:24px;padding:26px 20px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)">'
-   +'<div style="font-size:54px;line-height:1">⏳🕌</div>'
-   +'<div style="margin:8px 0 2px;font-size:12px;font-weight:800;letter-spacing:1.5px;color:#B45309;text-transform:uppercase">'+esc(name)+'</div>'
-   +'<h3 style="margin:0 0 10px;color:#065F46;font-size:22px">Sabar ya... 🌙</h3>'
-   +'<p style="margin:0 0 8px;color:#292524;font-size:15px;line-height:1.5"><b>Aplikasinya segera hadir untuk Anda.</b></p>'
-   +'<p style="margin:0 0 10px;color:#44403c;font-size:14px;line-height:1.5">Doakan semoga Allah mudahkan dan berkahi semuanya... 🤲</p>'
-   +'<p style="margin:0 0 16px;color:#7C2D12;font-size:15px;font-weight:800">Jazakumullahu khairan 💚</p>'
-   +'<button class="tdz-btn" id="tdz-soon-home" type="button">🏠 Kembali ke Beranda</button>'
-   +'<button class="tdz-btn ghost" id="tdz-soon-x" type="button" style="margin-top:10px">Tutup</button></div>';
-  document.body.appendChild(o);
-  var cl=function(){o.remove();document.removeEventListener('keydown',esk)};
-  var esk=function(e){if(e.key==='Escape')cl()};
-  document.addEventListener('keydown',esk);
-  o.querySelector('#tdz-soon-x').onclick=cl;
-  o.querySelector('#tdz-soon-home').onclick=function(){cl();toTop()};
-  o.addEventListener('click',function(e){if(e.target===o)cl()});
-  o.querySelector('#tdz-soon-home').focus();
-}
-function toTop(){
-  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({top:0,behavior:rm?'auto':'smooth'});
-}
-
-/* ---------- EVENT ---------- */
-var qIn=$('tdz-q');
-function syncBox(){$('tdz-sbox').classList.toggle('has',!!qIn.value)}
-qIn.addEventListener('input',function(){q=qIn.value;syncBox();render()});
-$('tdz-qx').addEventListener('click',function(){qIn.value='';q='';syncBox();render();qIn.focus()});
-$('tdz-chips').addEventListener('click',function(e){var b=e.target.closest('[data-tag]');if(!b)return;tag=b.dataset.tag;render()});
-$('tdz-list').addEventListener('click',function(e){
-  if(e.target.id==='tdz-reset'){q='';tag='Semua';qIn.value='';syncBox();render()}
-});
-$('tdz-rf').addEventListener('click',function(){loadList(true)});
-$('tdz-up').addEventListener('click',toTop);
-var upOn=false;
-window.addEventListener('scroll',function(){
-  var on=(window.pageYOffset||document.documentElement.scrollTop)>360;
-  if(on!==upOn){upOn=on;$('tdz-up').classList.toggle('on',on)}
-},{passive:true});
-$('tdz-tia').addEventListener('click',function(e){
-  var li=e.target.closest('li.tdz-tilk');if(!li)return;
-  if(li.dataset.soon)soon(li.dataset.soon);
-  else if(li.dataset.href)location.href=li.dataset.href;
-});
-$('tdz-tia').addEventListener('keydown',function(e){
-  if(e.key!=='Enter'&&e.key!==' ')return;
-  var li=e.target.closest('li.tdz-tilk');if(li){e.preventDefault();li.click()}
-});
-
-/* ---------- MULAI ---------- */
-paintDate();
-names=uniq(cacheNames().concat(arrayNames()));   /* tampil instan dari cache/cadangan */
-src='cadangan';
-render();
-greet();
-loadList(false);
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    var had=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){if(had)toast('Versi baru aktif ✓');had=true});
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+})();
 })();
 </script>
 </body>

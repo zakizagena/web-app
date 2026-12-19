@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#065F46">
+<title>Dzikir Pagi &amp; Petang plus Tadabbur · Teman IBADAH ANDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9F6;--card:#FFFFFF;--green:#065F46;--green-soft:#E6F2EE;--gold:#B45309;--gold-soft:#FBF1E4;--text:#1F2937;--muted:#6B7280;--line:#ECE9E1;--danger:#B91C1C;--r:18px;--dpp-fs:1.65rem}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
+header.top h1{font-size:19px;margin:0;font-weight:800;color:var(--green);letter-spacing:-.2px}
+header.top small{display:block;color:var(--muted);font-weight:500;font-size:12px;cursor:pointer}
+.badge{background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(6,95,70,.04),0 6px 18px rgba(6,95,70,.04)}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:700}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+select,input[type=text],input[type=search]{width:100%;font:inherit;font-weight:500;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;outline:none;min-height:46px}
+select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px;min-height:50px;cursor:pointer;background:var(--green);color:#fff;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold)}.btn.ghost{background:var(--green-soft);color:var(--green)}.btn[disabled]{opacity:.45}
+.btn.sm{width:auto;min-height:36px;padding:8px 12px;font-size:13px;border-radius:10px}
+.acts{display:grid;gap:10px}.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.empty{color:var(--muted);text-align:center;padding:18px 0;font-size:13px}
+.bar{height:10px;background:var(--green-soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#10B981);border-radius:99px;transition:width .4s}
+.seg{display:grid;grid-template-columns:repeat(var(--n,2),1fr);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{font:inherit;font-weight:700;border:0;background:none;padding:10px 4px;border-radius:9px;color:var(--muted);cursor:pointer;font-size:13.5px}
+.seg button.on{background:var(--green);color:#fff}
+.chip{font:inherit;font-weight:600;font-size:13px;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip.on{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+section.view{display:none}section.view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.toast{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.25s;z-index:100;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sheet{position:fixed;inset:0;z-index:90;background:rgba(17,24,39,.45);display:flex;align-items:flex-end;justify-content:center}.sheet[hidden]{display:none}
+.sh{width:100%;max-width:560px;background:linear-gradient(180deg,#fff 0%,#F4FBF8 100%);border-radius:24px 24px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto;animation:in .25s ease}
+.sh h2{margin:0 0 8px;font-size:17px;color:var(--green)}
+.hadj{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}.hadj .hv{text-align:center;font-weight:800;color:var(--green);font-size:15px}
+.appfoot{text-align:center;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.3px;margin:22px 0 4px}
+.homebtn{margin:10px 0 18px;background:linear-gradient(180deg,#34D399 0%,#059669 45%,#065F46 100%)!important;border:0;border-radius:18px;letter-spacing:.5px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 7px 0 #064E3B,0 12px 18px rgba(6,78,59,.35),inset 0 2px 3px rgba(255,255,255,.55)!important;transition:transform .08s,box-shadow .08s}
+.homebtn:active{transform:translateY(6px);box-shadow:0 1px 0 #064E3B,0 3px 6px rgba(6,78,59,.35),inset 0 2px 3px rgba(255,255,255,.4)!important}
+.homebtn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ===== BERANDA (template: hm-*, hsec, t3, b3t, tia) ===== */
+.hsec{border-radius:24px;padding:12px 12px 8px;margin-bottom:16px;border:1px solid rgba(0,0,0,.06)}
+.hs-a{background:linear-gradient(160deg,#ECFDF5,#E0F2FE)}.hs-b{background:linear-gradient(160deg,#FFF7ED,#F5F3FF)}
+.hst{font-size:15px;font-weight:800;color:#064E3B;margin:2px 4px 12px;display:flex;align-items:center;gap:8px}.hs-b .hst{color:#6B21A8}
+.hst span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12),inset 0 1px 2px rgba(255,255,255,.9);font-size:16px}
+.t3g{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding-bottom:8px}
+.t3{--c1:#34D399;--c2:#047857;--cb:#065F46;font:inherit;color:#fff;text-align:left;border:0;border-radius:20px;padding:12px;min-height:128px;cursor:pointer;display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 7px 0 var(--cb),0 13px 18px rgba(0,0,0,.22),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.12);transition:transform .08s,box-shadow .08s}
+.t3::after{content:"";position:absolute;left:-20%;top:-60%;width:140%;height:90%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));border-radius:50%;pointer-events:none}
+.t3:active{transform:translateY(6px);box-shadow:0 1px 0 var(--cb),0 3px 6px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.4)}
+.t3i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:radial-gradient(circle at 32% 28%,#fff 0%,#F1F5F9 55%,#CBD5E1 100%);box-shadow:0 4px 0 rgba(0,0,0,.25),0 7px 10px rgba(0,0,0,.2),inset 0 -3px 5px rgba(0,0,0,.12);margin-bottom:2px;position:relative;z-index:1}
+.t3 b{font-size:14.5px;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.35);position:relative;z-index:1}.t3 small{font-size:11px;font-weight:600;opacity:.92;line-height:1.25;position:relative;z-index:1}
+.c-amber{--c1:#FBBF24;--c2:#EA580C;--cb:#9A3412}.c-green{--c1:#4ADE80;--c2:#15803D;--cb:#14532D}.c-blue{--c1:#60A5FA;--c2:#4338CA;--cb:#312E81}.c-teal{--c1:#2DD4BF;--c2:#0E7490;--cb:#134E4A}
+.c-emerald{--c1:#34D399;--c2:#059669;--cb:#064E3B}.c-purple{--c1:#C084FC;--c2:#7E22CE;--cb:#4C1D95}.c-rose{--c1:#FB7185;--c2:#BE123C;--cb:#881337}.c-gold{--c1:#FDE047;--c2:#CA8A04;--cb:#713F12}
+.hm-g{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#064E3B 0%,#047857 45%,#0E7490 100%);box-shadow:0 12px 30px rgba(4,120,87,.28)}
+.hm-g::after{content:'';position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(253,230,138,.35),rgba(253,230,138,0) 70%)}
+.hm-g .deco{position:absolute;right:10px;top:8px;width:120px;height:120px;opacity:.22;z-index:0}
+.hm-g .deco *{fill:none;stroke:#FDE68A;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.hm-g .in{position:relative;z-index:1;display:flex;gap:14px;align-items:center}
+.hm-ic{flex:none;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;backdrop-filter:blur(4px)}
+.hm-ic svg{width:30px;height:30px;stroke:#FDE68A;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hm-g h2{color:#fff;margin:2px 0 2px;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.15}
+.hm-g .sub{font-size:12px;font-weight:600;opacity:.88}
+.hm-msg{position:relative;z-index:1;margin-top:12px;font-size:13px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.95)}
+.hm-dt{cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:flex-end;margin-left:auto;align-self:flex-start;font-size:11.5px;font-weight:700;text-align:right;line-height:1.35;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:6px 10px;max-width:46%}
+.hm-dt .hd1{color:#FDE68A;font-weight:800}.hm-dt .hd3{font-size:10px;opacity:.85;border-top:1px dashed rgba(255,255,255,.4);padding-top:2px;margin-top:1px}
+.b3{margin-top:12px;border:0!important;border-radius:18px!important;font-weight:800;font-size:16px;letter-spacing:.4px;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.4);gap:10px;min-height:56px}
+.b3 .b3ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.18),inset 0 -2px 3px rgba(0,0,0,.08)}
+.b3t{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:min(100%,290px)!important;min-width:0;margin:4px auto 0!important;border-radius:12px!important;padding:20px 12px 18px!important;min-height:0;text-align:center;white-space:normal;line-height:1.25;gap:10px;font-size:16pt;border:3px solid rgba(255,255,255,.55)!important;text-decoration:none;background:linear-gradient(160deg,#C4B5FD 0%,#8B5CF6 28%,#6D28D9 62%,#C026D3 100%)!important;background-size:200% 200%!important;box-shadow:0 8px 0 #4C1D95,0 14px 24px rgba(109,40,217,.5),inset 0 2px 4px rgba(255,255,255,.6)!important;position:relative;overflow:hidden;animation:b3gl 2.2s ease-in-out infinite,b3bg 5s ease-in-out infinite}
+.b3t:active{transform:translateY(6px);box-shadow:0 2px 0 #4C1D95,0 3px 8px rgba(109,40,217,.45),inset 0 2px 3px rgba(255,255,255,.4)!important}
+.b3t::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:b3sh 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes b3sh{0%{left:-60%}55%,100%{left:130%}}@keyframes b3gl{50%{filter:brightness(1.12) saturate(1.15)}}@keyframes b3bg{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.b3.b3t .b3ic{width:68px;height:68px}.b3.b3t .b3ic svg{width:46px;height:46px}
+.b3t .b3tx{display:block;font-size:16pt;font-weight:800;letter-spacing:0;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.b3t .b3ck{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fff;color:#6D28D9;font-size:14px;font-weight:800;text-shadow:none;box-shadow:0 2px 0 rgba(0,0,0,.2);animation:clkp 1.4s ease-in-out infinite}
+.b3t .b3ck i{font-style:normal;font-size:20px;display:inline-block;animation:clku .9s ease-in-out infinite}
+@keyframes clku{0%,100%{transform:translateY(4px)}50%{transform:translateY(-3px)}}@keyframes clkp{50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.b3t,.b3t::before,.b3ck,.b3ck i{animation:none!important}}
+.tia{margin-top:16px;padding:14px;border-radius:18px;background:linear-gradient(160deg,#FFFBEB,#FDF2F8 60%,#F5F3FF);border:1px solid #FDE68A}.tiah{font-weight:800;font-size:15px;color:#9D174D}.tiat{margin:4px 0 10px;font-size:12.5px;color:#57534e}
+.tia ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tia li{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px;box-shadow:0 2px 0 rgba(0,0,0,.06),0 6px 14px rgba(0,0,0,.05)}
+.tia li i{font-style:normal;flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(145deg,#ECFDF5,#FEF3C7)}
+.tia li b{display:block;font-size:13.5px;color:#065F46}.tia li span{display:block;font-size:12px;color:#57534e;line-height:1.45;margin-top:1px}
+.tilk{cursor:pointer;position:relative;padding-right:28px!important;transition:transform .08s,box-shadow .08s}.tilk::after{content:"›";position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:800;color:#DB2777}.tilk:active{transform:translateY(2px)}.tilk:focus-visible{outline:3px solid #F9A8D4}
+.tia li.more{background:transparent;box-shadow:none;border:1.5px dashed #F9A8D4}
+/* navigasi bawah 3D */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;background:linear-gradient(180deg,#E7F1EC 0%,#CFE3D9 100%);border-top:1px solid #A7C8B8;box-shadow:0 -6px 16px rgba(6,78,59,.18),inset 0 1px 0 rgba(255,255,255,.8);padding:10px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+nav.bottom .in{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;max-width:560px}
+nav.bottom button{font:inherit;border:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;border-radius:14px;font-size:11px;font-weight:600;cursor:pointer;min-height:54px;padding:8px 2px;text-align:center;line-height:1.2;position:relative;color:#065F46;background:linear-gradient(180deg,#FFFFFF 0%,#EAF3EE 100%);box-shadow:0 4px 0 #8DB8A4,0 7px 10px rgba(6,78,59,.22),inset 0 1px 1px #fff;transition:transform .08s,box-shadow .08s;margin-bottom:4px}
+nav.bottom button svg{width:23px;height:23px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(6,78,59,.3))}
+nav.bottom button:nth-child(1) svg{stroke:#0D9488}nav.bottom button:nth-child(2) svg{stroke:#EA580C}nav.bottom button:nth-child(3) svg{stroke:#4338CA}nav.bottom button:nth-child(4) svg{stroke:#16A34A}
+nav.bottom button:active{transform:translateY(3px);box-shadow:0 1px 0 #8DB8A4,0 2px 4px rgba(6,78,59,.2),inset 0 1px 1px #fff}
+nav.bottom button.on{color:#fff;background:linear-gradient(180deg,#34D399 0%,#047857 100%);box-shadow:0 1px 0 #064E3B,0 2px 6px rgba(6,78,59,.35),inset 0 3px 6px rgba(0,0,0,.28);transform:translateY(3px);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+nav.bottom button.on svg{stroke:#fff!important}
+/* ===== KHUSUS APLIKASI: prefix dpp- ===== */
+.dpp-top{position:fixed;right:max(14px,calc(50% - 280px + 14px));bottom:112px;width:44px;height:44px;border-radius:50%;border:0;background:var(--green);box-shadow:0 4px 14px rgba(6,95,70,.4);display:grid;place-items:center;cursor:pointer;z-index:40;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.dpp-top.show{opacity:1;pointer-events:auto;transform:none}.dpp-top svg{width:24px;height:24px}
+.dpp-prog{display:grid;gap:10px;margin:0 0 12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.dpp-pr{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700}
+.dpp-pr .l{width:78px;flex:none;color:var(--text)}.dpp-pr .bar{flex:1;height:9px}.dpp-pr .v{width:64px;flex:none;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.dpp-pr.now .l{color:var(--green)}.dpp-pr.pet .bar i{background:linear-gradient(90deg,#6366F1,#A78BFA)}
+.dpp-intro{background:linear-gradient(160deg,#FFFBEB,#FFF7ED);border:1px solid #FDE68A}
+.dpp-intro h2{color:#92400E;display:flex;align-items:center;gap:8px}
+.dpp-intro blockquote{margin:0;font-size:13.5px;line-height:1.7;color:#44403c;font-style:italic;border-left:4px solid var(--gold);padding-left:12px}
+.dpp-intro cite{display:block;margin-top:8px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold)}
+.dpp-src{font-size:12px;color:var(--muted);line-height:1.6}
+.dpp-src b{color:var(--green)}
+/* daftar (blog index) */
+.dpp-lh{margin-bottom:12px}
+.dpp-lh h2{font-size:19px;margin:0 0 2px;color:var(--green);font-weight:800}
+.dpp-lh p{margin:0;font-size:12.5px;color:var(--muted)}
+.dpp-fl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.dpp-sum{font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:12px;padding:8px 12px;margin:0 0 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dpp-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;cursor:pointer;box-shadow:0 1px 2px rgba(6,95,70,.04),0 6px 14px rgba(6,95,70,.05);transition:transform .08s}
+.dpp-row:active{transform:scale(.99)}.dpp-row:focus-visible{outline:3px solid #A7F3D0}
+.dpp-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(145deg,#34D399,#065F46);box-shadow:0 3px 0 #064E3B}
+.dpp-row.done .dpp-no{background:linear-gradient(145deg,#FBBF24,#B45309);box-shadow:0 3px 0 #78350F}
+.dpp-rt{flex:1;min-width:0;display:block}
+.dpp-rt b{display:block;font-size:14.5px;line-height:1.3;color:var(--text)}
+.dpp-pv{display:block;direction:rtl;text-align:right;font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;font-size:17px;line-height:1.9;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.dpp-rt small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.dpp-rt small em{font-style:normal;font-weight:800}.dpp-rt small em.tb{color:#047857}.dpp-rt small em.wr{color:#B45309}
+.dpp-fv{flex:none;font-size:15px}
+.dpp-ck{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid #A7C4B8;display:grid;place-items:center;color:transparent;font-weight:800;font-size:16px;background:#fff;transition:.2s;cursor:pointer}
+.dpp-row.done .dpp-ck{background:linear-gradient(135deg,#10B981,var(--green));border-color:var(--green);color:#fff;box-shadow:0 3px 8px rgba(6,95,70,.3)}
+/* artikel (blog post) */
+.dpp-bk{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:13px;color:var(--green);background:var(--green-soft);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;margin:0 0 12px}
+.dpp-kick{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+.dpp-ttl{font-size:25px;line-height:1.2;font-weight:800;color:var(--green);margin:4px 0 4px;letter-spacing:-.3px}
+.dpp-subt{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px}
+.dpp-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.dpp-mc{font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--green-soft);color:var(--green)}
+.dpp-mc.g{background:var(--gold-soft);color:var(--gold)}.dpp-mc.b{background:#E0F2FE;color:#075985}.dpp-mc.w{background:#FEF3C7;color:#92400E}.dpp-mc.p{background:#EDE9FE;color:#5B21B6}
+.dpp-lafaz{margin:0 0 14px;border-radius:18px;padding:14px 16px 12px;background:linear-gradient(160deg,#F1FAF5 0%,#FFF8EC 100%);border:1px solid #E7DEC6;border-right:5px solid var(--gold);box-shadow:0 4px 12px rgba(180,83,9,.08)}
+.dpp-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.dpp-lt span{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold)}
+.dpp-fsz{display:flex;gap:6px}.dpp-fsz button{font:inherit;font-weight:800;font-size:12px;border:1.5px solid #EBD9B8;background:#fff;color:var(--gold);border-radius:9px;min-width:36px;height:30px;cursor:pointer}
+.dpp-ar{direction:rtl;text-align:right;font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;font-size:var(--dpp-fs);line-height:2.3;color:var(--green);font-weight:700;word-spacing:2px}
+.dpp-al{margin:0 0 6px}
+.dpp-cap{direction:ltr;text-align:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:11.5px;line-height:1.4;font-weight:800;color:var(--gold);letter-spacing:.4px;margin:10px 0 2px;text-transform:uppercase}
+.dpp-orn{text-align:center;color:var(--gold);font-size:13px;letter-spacing:6px;margin:2px 0 0;opacity:.8}
+.dpp-sec{margin-bottom:14px}
+.dpp-sec h2{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--green);margin:0 0 8px}
+.dpp-tr{font-size:15px;line-height:1.75;color:#374151;margin:0}
+.dpp-fad{border-radius:16px;padding:12px 14px;background:var(--gold-soft);border-left:5px solid var(--gold);font-size:14px;line-height:1.7;color:#44403c}
+.dpp-fad .t{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.dpp-st{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.55;margin-top:10px}
+.dpp-st i{font-style:normal;font-size:16px;flex:none}
+.dpp-st.ok{background:#ECFDF5;color:#065F46;border:1px solid #BBF7D0}.dpp-st.kh{background:#FFFBEB;color:#92400E;border:1px solid #FCD34D}
+.dpp-rj{font-size:13px;line-height:1.65;color:#374151}
+.dpp-warn{background:#FFFBEB;border:1px solid #FDE68A}
+.dpp-warn ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.6;color:#78350F}.dpp-warn li{margin-bottom:4px}
+.dpp-cnt{text-align:center}
+.dpp-big{position:relative;width:152px;height:152px;border-radius:50%;border:0;cursor:pointer;margin:2px auto 10px;display:block;background:radial-gradient(circle at 35% 28%,#fff 0%,#F0FDF4 60%,#D1FAE5 100%);box-shadow:0 8px 0 #8DB8A4,0 14px 22px rgba(6,78,59,.25),inset 0 2px 4px #fff;transition:transform .08s,box-shadow .08s;font:inherit;color:var(--green)}
+.dpp-big:active{transform:translateY(6px);box-shadow:0 2px 0 #8DB8A4,0 4px 8px rgba(6,78,59,.25),inset 0 2px 4px #fff}
+.dpp-big svg{position:absolute;inset:6px;width:140px;height:140px;transform:rotate(-90deg)}
+.dpp-big .c{position:absolute;inset:0;display:grid;place-items:center;align-content:center;line-height:1.1}
+.dpp-big .c b{font-size:38px;font-weight:800;font-variant-numeric:tabular-nums}.dpp-big .c small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.dpp-big.full{background:radial-gradient(circle at 35% 28%,#FDE68A 0%,#FBBF24 60%,#D97706 100%);color:#422006;box-shadow:0 8px 0 #92400E,0 14px 22px rgba(180,83,9,.3),inset 0 2px 4px rgba(255,255,255,.7)}
+.dpp-big.full .c small{color:#78350F}
+.dpp-ca{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.dpp-ca button{font:inherit;font-weight:800;font-size:12.5px;border:1.5px solid #CFE3DA;background:#fff;color:var(--green);border-radius:10px;padding:7px 14px;min-height:38px;cursor:pointer}
+.dpp-ca button.pl{background:var(--green);border-color:var(--green);color:#fff}
+.dpp-one{display:flex;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;border:0;background:none;padding:0;cursor:pointer;color:var(--text)}
+.dpp-one .cb{width:44px;height:44px;border-radius:50%;border:3px solid #A7C4B8;display:grid;place-items:center;flex:none;color:transparent;font-weight:800;font-size:22px;background:#fff;transition:.2s}
+.dpp-one.done .cb{background:linear-gradient(135deg,#10B981,var(--green));border-color:var(--green);color:#fff;box-shadow:0 3px 8px rgba(6,95,70,.3)}
+.dpp-one b{display:block;font-size:14.5px}.dpp-one small{color:var(--muted);font-weight:600;font-size:12px}
+.dpp-tdb{border:1px solid #C7E5D8;background:linear-gradient(160deg,#fff 0%,#F4FBF8 100%)}
+.dpp-tdb>h2{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--green);display:flex;gap:8px;align-items:center}
+.dpp-tdb .jd{font-size:19px;font-weight:800;color:var(--green);line-height:1.25;margin:0 0 8px}
+.dpp-body{font-size:15px;line-height:1.8;color:#1F2937}
+.dpp-body p{margin:0 0 12px}.dpp-body h3,.dpp-body h4{color:var(--green);margin:16px 0 6px;font-size:15.5px;line-height:1.3}
+.dpp-body ul,.dpp-body ol{margin:0 0 12px;padding-left:20px}.dpp-body li{margin-bottom:5px}
+.dpp-body blockquote,.dpp-body .dpp-q{margin:12px 0;padding:10px 14px;background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:12px;font-size:14px}
+.dpp-body .dpp-q .dpp-ar{font-size:1.45rem;line-height:2.1}.dpp-body .dpp-q cite{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold);margin-top:4px}
+.dpp-body .dpp-ar{direction:rtl;text-align:right}
+.dpp-rjk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+.dpp-soon{text-align:center;border:1.5px dashed #A7C4B8;background:#F7FBF9}
+.dpp-soon .ic{font-size:34px;line-height:1}.dpp-soon b{display:block;color:var(--green);margin:6px 0 2px;font-size:15px}.dpp-soon p{margin:0;font-size:12.5px;color:var(--muted)}
+.dpp-act{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.dpp-act button{font:inherit;font-weight:800;font-size:12px;border:1.5px solid #CFE3DA;background:#fff;color:var(--green);border-radius:12px;padding:9px 4px;min-height:44px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.dpp-act button span{font-size:17px}.dpp-act button.on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.dpp-pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+.dpp-pn button{font:inherit;font-weight:700;font-size:12.5px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--text);min-height:58px;line-height:1.3}
+.dpp-pn button small{display:block;color:var(--muted);font-weight:700;font-size:11px;margin-bottom:2px}.dpp-pn button:last-child{text-align:right}.dpp-pn button[disabled]{opacity:.35}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><h1>Dzikir Pagi &amp; Petang</h1><small id="dpp-hd" title="Ketuk untuk koreksi tanggal Hijriyah">…</small></div>
+  <span class="badge" id="dpp-wkb">…</span>
+</header>
+
+<!-- ===== BERANDA ===== -->
+<section class="view on" id="dpp-v-home">
+  <div class="hm-g">
+    <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="34"/><path d="M60 10v100M10 60h100M25 25l70 70M95 25L25 95"/></svg>
+    <div class="in">
+      <div class="hm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M4.9 6.4l1.4 1.4M19.1 6.4l-1.4 1.4M2 16h20M6 16a6 6 0 0112 0M3 20h18"/></svg></div>
+      <div><h2 id="dpp-gr">Assalamu’alaikum</h2><div class="sub">Dzikir Pagi &amp; Petang plus Tadabbur</div></div>
+      <div class="hm-dt" id="dpp-dt" title="Ketuk untuk koreksi tanggal Hijriyah"></div>
+    </div>
+    <div class="hm-msg" id="dpp-msg"></div>
+  </div>
+
+  <div class="dpp-prog" id="dpp-prog"></div>
+
+  <div class="hsec hs-a">
+    <div class="hst"><span>📖</span>Daftar bacaan</div>
+    <div class="t3g">
+      <button class="t3 c-amber" data-dpp-go="list" data-w="pagi"><span class="t3i">🌅</span><b>Dzikir Pagi</b><small id="dpp-n-pagi"></small></button>
+      <button class="t3 c-blue" data-dpp-go="list" data-w="petang"><span class="t3i">🌇</span><b>Dzikir Petang</b><small id="dpp-n-petang"></small></button>
+      <button class="t3 c-teal" data-dpp-go="list" data-w="semua" data-f="tdb"><span class="t3i">💡</span><b>Tadabbur</b><small id="dpp-n-tdb"></small></button>
+      <button class="t3 c-rose" data-dpp-go="list" data-w="semua" data-f="fav"><span class="t3i">🔖</span><b>Tersimpan</b><small id="dpp-n-fav"></small></button>
+    </div>
+  </div>
+
+  <div class="card dpp-intro">
+    <h2>🕌 Keutamaan duduk berdzikir</h2>
+    <blockquote id="dpp-intro-tr"></blockquote>
+    <cite id="dpp-intro-rj"></cite>
+  </div>
+
+  <div class="hsec hs-b">
+    <div class="hst"><span>🌙</span>Teman IBADAH ANDA</div>
+    <a class="b3 b3t btn" id="dpp-tiGo" href="#" data-dpp-portal="1">
+      <span class="b3ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>
+      <span class="b3tx">Buka Portal Teman IBADAH ANDA</span>
+      <span class="b3ck"><i>👆</i> Ketuk di sini</span>
+    </a>
+    <div class="tia">
+      <div class="tiah">✨ Aplikasi ibadah lainnya</div>
+      <div class="tiat">Ketuk aplikasi untuk membukanya.</div>
+      <ul id="dpp-tia"></ul>
+    </div>
+  </div>
+
+  <div class="card dpp-src"><b>Sumber:</b> Kumpulan Doa dalam Al-Qur’an &amp; Hadits (Hisnul Muslim), Said bin Ali Al-Qahthani, terj. Mahrus Ali, bab “Dzikir Pagi dan Petang”, no. 75–98. Ayat dan hadits yang derajatnya diperselisihkan diberi tanda <b>perlu diverifikasi</b>. Disarankan memeriksakan isi kepada ustadz.</div>
+  <div class="appfoot">Dzikir Pagi &amp; Petang plus Tadabbur by @ANZ Family</div>
+</section>
+
+<!-- ===== DAFTAR (INDEKS BLOG) ===== -->
+<section class="view" id="dpp-v-list">
+  <button class="dpp-bk" data-dpp-go="home">← Beranda</button>
+  <div class="dpp-lh"><h2 id="dpp-lh-t">Dzikir Pagi</h2><p id="dpp-lh-s"></p></div>
+  <div class="seg" style="--n:3" id="dpp-seg">
+    <button data-w="pagi">🌅 Pagi</button><button data-w="petang">🌇 Petang</button><button data-w="semua">Semua</button>
+  </div>
+  <input type="search" id="dpp-q" placeholder="Cari judul, makna atau nomor…" aria-label="Cari dzikir" style="margin-bottom:10px">
+  <div class="dpp-fl"><button class="chip" data-f="tdb">💡 Ada tadabbur</button><button class="chip" data-f="fav">🔖 Tersimpan</button><button class="chip" data-f="blm">⏳ Belum dibaca</button></div>
+  <div class="dpp-sum" id="dpp-sum"></div>
+  <div id="dpp-rows"></div>
+  <button class="btn homebtn" data-dpp-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Kembali ke Beranda</button>
+</section>
+
+<!-- ===== BACA (ARTIKEL) ===== -->
+<section class="view" id="dpp-v-read">
+  <button class="dpp-bk" id="dpp-back">← Daftar</button>
+  <article id="dpp-art"></article>
+  <button class="btn homebtn" data-dpp-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Kembali ke Beranda</button>
+</section>
+</div>
+
+<button class="dpp-top" id="dpp-topbtn" aria-label="Ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<nav class="bottom" aria-label="Navigasi"><div class="in">
+  <button data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Beranda</button>
+  <button data-nav="pagi"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="4"/><path d="M12 3v3M4.2 8.2l2 2M19.8 8.2l-2 2M2 20h20"/></svg>Pagi</button>
+  <button data-nav="petang"><svg viewBox="0 0 24 24"><path d="M21 13.5A8.5 8.5 0 1110.5 3a6.5 6.5 0 0010.5 10.5z"/></svg>Petang</button>
+  <button data-nav="semua"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Semua</button>
+</div></nav>
+
+<div class="sheet" id="dpp-sheet" hidden><div class="sh" role="dialog" aria-modal="true">
+  <h2>Koreksi tanggal Hijriyah</h2>
+  <p class="note" style="margin:0 0 12px">Awal bulan Hijriyah dapat berbeda sehari. Atur selisih agar sesuai dengan penetapan di tempat Anda.</p>
+  <div class="hadj"><button class="btn sm ghost" id="dpp-hm">−1</button><div class="hv" id="dpp-hv"></div><button class="btn sm ghost" id="dpp-hp">+1</button></div>
+  <div class="acts" style="margin-top:14px"><button class="btn" id="dpp-hx">Selesai</button></div>
+</div></div>
+<div class="toast" id="dpp-toast" role="status" aria-live="polite"></div>
+
+<script id="dpp-data">
+/* =====================================================================
+   DATA DZIKIR PAGI & PETANG
+   Sumber: Hisnul Muslim (Said bin Ali Al-Qahthani), terjemah Mahrus Ali, no. 75-98, hlm. 56-68
+   Field: n=nomor, t=judul, sub=jenis, w=waktu ('both'|'pagi'|'petang'), c=target hitungan, cx=teks jumlah (opsional),
+          ar=lafaz pagi/umum, arP=lafaz petang (bila berbeda), tr=terjemah, trP=terjemah petang,
+          fad=keutamaan, rj=rujukan, st='ok'|'kh', stx=keterangan derajat, cat=[catatan verifikasi]
+   Baris Arab yang diawali ## ditampilkan sebagai keterangan kecil (bukan lafaz).
+   ===================================================================== */
+window.DPP_INTRO={
+  tr:`“Sungguh aku duduk bersama suatu kaum yang berdzikir kepada Allah dari shalat Shubuh hingga terbit matahari, lebih aku sukai daripada memerdekakan empat orang keturunan Ismail. Dan sungguh aku duduk bersama suatu kaum yang berdzikir kepada Allah dari shalat Ashar hingga terbenam matahari, lebih aku sukai daripada memerdekakan empat (orang budak).”`,
+  rj:`Dari Anas radhiyallahu ‘anhu (marfu’). HR. Abu Dawud no. 3667, dihasankan oleh Al-Albani, Shahih Abu Dawud 2/698.`
+};
+window.DPP_DZIKIR=[
+{n:75,t:`Ayat Kursi`,sub:`Ayat Al-Qur’an · QS. Al-Baqarah: 255`,w:'both',c:1,
+ ar:`أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ
+اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ`,
+ tr:`Allah, tidak ada Tuhan (yang berhak disembah) melainkan Dia Yang hidup kekal, lagi terus menerus mengurus (makhluk-Nya). Tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa’at di sisi Allah tanpa seizin-Nya. Allah mengetahui apa-apa yang ada di hadapan mereka dan di belakang mereka. Dan mereka tidak mengetahui apa-apa dari ilmu Allah, melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dan Allah tidak merasa berat memelihara keduanya. Dan Allah Maha Tinggi lagi Maha Besar.`,
+ fad:`“Siapa yang membacanya sehabis shalat, tidak ada yang menghalanginya masuk surga kecuali kematian.”`,
+ rj:`QS. Al-Baqarah: 255. Keutamaan: HR. An-Nasa’i dalam ‘Amalul Yaum wal Lailah no. 100 dan Ibnu Sunni no. 121; dishahihkan Al-Albani dalam Shahih Al-Jami’ 5/339 dan Silsilah Hadits Shahih 2/697 no. 972.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,
+ cat:[`Menurut catatan kaki PDF, keutamaan di atas berkaitan dengan membaca Ayat Kursi sehabis shalat, bukan khusus dzikir pagi/petang. PDF tidak mencantumkan keutamaan khusus pagi/petang untuk Ayat Kursi. Perlu diverifikasi bila ingin menambahkannya.`]},
+
+{n:76,t:`Al-Ikhlas, Al-Falaq & An-Nas`,sub:`Surah Al-Qur’an · QS. 112, 113, 114`,w:'both',c:3,
+ ar:`##Surah Al-Ikhlas
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾
+##Surah Al-Falaq
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾
+##Surah An-Nas
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾`,
+ tr:`Tiga surah ini dibaca masing-masing tiga kali, pagi dan petang. Terjemah ayat per ayat: lihat Al-Qur’an dan Terjemahnya (Kemenag RI).`,
+ fad:`“Siapa yang membacanya (surah Al-Ikhlas, Al-Falaq dan An-Nas) tiga kali setiap pagi dan petang, maka dicukupkan baginya dari segala sesuatu.”`,
+ rj:`HR. Abu Dawud 4/322 dan At-Tirmidzi 5/567. Lihat Shahih At-Tirmidzi 3/182.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,cat:[]},
+
+{n:77,t:`Ashbahna wa ashbahal mulku lillah`,sub:`Doa pagi & petang`,w:'both',c:1,
+ ar:`أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ، وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ`,
+ arP:`أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ، وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ`,
+ tr:`“Kami telah memasuki waktu pagi, kerajaan milik Allah, segala puji bagi Allah. Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya pujian. Dia-lah yang Maha Kuasa atas segala sesuatu. Ya Tuhanku, aku mohon kepada-Mu kebaikan hari ini dan kebaikan sesudahnya. Aku berlindung kepada-Mu dari kejahatan hari ini dan kejahatan sesudahnya. Wahai Tuhanku, aku berlindung kepada-Mu dari kemalasan dan kejelekan di hari tua. Wahai Tuhanku, aku berlindung kepada-Mu dari siksaan di neraka dan siksaan di kubur.”`,
+ trP:`“Kami telah memasuki waktu sore, kerajaan milik Allah, segala puji bagi Allah. Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya pujian. Dia-lah yang Maha Kuasa atas segala sesuatu. Ya Tuhanku, aku mohon kepada-Mu kebaikan malam ini dan kebaikan sesudahnya. Aku berlindung kepada-Mu dari kejahatan malam ini dan kejahatan sesudahnya. Wahai Tuhanku, aku berlindung kepada-Mu dari kemalasan dan kejelekan di hari tua. Wahai Tuhanku, aku berlindung kepada-Mu dari siksaan di neraka dan siksaan di kubur.”`,
+ fad:``,rj:`HR. Muslim 4/2088. Petang: kata أَصْبَحْنَا diganti أَمْسَيْنَا, dan الْيَوْمِ diganti اللَّيْلَةِ.`,
+ st:'ok',stx:`Hadits riwayat Muslim.`,cat:[]},
+
+{n:78,t:`Allahumma bika ashbahna`,sub:`Doa pagi & petang`,w:'both',c:1,
+ ar:`اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ`,
+ arP:`اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ`,
+ tr:`“Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu pagi, dan dengan rahmat dan pertolongan-Mu kami memasuki waktu sore. Dengan rahmat dan pertolongan-Mu kami hidup dan dengan kehendak-Mu kami mati. Dan kepada-Mu kebangkitan (bagi semua makhluk).”`,
+ trP:`“Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu sore, dan dengan rahmat dan pertolongan-Mu kami memasuki waktu pagi. Dengan rahmat dan pertolongan-Mu kami hidup dan dengan kehendak-Mu kami mati. Dan kepada-Mu tempat kembali.”`,
+ fad:``,rj:`HR. At-Tirmidzi 5/466. Lihat Shahih At-Tirmidzi 3/142.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,
+ cat:[`Terjemah lafaz petang (“kepada-Mu tempat kembali”) tidak tertulis di PDF; disusun mengikuti arti lafaz Arabnya.`]},
+
+{n:79,t:`Sayyidul Istighfar`,sub:`Istighfar`,w:'both',c:1,
+ ar:`اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ`,
+ tr:`“Ya Allah, Engkau adalah Tuhanku, tiada Tuhan yang berhak disembah kecuali Engkau, Engkaulah yang menciptakan aku. Aku adalah hamba-Mu. Aku akan setia pada perjanjianku dengan-Mu semampuku. Aku berlindung kepada-Mu dari kejelekan yang aku perbuat. Aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku, oleh karena itu, ampunilah dosaku. Sesungguhnya tiada yang dapat mengampuni dosa kecuali Engkau.”`,
+ fad:`“Siapa yang membacanya dengan yakin pada sore hari, kemudian dia meninggal, maka dia akan masuk surga, demikian juga jika (dibaca) pada pagi hari.”`,
+ rj:`HR. Al-Bukhari 7/150.`,
+ st:'ok',stx:`Hadits riwayat Al-Bukhari.`,cat:[]},
+
+{n:80,t:`Allahumma inni ashbahtu usyhiduka`,sub:`Persaksian tauhid`,w:'both',c:4,
+ ar:`اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ`,
+ arP:`اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ`,
+ tr:`“Ya Allah, sesungguhnya aku di waktu pagi bersaksi kepada-Mu, (juga kepada) malaikat yang memikul ‘Arasy-Mu, malaikat-malaikat dan seluruh makhluk-Mu, sesungguhnya Engkau adalah Allah, tiada Tuhan yang berhak disembah kecuali Engkau Yang Maha Esa, tiada sekutu bagi-Mu, dan sesungguhnya Muhammad adalah hamba dan utusan-Mu.”`,
+ trP:`“Ya Allah, sesungguhnya aku di waktu sore bersaksi kepada-Mu, (juga kepada) malaikat yang memikul ‘Arasy-Mu, malaikat-malaikat dan seluruh makhluk-Mu, sesungguhnya Engkau adalah Allah, tiada Tuhan yang berhak disembah kecuali Engkau Yang Maha Esa, tiada sekutu bagi-Mu, dan sesungguhnya Muhammad adalah hamba dan utusan-Mu.”`,
+ fad:`“Siapa yang membacanya setiap pagi dan petang sebanyak empat kali, Allah bebaskan dirinya dari api neraka.”`,
+ rj:`HR. Abu Dawud 4/317; Al-Bukhari dalam Al-Adabul Mufrad no. 1201; An-Nasa’i dalam ‘Amalul Yaum wal Lailah no. 9; Ibnu Sunni no. 70. Dibaca empat kali pagi dan petang; sore: إِنِّي أَمْسَيْتُ.`,
+ st:'kh',stx:`PDF mencantumkan penilaian hasan oleh Syaikh Ibnu Baz (Tuhfatul Akhyar hlm. 23). Namun Al-Albani menilainya dha’if (Dha’if Abi Dawud 5069), dan Syu’aib Al-Arna’uth menyatakan sanadnya lemah tetapi ada jalur penguat; Ibnu Hajar menghasankan. Derajatnya diperselisihkan, perlu diverifikasi sebelum keutamaan “dibebaskan dari neraka” disebarkan.`,
+ cat:[`Keutamaan “dibebaskan dari api neraka” berasal dari hadits yang diperselisihkan derajatnya (lihat keterangan derajat di atas).`]},
+
+{n:81,t:`Allahumma ma ashbaha bi min ni’matin`,sub:`Doa syukur`,w:'both',c:1,
+ ar:`اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ`,
+ arP:`اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ`,
+ tr:`“Ya Allah, nikmat yang kuterima atau diterima oleh seseorang di antara makhluk-Mu di pagi ini adalah dari-Mu. Maha Esa Engkau, tiada sekutu bagi-Mu. Bagi-Mu segala puji dan kepada-Mu panjatan syukur (dari seluruh makhluk-Mu).”`,
+ trP:`“Ya Allah, nikmat yang kuterima atau diterima oleh seseorang di antara makhluk-Mu di sore ini adalah dari-Mu. Maha Esa Engkau, tiada sekutu bagi-Mu. Bagi-Mu segala puji dan kepada-Mu panjatan syukur (dari seluruh makhluk-Mu).”`,
+ fad:`“Barang siapa yang membacanya di pagi hari, maka sungguh ia telah bersyukur pada hari itu. Barang siapa yang membacanya di sore hari, maka ia sungguh telah bersyukur pada malam itu.”`,
+ rj:`HR. Abu Dawud 4/318; An-Nasa’i dalam ‘Amalul Yaum wal Lailah no. 7; Ibnu Sunni no. 41; Ibnu Hibban dalam Al-Mawarid no. 2361.`,
+ st:'kh',stx:`PDF mencantumkan penilaian hasan oleh Syaikh Ibnu Baz (Tuhfatul Akhyar hlm. 24). Namun Al-Albani menilainya dha’if (Dha’if Abi Dawud 5073) dan Syu’aib Al-Arna’uth menyatakan sanadnya lemah karena keadaan perawi Abdullah bin ‘Anbasah tidak dikenal. Derajatnya diperselisihkan, perlu diverifikasi.`,
+ cat:[`Keutamaan “telah bersyukur pada hari/malam itu” berasal dari hadits yang diperselisihkan derajatnya.`,`Terjemah petang disusun dengan mengganti “pagi” menjadi “sore”, mengikuti lafaz Arabnya.`]},
+
+{n:82,t:`Allahumma ‘afini fi badani`,sub:`Doa kesehatan & perlindungan`,w:'both',c:3,
+ ar:`اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ`,
+ tr:`“Ya Allah, selamatkan tubuhku (dari penyakit dan yang tidak aku inginkan). Ya Allah, selamatkan pendengaranku (dari penyakit dan maksiat atau sesuatu yang tidak aku inginkan). Ya Allah, selamatkan penglihatanku, tiada Tuhan (yang berhak disembah) kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tiada Tuhan (yang berhak disembah) kecuali Engkau.”`,
+ fad:``,rj:`Dibaca tiga kali di waktu pagi dan petang. HR. Abu Dawud 4/324; Ahmad 5/42; An-Nasa’i dalam ‘Amalul Yaum wal Lailah no. 22; Ibnu Sunni no. 69; Al-Bukhari dalam Adabul Mufrad.`,
+ st:'ok',stx:`Sanadnya dihasankan Syaikh Ibnu Baz (Tuhfatul Akhyar hlm. 26), menurut catatan kaki PDF.`,cat:[]},
+
+{n:83,t:`Hasbiyallahu la ilaha illa huwa`,sub:`Doa tawakal`,w:'both',c:1,
+ ar:`حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ`,
+ tr:`“Cukup bagiku Allah (sebagai pelindung), tiada Tuhan (yang berhak disembah) kecuali Dia. Kepada-Nya aku bertawakkal dan Dia adalah Tuhan ‘Arasy yang Agung.”`,
+ fad:``,rj:`HR. Ibnu Sunni dalam ‘Amalul Yaum wal Lailah no. 72 hlm. 37; Abu Dawud 4/321.`,
+ st:'ok',stx:`Menurut catatan kaki PDF, sanad haditsnya baik.`,
+ cat:[`PDF tidak mencantumkan jumlah bacaan. Dalam sebagian rujukan Hisnul Muslim, dzikir ini dibaca 7 kali pagi dan petang. Perlu diverifikasi sebelum menetapkan jumlah.`]},
+
+{n:84,t:`Allahumma inni as-alukal ‘afwa wal ‘afiyah`,sub:`Doa afiyah & perlindungan`,w:'both',c:1,
+ ar:`اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي، وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي`,
+ tr:`“Ya Allah, sesungguhnya aku mohon kepada-Mu ampunan dan keselamatan di dunia dan akhirat. Ya Allah, sesungguhnya aku mohon kepada-Mu ampunan dan keselamatan: dalam agamaku, (kehidupan) duniaku, keluargaku, hartaku. Ya Allah, tutuplah auratku (aib dan sesuatu yang tidak layak dilihat orang lain) dan berilah ketentraman di hatiku. Ya Allah, peliharalah aku dari arah depan, belakang, kanan, kiri dan atasku. Aku berlindung dengan kebesaran-Mu, agar aku tidak mendapat bahaya dari bawahku.”`,
+ fad:``,rj:`HR. Abu Dawud dan Ibnu Majah. Lihat Shahih Ibnu Majah 2/332.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,cat:[]},
+
+{n:85,t:`Allahumma ‘alimal ghaibi wasy-syahadah`,sub:`Doa perlindungan dari keburukan diri & setan`,w:'both',c:1,
+ ar:`اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ`,
+ tr:`“Ya Allah, Yang Maha Mengetahui yang ghaib dan yang nyata. Wahai Tuhan Pencipta langit dan bumi, Tuhan segala sesuatu yang merajainya. Aku bersaksi bahwa tiada tuhan yang berhak disembah kecuali Engkau. Aku berlindung kepada-Mu dari kejahatan diriku, setan dan bala tentaranya, atau aku menjalankan kejelekan terhadap diriku atau mendorong orang Islam padanya.”`,
+ fad:``,rj:`HR. At-Tirmidzi dan Abu Dawud. Lihat Shahih At-Tirmidzi 3/142.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,cat:[]},
+
+{n:86,t:`Bismillahilladzi la yadhurru ma’asmihi`,sub:`Doa perlindungan`,w:'both',c:3,
+ ar:`بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ`,
+ tr:`“Dengan nama Allah yang bila disebut, segala sesuatu di bumi dan langit tidak akan berbahaya. Dialah Yang Maha Mendengar lagi Maha Mengetahui.”`,
+ fad:``,rj:`Dibaca tiga kali. HR. Abu Dawud dan At-Tirmidzi. Lihat Shahih Ibnu Majah 2/332.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,
+ cat:[`Terjemah di PDF hanya menulis “Dialah Yang Maha Mengetahui”; di sini dilengkapi “Maha Mendengar” sesuai lafaz Arab (As-Sami’ul ‘Alim).`]},
+
+{n:87,t:`Radhitu billahi rabba`,sub:`Ikrar ridha`,w:'both',c:3,
+ ar:`رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا`,
+ tr:`“Aku rela Allah sebagai Tuhan(ku), Islam sebagai agama(ku) dan Muhammad ﷺ sebagai nabi(ku).”`,
+ fad:`“Siapa yang membacanya tiga kali saat pagi dan tiga kali saat petang, maka Allah pasti akan meridhainya pada hari kiamat.”`,
+ rj:`Diucapkan tiga kali. HR. Ahmad 4/337; An-Nasa’i dalam ‘Amalul Yaum wal Lailah no. 4; Ibnu Sunni no. 68; Abu Dawud 4/418; At-Tirmidzi 5/465.`,
+ st:'kh',stx:`PDF mencantumkan penilaian hasan oleh Syaikh Ibnu Baz (Tuhfatul Akhyar). Namun Al-Albani melemahkan riwayat Tsauban (At-Tirmidzi 3386); sebagian ulama menguatkannya dengan jalur lain dari seorang pelayan Nabi ﷺ. Derajat keutamaan “diridhai pada hari kiamat” perlu diverifikasi.`,
+ cat:[`Di PDF tertulis “tiga kali saat pagi dan petang tiga kali”; di sini dirapikan menjadi tiga kali pagi dan tiga kali petang.`]},
+
+{n:88,t:`Ya Hayyu Ya Qayyum`,sub:`Doa memohon pertolongan`,w:'both',c:1,
+ ar:`يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ`,
+ tr:`“Wahai Yang Maha Hidup dan Maha Terjaga, dengan rahmat-Mu aku minta pertolongan, perbaikilah segala urusanku dan jangan Engkau limpahkan (semua urusan) terhadap diriku walau sekejap mata.”`,
+ fad:``,rj:`Riwayat Al-Hakim, dishahihkan dan disetujui Adz-Dzahabi 1/545. Lihat Shahih At-Targhib wat-Tarhib 1/273.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,
+ cat:[`PDF menerjemahkan Al-Qayyum sebagai “Maha Terjaga”, sedangkan pada Ayat Kursi diterjemahkan “terus menerus mengurus (makhluk-Nya)”. Terjemah dibiarkan seperti PDF; mohon ditinjau ustadz.`]},
+
+{n:89,t:`Ashbahna wa ashbahal mulku lillahi rabbil ‘alamin`,sub:`Doa memohon kebaikan hari ini`,w:'both',c:1,
+ ar:`أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ`,
+ arP:`أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا`,
+ tr:`“Kami di waktu pagi, sedang kerajaan milik Allah, Tuhan penguasa alam. Ya Allah, sesungguhnya aku mohon kepada-Mu agar memperoleh kebaikan, pembuka (rahmat) pertolongan, cahaya, berkah, dan petunjuk di hari ini. Aku berlindung kepada-Mu dari kejelekan apa yang ada di dalamnya dan kejahatan sesudahnya.”`,
+ trP:`“Kami di waktu sore, sedang kerajaan milik Allah, Tuhan penguasa alam. Ya Allah, sesungguhnya aku mohon kepada-Mu kebaikan malam ini: pembuka (rahmat), pertolongan, cahaya, berkah, dan petunjuknya. Aku berlindung kepada-Mu dari kejelekan apa yang ada di dalamnya dan kejahatan sesudahnya.”`,
+ fad:``,rj:`HR. Abu Dawud 4/322.`,
+ st:'kh',stx:`PDF mencantumkan penilaian hasan oleh Syu’aib dan Abdul Qadir Al-Arna’uth (Tahqiq Zadul Ma’ad 2/273). Namun Al-Albani menilainya dha’if (Dha’if Abi Dawud 5084). Derajatnya diperselisihkan, perlu diverifikasi.`,
+ cat:[`Lafaz dan terjemah petang tidak tertulis di PDF. Disusun mengikuti redaksi hadits Abu Dawud 5084 (“lalu jika sore, ucapkanlah yang semisal”) dengan mengganti kata hari menjadi malam. Perlu diverifikasi.`]},
+
+{n:90,t:`Ashbahna ‘ala fithratil Islam`,sub:`Ikrar fithrah Islam`,w:'both',c:1,
+ ar:`أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ`,
+ arP:`أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ`,
+ tr:`“Di waktu pagi kami memegang agama Islam, kalimat ikhlas, agama nabi kita, Muhammad ﷺ dan agama ayah kami, Ibrahim ‘alaihis salam, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.”`,
+ trP:`“Di waktu sore kami memegang agama Islam, kalimat ikhlas, agama nabi kita, Muhammad ﷺ dan agama ayah kami, Ibrahim ‘alaihis salam, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.”`,
+ fad:``,rj:`HR. Ahmad 3/406-407 dan 5/123. Lihat Shahihul Jami’ 4/290. Juga diriwayatkan dalam ‘Amalul Yaum wal Lailah no. 34.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,
+ cat:[`Lafaz dan terjemah petang tidak tertulis di PDF. Disusun dengan mengganti أَصْبَحْنَا menjadi أَمْسَيْنَا, mengikuti redaksi riwayat Ahmad. Perlu diverifikasi.`]},
+
+{n:91,t:`Subhanallahi wa bihamdihi (100x)`,sub:`Tasbih`,w:'both',c:100,
+ ar:`سُبْحَانَ اللَّهِ وَبِحَمْدِهِ`,
+ tr:`“Maha Suci Allah dan segala puji (bagi-Nya).”`,
+ fad:``,rj:`Dibaca seratus kali. HR. Ahmad 3/406-407; Ibnu Sunni dalam ‘Amalul Yaum wal Lailah no. 34. Lihat Shahih Al-Jami’ 4/209.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,cat:[]},
+
+{n:92,t:`La ilaha illallahu wahdahu (10x)`,sub:`Tahlil`,w:'both',c:10,cx:`10x (atau 1x saat malas)`,
+ ar:`لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ`,
+ tr:`“Tiada Tuhan (yang berhak disembah) selain Allah semata, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Kuasa atas segala sesuatu.”`,
+ fad:``,rj:`Dibaca sepuluh kali atau sekali saja saat malas. HR. An-Nasa’i dalam ‘Amalul Yaum wal Lailah no. 24. Lihat Shahih At-Targhib wat-Tarhib 1/272 dan Tuhfatul Akhyar hlm. 44.`,
+ st:'ok',stx:`Rujukan dan penilaian mengikuti catatan kaki PDF.`,
+ cat:[`Terjemah lafaz ini tidak tertulis di PDF; disusun mengikuti terjemah kalimat tauhid yang sama pada dzikir no. 93.`]},
+
+{n:93,t:`La ilaha illallahu wahdahu (100x)`,sub:`Tahlil · khusus pagi`,w:'pagi',c:100,
+ ar:`لَا إِلَهَ إِلَّا اللَّهُ، وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ`,
+ tr:`“Tiada Tuhan (yang berhak disembah) selain Allah semata, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Kuasa atas segala sesuatu.”`,
+ fad:`“Siapa yang membacanya seratus kali dalam sehari, maka dia bagaikan memerdekakan sepuluh budak, dicatat baginya seratus kebaikan, dihapus baginya seratus dosa, dan dia terpelihara dari setan hingga sore. Tidak ada seorang pun yang mendapatkan keutamaan seperti itu, kecuali seseorang yang mengamalkannya lebih banyak dari itu.”`,
+ rj:`Dibaca seratus kali setiap pagi. HR. Al-Bukhari 4/95 dan Muslim 4/2071.`,
+ st:'ok',stx:`Hadits riwayat Al-Bukhari dan Muslim.`,
+ cat:[`Terjemah lafaz tidak tertulis di PDF; disusun mengikuti terjemah kalimat tauhid pada PDF.`]},
+
+{n:94,t:`Subhanallahi wa bihamdihi ‘adada khalqih`,sub:`Tasbih · khusus pagi`,w:'pagi',c:3,
+ ar:`سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ`,
+ tr:`“Maha Suci Allah, aku memuji-Nya sebanyak makhluk-Nya, sejauh kerelaan-Nya, seberat timbangan ‘Arasy-Nya dan sebanyak tinta tulisan kalimat-Nya.”`,
+ fad:``,rj:`Dibaca tiga kali. HR. Muslim 4/2090.`,
+ st:'ok',stx:`Hadits riwayat Muslim.`,cat:[]},
+
+{n:95,t:`Allahumma inni as-aluka ‘ilman nafi’a`,sub:`Doa ilmu, rezeki & amal · khusus pagi`,w:'pagi',c:1,
+ ar:`اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا`,
+ tr:`“Ya Allah, sesungguhnya aku mohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik dan amal yang diterima.”`,
+ fad:``,rj:`Dibaca pagi hari. HR. Ibnu Sunni dalam ‘Amalul Yaum wal Lailah no. 54; Ibnu Majah no. 925. Sanadnya dihasankan Syu’aib dan Abdul Qadir Al-Arna’uth dalam Tahqiq Zadul Ma’ad 2/375.`,
+ st:'ok',stx:`Sanadnya dihasankan Syu’aib dan Abdul Qadir Al-Arna’uth, menurut catatan kaki PDF.`,cat:[]},
+
+{n:96,t:`Astaghfirullah wa atubu ilaih (100x)`,sub:`Istighfar`,w:'both',c:100,cx:`100x dalam sehari`,
+ ar:`أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ`,
+ tr:`“Aku memohon ampun kepada Allah dan bertaubat kepada-Nya.”`,
+ fad:``,rj:`Dibaca seratus kali dalam sehari. HR. Al-Bukhari dan Muslim 4/2075.`,
+ st:'ok',stx:`Hadits riwayat Al-Bukhari dan Muslim, menurut catatan kaki PDF.`,
+ cat:[`Terjemah lafaz tidak tertulis di PDF; disusun mengikuti arti lafaz Arabnya. Hitungan 100x adalah untuk satu hari, sehingga di aplikasi dicatat per sesi (pagi/petang) hanya sebagai penanda.`]},
+
+{n:97,t:`A’udzu bikalimatillahit tammati`,sub:`Ta’awudz · khusus petang`,w:'petang',c:3,
+ ar:`أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ`,
+ tr:`“Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan apa yang Dia ciptakan.”`,
+ fad:`“Siapa yang membacanya pada sore hari tiga kali, maka dia tidak akan tertimpa bahaya sengatan/bisa (hummah) pada malam itu.”`,
+ rj:`Dibaca tiga kali pada sore hari. HR. Ahmad 2/290; An-Nasa’i dalam ‘Amalul Yaum wal Lailah no. 590; Ibnu Sunni no. 68. Lihat Shahih At-Tirmidzi 3/187, Shahih Ibnu Majah 2/266 dan Tuhfatul Akhyar hlm. 45.`,
+ st:'ok',stx:`Hadits riwayat At-Tirmidzi no. 3604, berderajat hasan; juga dimuat dalam Shahih At-Targhib no. 652.`,
+ cat:[`Terjemah PDF menulis “tidak akan tertimpa demam”. Lafaz hadits (At-Tirmidzi 3604) berbunyi لَمْ يَضُرَّهُ حُمَةٌ تِلْكَ اللَّيْلَةَ; “hummah” berarti sengatan/bisa binatang berbisa, sehingga di sini diterjemahkan demikian. Mohon ditinjau ustadz.`]},
+
+{n:98,t:`Shalawat kepada Nabi ﷺ (10x)`,sub:`Shalawat`,w:'both',c:10,
+ ar:`اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ`,
+ tr:`“Ya Allah, (sampaikanlah) shalawat dan salam kepada Nabi kami Muhammad ﷺ.”`,
+ fad:`“Siapa yang bershalawat kepadaku saat pagi sepuluh kali dan sore sepuluh kali, maka dia akan mendapatkan syafa’atku pada hari kiamat.”`,
+ rj:`Dibaca sepuluh kali. Diriwayatkan oleh Ath-Thabrani melalui dua sanad, salah satunya baik (menurut PDF); lihat Majma’uz Zawa’id 10/120 dan Shahih At-Targhib wat-Tarhib 1/273.`,
+ st:'kh',stx:`Al-Albani sempat menghasankan hadits keutamaan ini (Shahih Al-Jami’ 5357) lalu menariknya dan melemahkannya (Silsilah Adh-Dha’ifah 5788). Syaikh Ibnu Baz menyatakan tidak mengetahui keshahihannya. Derajatnya diperselisihkan, perlu diverifikasi sebelum keutamaan “mendapat syafa’at” disebarkan.`,
+ cat:[`Anjuran memperbanyak shalawat tetap shahih, antara lain HR. Muslim no. 408: “Siapa yang bershalawat kepadaku satu kali, Allah bershalawat kepadanya sepuluh kali.” Keutamaan khusus pagi/petang pada hadits di atas yang diperselisihkan.`]}
+];
+
+</script>
+<script id="dpp-tadabbur-data">
+/* =====================================================================
+   MATERI TADABBUR — TEMPAT MENAMBAH ISI
+   Cara menambah: salin satu blok TEMPLATE di bawah, ganti angka kuncinya dengan
+   NOMOR DZIKIR (75–98), lalu isi. Letakkan sebelum tanda penutup "};" paling bawah.
+   - isi  : array paragraf. Boleh HTML sederhana: <p>, <h4>, <ul><li>, <b>, <i>.
+            Untuk kutipan ayat/hadits pakai:
+            <div class="dpp-q"><div class="dpp-ar">teks Arab</div>terjemah<cite>QS. … : …</cite></div>
+   - Jika "isi" berupa string biasa tanpa tag, otomatis dibungkus <p>.
+   - rujukan: sumber tafsir/syarah (ulama muktabar), mis. "Ibnu Katsir, Tafsir Al-Qur’an Al-‘Azhim".
+   Dzikir yang kuncinya belum ada akan menampilkan kartu "sedang disiapkan".
+   ===================================================================== */
+window.DPP_TADABBUR={
+/* TEMPLATE (hapus tanda komentar, ganti 75 dengan nomor dzikir):
+75:{
+  judul:`Judul tadabbur`,
+  isi:[
+    `<p>Paragraf pertama…</p>`,
+    `<h4>Subjudul</h4>`,
+    `<p>Paragraf berikutnya…</p>`
+  ],
+  rujukan:`Sumber 1; Sumber 2`,
+  penyusun:`Nama (opsional)`,
+  diperbarui:`2026-12-19`
+},
+*/
+};
+
+</script>
+<script id="dpp-main">
+(function(){
+'use strict';
+var BASE='https://zakizagena.github.io/web-app/';
+var DZ=window.DPP_DZIKIR, TD=window.DPP_TADABBUR||{}, INTRO=window.DPP_INTRO;
+var $=function(id){return document.getElementById(id)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+/* ---------- penyimpanan lokal (dengan cadangan memori) ---------- */
+var MEM={};
+function lsGet(k,d){try{var v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return (k in MEM)?MEM[k]:d}
+function lsPut(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var K_PROG='dpp-prog.v1',K_FAV='dpp-fav.v1',K_FS='dpp-fs.v1',K_HADJ='tilawah-hadj.v1';
+var PR=lsGet(K_PROG,{}),FAV=lsGet(K_FAV,{}),FS=+lsGet(K_FS,1.65)||1.65,HADJ=+lsGet(K_HADJ,0)||0;
+
+/* ---------- toast & salin ---------- */
+var tt;function toast(m){var t=$('dpp-toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+function copyText(t){
+  function fb(){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Tersalin ✓')}catch(e){toast('Gagal menyalin')}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Tersalin ✓')},fb);else fb();
+}
+
+/* ---------- tanggal ---------- */
+var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var HBLN=['Muharram','Shafar','Rabi’ul Awwal','Rabi’ul Akhir','Jumadil Awwal','Jumadil Akhir','Rajab','Sya’ban','Ramadhan','Syawwal','Dzulqa’dah','Dzulhijjah'];
+function pad(n){return (n<10?'0':'')+n}
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function hijri(d){
+  try{
+    var p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(d.getTime()+HADJ*864e5)),o={};
+    p.forEach(function(x){o[x.type]=x.value});
+    var m=+o.month;if(!(m>=1&&m<=12))return null;
+    return +o.day+' '+HBLN[m-1]+' '+parseInt(o.year,10)+' H';
+  }catch(e){return null}
+}
+function masehi(d){return d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear()}
+function hariNama(d){return ['Ahad','Senin','Selasa','Rabu','Kamis','Jum’at','Sabtu'][d.getDay()]}
+function defWK(){return new Date().getHours()<12?'pagi':'petang'}
+
+/* ---------- progres ---------- */
+function trimPR(){
+  var keys=Object.keys(PR).sort();
+  while(keys.length>30){delete PR[keys.shift()]}
+}
+function getC(n,wk){var d=PR[dayKey()];return d&&d[wk]&&d[wk][n]||0}
+function setC(n,wk,v){
+  var k=dayKey();PR[k]=PR[k]||{};PR[k][wk]=PR[k][wk]||{};
+  if(v<=0)delete PR[k][wk][n];else PR[k][wk][n]=v;
+  trimPR();lsPut(K_PROG,PR);
+}
+function byN(n){for(var i=0;i<DZ.length;i++)if(DZ[i].n===n)return DZ[i];return null}
+function applies(d,wk){return d.w==='both'||d.w===wk}
+function listFor(wk){return wk==='semua'?DZ.slice():DZ.filter(function(d){return applies(d,wk)})}
+function isDone(d,wk){return getC(d.n,wk)>=d.c}
+function effWK(d,wk){return wk==='semua'?(applies(d,defWK())?defWK():d.w):wk}
+function progOf(wk){var l=listFor(wk),k=0;l.forEach(function(d){if(isDone(d,wk))k++});return{done:k,total:l.length}}
+function hasTd(n){var t=TD[n];return !!(t&&t.isi&&(Array.isArray(t.isi)?t.isi.length:String(t.isi).trim()))}
+function tdCount(){return DZ.filter(function(d){return hasTd(d.n)}).length}
+function favCount(){return Object.keys(FAV).filter(function(k){return FAV[k]}).length}
+
+/* ---------- state ---------- */
+var S={wk:defWK(),flt:{tdb:false,fav:false,blm:false},q:'',art:null,artWK:'pagi',from:'list'};
+
+/* ---------- navigasi ---------- */
+var VIEWS=['home','list','read'];
+function show(v){
+  VIEWS.forEach(function(x){$('dpp-v-'+x).classList.toggle('on',x===v)});
+  var nav=v==='home'?'home':(v==='list'?S.wk:(S.art?effWK(byN(S.art),S.artWK):''));
+  if(v==='read'){var dd=byN(S.art);nav=S.from==='list'?S.wk:effWK(dd,S.artWK);if(S.wk==='semua'&&S.from==='list')nav='semua'}
+  $$('nav.bottom button').forEach(function(b){b.classList.toggle('on',b.dataset.nav===nav)});
+  window.scrollTo(0,0);
+}
+function goHome(){S.art=null;history.replaceState(null,'',location.pathname+location.search);show('home');renderHome()}
+function goList(wk,f){
+  if(wk)S.wk=wk;
+  S.flt={tdb:false,fav:false,blm:false};if(f)S.flt[f]=true;S.q='';$('dpp-q').value='';
+  S.art=null;history.replaceState(null,'',location.pathname+location.search);
+  renderList();show('list');
+}
+function openArt(n,wk,from){
+  var d=byN(n);if(!d)return;
+  S.art=n;S.from=from||'list';
+  S.artWK=wk&&wk!=='semua'&&applies(d,wk)?wk:effWK(d,'semua');
+  history.replaceState(null,'','#d'+n);
+  renderArt();show('read');
+}
+
+/* ---------- beranda ---------- */
+var APPS=[
+ {t:'Tilawah Tracker',i:'📖',d:'Catat, target, dan pantau tilawah Al-Qur’an Anda.',url:BASE+'tilawah-tracking/'},
+ {t:'Check List Ibadah ANDA',i:'✅',d:'Pantau ibadah harian, kelola item, dan set KPI Anda.',url:BASE+'check-list-ibadah/'},
+ {t:'Tadabbur Dzikir & Doa',i:'📿',d:'Pahami makna dzikir dan doa sesuai Al-Qur’an dan hadits shahih.',url:null},
+ {t:'Tadabbur Ayat',i:'💡',d:'Selami makna ayat-ayat Al-Qur’an per rentang ayat.',url:BASE+'tadabbur-ayat/'},
+ {t:'Fadhilah Amal',i:'🌟',d:'Amalan ringan, keutamaan besar sesuai tuntunan Rasulullah ﷺ.',url:null},
+ {t:'Tadabbur Asmaul Husna',i:'🕌',d:'Kenali Allah lewat nama-nama-Nya yang terindah.',url:null}
+];
+function renderHome(){
+  var now=new Date(),h=now.getHours();
+  $('dpp-gr').textContent=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';
+  var hj=hijri(now);
+  $('dpp-hd').textContent=(hj?hj+' · ':'')+masehi(now);
+  $('dpp-dt').innerHTML='<span class="hd1">🌙 '+esc(hj||'—')+'</span><span>📅 '+esc(hariNama(now)+', '+masehi(now))+'</span>';
+  var wk=defWK();
+  $('dpp-wkb').textContent=wk==='pagi'?'🌅 Waktu pagi':'🌇 Waktu petang';
+  $('dpp-msg').textContent=wk==='pagi'
+    ?'Waktu dzikir pagi: dari Shubuh hingga terbit matahari (dan diperluas hingga waktu dhuha). Mulailah hari dengan mengingat Allah.'
+    :'Waktu dzikir petang: sesudah Ashar hingga terbenam matahari (dan diperluas hingga awal malam). Tutup hari dengan mengingat Allah.';
+  var P=progOf('pagi'),Q=progOf('petang');
+  function row(cls,l,p,cur){var pc=p.total?Math.round(p.done*100/p.total):0;return '<div class="dpp-pr '+cls+(cur?' now':'')+'"><span class="l">'+l+'</span><div class="bar"><i style="width:'+pc+'%"></i></div><span class="v">'+p.done+' / '+p.total+'</span></div>'}
+  $('dpp-prog').innerHTML=row('pg','🌅 Pagi',P,wk==='pagi')+row('pet','🌇 Petang',Q,wk==='petang');
+  $('dpp-n-pagi').textContent=P.total+' bacaan · '+P.done+' selesai hari ini';
+  $('dpp-n-petang').textContent=Q.total+' bacaan · '+Q.done+' selesai hari ini';
+  var tc=tdCount();
+  $('dpp-n-tdb').textContent=tc?tc+' dari '+DZ.length+' sudah tersedia':'Segera hadir bertahap';
+  var fc=favCount();$('dpp-n-fav').textContent=fc?fc+' bacaan ditandai':'Belum ada yang ditandai';
+  $('dpp-intro-tr').textContent=INTRO.tr;$('dpp-intro-rj').textContent=INTRO.rj;
+  $('dpp-tia').innerHTML=APPS.map(function(a){
+    return '<li class="tilk" role="link" tabindex="0" '+(a.url?'data-href="'+esc(a.url)+'"':'data-soon="'+esc(a.t)+'"')+'><i>'+a.i+'</i><div><b>'+esc(a.t)+'</b><span>'+esc(a.d)+'</span></div></li>';
+  }).join('')+'<li class="more"><i>➕</i><div><b>Dan terus bertambah…</b><span>Aplikasi ibadah baru akan hadir menyusul.</span></div></li>';
+}
+
+/* ---------- daftar ---------- */
+function arPrev(d){
+  var l=d.ar.split('\n').filter(function(x){return x.indexOf('##')!==0&&x.indexOf('أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ')!==0&&x.indexOf('بِسْمِ اللَّهِ الرَّحْمَٰنِ')!==0});
+  return l[0]||d.ar;
+}
+function matchQ(d,q){
+  if(!q)return true;q=q.toLowerCase().trim();
+  return (d.n+' '+d.t+' '+d.sub+' '+d.tr+' '+d.fad).toLowerCase().indexOf(q)>-1;
+}
+function renderList(){
+  var wk=S.wk;
+  $$('#dpp-seg button').forEach(function(b){b.classList.toggle('on',b.dataset.w===wk)});
+  $$('.dpp-fl .chip').forEach(function(c){c.classList.toggle('on',!!S.flt[c.dataset.f])});
+  $('dpp-lh-t').textContent=wk==='pagi'?'🌅 Dzikir Pagi':wk==='petang'?'🌇 Dzikir Petang':'📖 Semua Dzikir';
+  $('dpp-lh-s').textContent=wk==='pagi'?'Dibaca dari Shubuh hingga terbit matahari (diperluas hingga dhuha).':wk==='petang'?'Dibaca sesudah Ashar hingga terbenam matahari (diperluas hingga awal malam).':'Seluruh 24 bacaan dalam urutan Hisnul Muslim (no. 75–98).';
+  var all=listFor(wk),P=progOf(wk==='semua'?defWK():wk);
+  var l=all.filter(function(d){
+    if(S.flt.tdb&&!hasTd(d.n))return false;
+    if(S.flt.fav&&!FAV[d.n])return false;
+    if(S.flt.blm&&isDone(d,effWK(d,wk)))return false;
+    return matchQ(d,S.q);
+  });
+  var lbl=wk==='semua'?defWK():wk;
+  $('dpp-sum').innerHTML='<span>'+l.length+' bacaan ditampilkan</span><span>Selesai hari ini ('+lbl+'): '+P.done+'/'+P.total+'</span>';
+  $('dpp-rows').innerHTML=l.length?l.map(function(d){
+    var ew=effWK(d,wk),dn=isDone(d,ew);
+    var meta=[];
+    meta.push(d.w==='both'?'Pagi & petang':d.w==='pagi'?'Khusus pagi':'Khusus petang');
+    meta.push('<em>'+esc(d.cx||(d.c+'x'))+'</em>');
+    if(hasTd(d.n))meta.push('<em class="tb">💡 Tadabbur</em>');
+    if(d.st==='kh')meta.push('<em class="wr">⚠ Perlu verifikasi</em>');
+    return '<div class="dpp-row'+(dn?' done':'')+'" role="link" tabindex="0" data-n="'+d.n+'"><span class="dpp-no">'+d.n+'</span><span class="dpp-rt"><b>'+esc(d.t)+'</b><span class="dpp-pv" lang="ar">'+esc(arPrev(d))+'</span><small>'+meta.join(' · ')+'</small></span>'+(FAV[d.n]?'<span class="dpp-fv">🔖</span>':'')+'<span class="dpp-ck" data-ck="'+d.n+'" role="button" aria-label="Tandai selesai" data-w="'+ew+'">✓</span></div>';
+  }).join(''):'<div class="empty card">Tidak ada bacaan yang cocok.</div>';
+}
+
+/* ---------- artikel ---------- */
+function arHTML(txt){
+  return txt.split('\n').map(function(l){
+    if(l.indexOf('##')===0)return '<div class="dpp-cap">'+esc(l.slice(2))+'</div>';
+    return '<p class="dpp-ar dpp-al" lang="ar">'+esc(l)+'</p>';
+  }).join('');
+}
+function tdHTML(d){
+  var t=TD[d.n];
+  if(!hasTd(d.n))return '<div class="card dpp-soon"><div class="ic">🌱</div><b>Tadabbur dzikir ini sedang disiapkan</b><p>Insya Allah segera hadir. Materi ditambahkan bertahap.</p></div>';
+  var body=Array.isArray(t.isi)?t.isi.join(''):String(t.isi);
+  if(!/<[a-z][\s\S]*>/i.test(body))body=body.split(/\n{2,}/).map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
+  var foot=[];
+  if(t.rujukan)foot.push('<b>Rujukan:</b> '+esc(t.rujukan));
+  if(t.penyusun)foot.push('Disusun oleh '+esc(t.penyusun));
+  if(t.diperbarui)foot.push('Diperbarui '+esc(t.diperbarui));
+  return '<div class="card dpp-tdb"><h2>💡 Tadabbur</h2>'+(t.judul?'<div class="jd">'+esc(t.judul)+'</div>':'')+'<div class="dpp-body">'+body+'</div>'+(foot.length?'<div class="dpp-rjk">'+foot.join('<br>')+'</div>':'')+'</div>';
+}
+function counterHTML(d,wk){
+  var c=getC(d.n,wk),full=c>=d.c;
+  if(d.c===1){
+    return '<div class="card"><button class="dpp-one'+(full?' done':'')+'" id="dpp-one"><span class="cb">✓</span><span><b>'+(full?'Sudah dibaca '+(wk==='pagi'?'pagi':'petang')+' ini':'Tandai sudah dibaca '+(wk==='pagi'?'pagi':'petang')+' ini')+'</b><small>Ketuk untuk '+(full?'membatalkan':'menandai')+'</small></span></button></div>';
+  }
+  var C=2*Math.PI*62,off=C*(1-Math.min(c,d.c)/d.c);
+  return '<div class="card dpp-cnt"><button class="dpp-big'+(full?' full':'')+'" id="dpp-big" aria-label="Tambah hitungan"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="rgba(6,95,70,.12)" stroke-width="8"/><circle cx="70" cy="70" r="62" fill="none" stroke="'+(full?'#92400E':'#10B981')+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><span class="c"><b>'+c+'</b><small>dari '+d.c+(d.cx&&d.c!==1?'':'')+'</small></span></button>'
+   +'<div class="dpp-ca"><button id="dpp-m1">−1</button><button id="dpp-rs">Ulangi</button>'+(d.c>10?'<button id="dpp-p10">+10</button>':'')+'<button class="pl" id="dpp-fin">Selesai ✓</button></div><p class="note">Ketuk lingkaran untuk menambah hitungan'+(d.cx?' · '+esc(d.cx):'')+'.</p></div>';
+}
+function renderArt(){
+  var d=byN(S.art);if(!d)return;
+  var wk=S.artWK,both=d.w==='both';
+  var ar=(wk==='petang'&&d.arP)?d.arP:d.ar;
+  var tr=(wk==='petang'&&d.trP)?d.trP:d.tr;
+  var i=DZ.indexOf(d),pv=DZ[i-1],nx=DZ[i+1];
+  var h='';
+  h+='<div class="dpp-kick">Bacaan no. '+d.n+' · '+esc(d.sub)+'</div><h1 class="dpp-ttl">'+esc(d.t)+'</h1>';
+  h+='<div class="dpp-meta"><span class="dpp-mc g">'+(d.w==='both'?'Pagi & petang':d.w==='pagi'?'Khusus pagi':'Khusus petang')+'</span><span class="dpp-mc">'+esc(d.cx||(d.c+'x'))+'</span>'+(hasTd(d.n)?'<span class="dpp-mc b">💡 Ada tadabbur</span>':'<span class="dpp-mc p">Tadabbur menyusul</span>')+(d.st==='kh'?'<span class="dpp-mc w">⚠ Perlu verifikasi</span>':'')+'</div>';
+  if(both)h+='<div class="seg" style="--n:2" id="dpp-awk"><button data-w="pagi" class="'+(wk==='pagi'?'on':'')+'">🌅 Lafaz pagi</button><button data-w="petang" class="'+(wk==='petang'?'on':'')+'">🌇 Lafaz petang</button></div>';
+  h+='<div class="dpp-lafaz"><div class="dpp-lt"><span>Lafaz</span><div class="dpp-fsz"><button id="dpp-fs-" aria-label="Perkecil huruf">A−</button><button id="dpp-fs+" aria-label="Perbesar huruf">A+</button></div></div>'+arHTML(ar)+'<div class="dpp-orn" aria-hidden="true">۞</div></div>';
+  h+='<div class="dpp-sec"><h2>🇮🇩 Terjemah</h2><p class="dpp-tr">'+esc(tr)+'</p></div>';
+  if(d.fad)h+='<div class="dpp-sec"><div class="dpp-fad"><div class="t">✨ Keutamaan</div>'+esc(d.fad)+'</div>'+stHTML(d)+'</div>';
+  else h+=(d.st==='kh'?'<div class="dpp-sec">'+stHTML(d)+'</div>':'');
+  h+=counterHTML(d,wk);
+  h+='<div class="dpp-act"><button id="dpp-fav" class="'+(FAV[d.n]?'on':'')+'"><span>'+(FAV[d.n]?'🔖':'📑')+'</span>'+(FAV[d.n]?'Tersimpan':'Simpan')+'</button><button id="dpp-cpa"><span>📋</span>Salin Arab</button><button id="dpp-cpl"><span>📄</span>Salin lengkap</button></div>';
+  h+=tdHTML(d);
+  h+='<div class="card"><h2>📚 Rujukan</h2><div class="dpp-rj">'+esc(d.rj)+'</div>'+(d.st==='ok'&&d.stx?'<div class="dpp-st ok"><i>✅</i><div>'+esc(d.stx)+'</div></div>':'')+'</div>';
+  if(d.cat&&d.cat.length)h+='<div class="card dpp-warn"><h2>📝 Catatan verifikasi</h2><ul>'+d.cat.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="dpp-pn"><button id="dpp-pv" '+(pv?'':'disabled')+'><small>← Sebelumnya</small>'+(pv?esc(pv.n+'. '+pv.t):'—')+'</button><button id="dpp-nx" '+(nx?'':'disabled')+'><small>Berikutnya →</small>'+(nx?esc(nx.n+'. '+nx.t):'—')+'</button></div>';
+  $('dpp-art').innerHTML=h;
+  document.documentElement.style.setProperty('--dpp-fs',FS+'rem');
+  $('dpp-back').textContent=S.from==='home'?'← Beranda':'← Daftar';
+}
+function stHTML(d){
+  if(d.st==='kh')return '<div class="dpp-st kh"><i>⚠️</i><div><b>Derajat diperselisihkan — perlu diverifikasi.</b><br>'+esc(d.stx)+'</div></div>';
+  return '<div class="dpp-st ok"><i>✅</i><div>'+esc(d.stx)+'</div></div>';
+}
+function plainAll(d,wk){
+  var ar=(wk==='petang'&&d.arP)?d.arP:d.ar, tr=(wk==='petang'&&d.trP)?d.trP:d.tr;
+  return d.n+'. '+d.t+'\n\n'+ar.replace(/^##/gm,'')+'\n\n'+tr+(d.fad?'\n\nKeutamaan: '+d.fad:'')+'\n\nRujukan: '+d.rj+'\n\n— Dzikir Pagi & Petang plus Tadabbur, @ANZ Family';
+}
+function bump(d,wk,v){
+  var was=getC(d.n,wk)>=d.c;setC(d.n,wk,v);
+  var now=getC(d.n,wk)>=d.c;
+  if(now&&!was){toast('Alhamdulillah, selesai ✓');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+  renderArt();
+}
+
+/* ---------- koreksi hijriyah ---------- */
+function renderHadj(){$('dpp-hv').textContent=(HADJ>0?'+':'')+HADJ+' hari · '+(hijri(new Date())||'—')}
+function openHadj(){renderHadj();$('dpp-sheet').hidden=false}
+function setHadj(v){HADJ=Math.max(-2,Math.min(2,v));lsPut(K_HADJ,HADJ);renderHadj();renderHome()}
+
+/* ---------- event ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var g=t.closest('[data-dpp-go]');
+  if(g){var k=g.dataset.dppGo;if(k==='home')goHome();else if(k==='list')goList(g.dataset.w,g.dataset.f);return}
+  var nb=t.closest('nav.bottom button');
+  if(nb){var v=nb.dataset.nav;if(v==='home')goHome();else goList(v);return}
+  if(t.closest('#dpp-tiGo')){e.preventDefault();location.href=BASE+'teman-ibadah/';return}
+  var li=t.closest('.tilk');
+  if(li){if(li.dataset.href){location.href=li.dataset.href}else{toast('⏳ '+li.dataset.soon+' segera hadir')}return}
+  if(t.closest('#dpp-dt')||t.closest('#dpp-hd')){openHadj();return}
+  if(t.id==='dpp-hm'){setHadj(HADJ-1);return}
+  if(t.id==='dpp-hp'){setHadj(HADJ+1);return}
+  if(t.id==='dpp-hx'||t.id==='dpp-sheet'){$('dpp-sheet').hidden=true;return}
+  /* daftar */
+  var ck=t.closest('[data-ck]');
+  if(ck){e.stopPropagation();var d=byN(+ck.dataset.ck),w=ck.dataset.w;setC(d.n,w,isDone(d,w)?0:d.c);renderList();return}
+  var row=t.closest('.dpp-row');
+  if(row){openArt(+row.dataset.n,S.wk,'list');return}
+  var sg=t.closest('#dpp-seg button');
+  if(sg){S.wk=sg.dataset.w;renderList();show('list');return}
+  var ch=t.closest('.dpp-fl .chip');
+  if(ch){S.flt[ch.dataset.f]=!S.flt[ch.dataset.f];renderList();return}
+  /* artikel */
+  if(t.closest('#dpp-back')){S.art?(S.from==='home'?goHome():(renderList(),show('list'))):goHome();return}
+  var d2=S.art?byN(S.art):null;if(!d2)return;
+  var aw=t.closest('#dpp-awk button');
+  if(aw){S.artWK=aw.dataset.w;renderArt();return}
+  if(t.closest('#dpp-fs-')){FS=Math.max(1.2,+(FS-.15).toFixed(2));lsPut(K_FS,FS);document.documentElement.style.setProperty('--dpp-fs',FS+'rem');return}
+  if(t.closest('#dpp-fs\\+')){FS=Math.min(2.6,+(FS+.15).toFixed(2));lsPut(K_FS,FS);document.documentElement.style.setProperty('--dpp-fs',FS+'rem');return}
+  var wk=S.artWK;
+  if(t.closest('#dpp-one')){setC(d2.n,wk,isDone(d2,wk)?0:1);if(isDone(d2,wk))toast('Alhamdulillah ✓');renderArt();return}
+  if(t.closest('#dpp-big')){if(getC(d2.n,wk)<d2.c){bump(d2,wk,getC(d2.n,wk)+1);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}else toast('Target sudah tercapai');return}
+  if(t.id==='dpp-m1'){bump(d2,wk,Math.max(0,getC(d2.n,wk)-1));return}
+  if(t.id==='dpp-p10'){bump(d2,wk,Math.min(d2.c,getC(d2.n,wk)+10));return}
+  if(t.id==='dpp-rs'){bump(d2,wk,0);return}
+  if(t.id==='dpp-fin'){bump(d2,wk,d2.c);return}
+  if(t.closest('#dpp-fav')){FAV[d2.n]=!FAV[d2.n];if(!FAV[d2.n])delete FAV[d2.n];lsPut(K_FAV,FAV);toast(FAV[d2.n]?'Disimpan 🔖':'Dihapus dari simpanan');renderArt();return}
+  if(t.closest('#dpp-cpa')){copyText(((wk==='petang'&&d2.arP)?d2.arP:d2.ar).replace(/^##.*\n?/gm,'').trim());return}
+  if(t.closest('#dpp-cpl')){copyText(plainAll(d2,wk));return}
+  if(t.closest('#dpp-pv')){var p=DZ[DZ.indexOf(d2)-1];if(p)openArt(p.n,wk,S.from);return}
+  if(t.closest('#dpp-nx')){var n=DZ[DZ.indexOf(d2)+1];if(n)openArt(n.n,wk,S.from);return}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var el=e.target.closest&&e.target.closest('.dpp-row,.tilk');
+  if(el&&e.target===el){e.preventDefault();el.click()}
+});
+$('dpp-q').addEventListener('input',function(){S.q=this.value;renderList()});
+var tb=$('dpp-topbtn');
+window.addEventListener('scroll',function(){tb.classList.toggle('show',window.scrollY>500)},{passive:true});
+tb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('hashchange',route);
+function route(){
+  var m=/^#d(\d+)$/.exec(location.hash);
+  if(m&&byN(+m[1])){openArt(+m[1],null,'home')}
+}
+
+/* ---------- mulai ---------- */
+document.documentElement.style.setProperty('--dpp-fs',FS+'rem');
+renderHome();renderList();show('home');route();
+window.dppRefresh=function(){TD=window.DPP_TADABBUR||{};renderHome();renderList();if(S.art)renderArt()};
+})();
+
+</script>
+</body>
+</html>

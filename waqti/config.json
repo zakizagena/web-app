@@ -1,0 +1,21 @@
+{
+  "brand": "WAQTI",
+  "mode": "masjid",
+  "namaTempat": "Masjid Al-Ikhlas",
+  "kota": "Surabaya",
+  "koordinat": {
+    "latitude": -7.2575,
+    "longitude": 112.7521,
+    "timezone": 7
+  },
+  "template": "templates/masjid-default.css",
+  "iqomahDurasiMenit": {
+    "subuh": 10,
+    "dzuhur": 10,
+    "ashar": 10,
+    "maghrib": 7,
+    "isya": 10
+  },
+  "runningText": "Luruskan dan rapatkan shaf. Mohon matikan atau silent ponsel Anda.",
+  "slideIntervalDetik": 8
+}

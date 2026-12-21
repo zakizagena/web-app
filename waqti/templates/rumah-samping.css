@@ -1,0 +1,14 @@
+/* WAQTI Template: Rumah Samping (Panel Jadwal di Samping Kanan) */
+:root {
+  --bg-primary: #111827;
+  --accent-gold: #D4AF37;
+  --text-main: #F9FAFB;
+}
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  min-height: 100vh;
+  margin: 0;
+}

@@ -1,0 +1,12 @@
+/* WAQTI Template: Jumbotron (Layar Penuh Media / Pengumuman) */
+:root {
+  --bg-primary: #000000;
+  --accent-gold: #D4AF37;
+  --text-main: #FFFFFF;
+}
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow: hidden;
+  margin: 0;
+}

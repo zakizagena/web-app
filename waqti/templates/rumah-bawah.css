@@ -1,0 +1,15 @@
+/* WAQTI Template: Rumah Bawah (Panel Jadwal di Bawah) */
+:root {
+  --bg-primary: #0F172A;
+  --accent-gold: #F59E0B;
+  --text-main: #F8FAFC;
+}
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  margin: 0;
+}

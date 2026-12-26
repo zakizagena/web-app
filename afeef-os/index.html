@@ -124,6 +124,13 @@ header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .chips button{white-space:nowrap;border:1px solid #CBD5E1;background:#fff;color:var(--mute);border-radius:99px;padding:5px 11px;font:600 .74rem inherit;font-family:inherit;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .period{padding:9px 12px}
+#otherBox[hidden]{display:none}
+.plg{font-weight:800;font-size:.82rem;margin:14px 0 8px;color:var(--navy)}
+.plf{border-bottom:1px solid #E2E8F0;padding-bottom:6px;margin-bottom:10px}
+.plf>label{margin-bottom:2px}
+.plf .cap{font-size:.72rem;color:#64748B;margin-bottom:2px}
+.plf summary{font-size:.74rem;padding:4px 0}
+.calc{display:grid;grid-template-columns:1.5fr .9fr 1fr;gap:0 8px;align-items:end}
 .hero-bal{background:var(--navy);color:#fff;text-align:center;border:0}
 .hero-bal small,.hero-bal em{display:block;font-style:normal;color:#CBD5E1;font-size:.76rem}
 .hero-bal strong{display:block;font-size:1.9rem;font-weight:800}.hero-bal strong.neg{color:#FCA5A5}
@@ -195,7 +202,7 @@ const SUPABASE_KEY = 'sb_publishable_8p-1B4qQGSKTT9sYuid6ng_3FzZH8fs';
 
 /* ---------- Data referensi ---------- */
 const KEY = 'afeef-os-v1';
-const GROUPS = {A:'A. Rutin', B:'B. Non-Rutin / Pengembangan Diri', C:'C. Akomodasi', D:'D. UKT + IPI'};
+const GROUPS = {A:'A. Rutin', B:'B. Non-Rutin / Pengembangan Diri', C:'C. Akomodasi', D:'D. UKT + IPI', E:'E. Lain-lain'};
 // [id, grup, nama, plafon per bulan, periode bayar (bulan), keterangan] — nominal & keterangan dimuat dari database (tidak disimpan di kode)
 const POSTS = [
  ['makan','A','Makan',0,1,''],
@@ -211,8 +218,15 @@ const POSTS = [
  ['listrik','C','PLN Listrik',0,1,''],
  ['air','C','PDAM Air',0,1,''],
  ['ukt','D','UKT',0,6,''],
- ['ipi','D','Cicilan IPI',0,6,'']
+ ['ipi','D','Cicilan IPI',0,6,''],
+ ['kendaraan','E','Pemeliharaan Kendaraan',0,1,''],
+ ['pakaian','E','Pakaian (Baju, Celana, Sepatu, dll)',0,1,''],
+ ['lain','E','Lainnya (Sebutkan)',0,1,'']
 ];
+/* Rincian satuan: plafon bulanan = harga sekali × frekuensi × pengali */
+const PER = {d:['hari',30],w:['pekan',4],m:['bulan',1]};
+const UNIT_WORD = {makan:'sekali makan',bensin:'sekali isi',laundry:'sekali cuci',nugas:'sekali kegiatan',sabun:'sekali beli',buku:'per buku',praktikum:'per praktikum',kompetensi:'sekali kegiatan',kos:'per bulan',ipl:'per bulan',listrik:'sekali bayar',air:'sekali bayar',ukt:'per bulan',ipi:'per cicilan',kendaraan:'sekali servis',pakaian:'per barang',lain:'sekali pakai'};
+const unitCaption = (id,u,amount) => u ? `@${rp(u.price)} ${UNIT_WORD[id]} · ${String(u.times).replace('.',',')}× per ${PER[u.per][0]} = ${rp(amount)}/bulan` : 'Diisi langsung per bulan';
 const WORSHIP = ['Shalat Subuh tepat waktu / berjamaah','Shalat Dzuhur tepat waktu / berjamaah','Shalat Ashar tepat waktu / berjamaah','Shalat Maghrib tepat waktu / berjamaah','Shalat Isya tepat waktu / berjamaah','Tilawah Al-Qur\'an harian','Dzikir pagi','Dzikir petang','Shalat Dhuha','Shalat Tahajud'];
 const ORGS = [
  ['hima','HIMA Teknik Instrumentasi','Core: teamwork, project, leadership, jejaring jurusan'],
@@ -281,7 +295,7 @@ function defaults(){
  return {
   app:'AFEEF-OS', v:2, pin:'1234', semStart:2, startDay:25, weekly:0,
   skill:{topics:{}, notes:{}, certs:[], speak:0, eng:0},
-  posts: POSTS.map(p => ({id:p[0],group:p[1],name:p[2],amount:p[3],period:p[4],note:p[5]})),
+  posts: POSTS.map(p => ({id:p[0],group:p[1],name:p[2],amount:p[3],period:p[4],note:p[5],unit:null})),
   expenses:[], incomes:[],
   worship:{items:WORSHIP.map((name,i)=>({id:'w'+i,name})), days:{}, periodic:PERIODIC.map(p=>({id:p[0],name:p[1],freq:p[2],target:p[3],since:''})), logs:{}},
   campus:{orgs:ORGS.map(o=>({id:o[0],name:o[1],desc:o[2],status:'Opsi',role:'Member'})), ips:{}, ipk:'', comps:[]},
@@ -306,9 +320,10 @@ function normalize(raw){
   certs:arr(k.certs).map(x=>({id:safeId(x.id),name:String(x.name||''),area:CERT_AREAS.includes(x.area)?x.area:CERT_AREAS[0],stage:num(x.stage||0,0,3),link:String(x.link||'')}))};
  if(Array.isArray(w.periodic)) d.worship.periodic = arr(w.periodic).map(x=>({id:safeId(x.id),name:String(x.name||''),freq:x.freq==='m'?'m':'w',target:Math.round(num(x.target||1,1,31)),since:isDate(x.since)?x.since:''}));
  d.worship.logs = obj(w.logs);
- d.posts.forEach(p => { const s = arr(raw.posts).find(x=>x.id===p.id); if(s){ p.amount = num(s.amount,0,1e12); if(typeof s.note==='string') p.note = s.note; } });
+ d.posts.forEach(p => { const s = arr(raw.posts).find(x=>x.id===p.id); if(s){ p.amount = num(s.amount,0,1e12); if(typeof s.note==='string') p.note = s.note;
+  const u=obj(s.unit); p.unit = +u.price>0 && +u.times>0 && PER[u.per] ? {price:num(u.price,0,1e12),times:num(u.times,0,1000),per:u.per} : null; } });
  const money = (list, extra) => arr(list).filter(x=>isDate(x.date)).map(x => ({id:safeId(x.id), date:x.date, amount:num(x.amount,0,1e12), note:String(x.note||''), ...extra(x)}));
- d.expenses = money(raw.expenses, x=>({post: d.posts.some(p=>p.id===x.post) ? x.post : 'makan'}));
+ d.expenses = money(raw.expenses, x=>({post: d.posts.some(p=>p.id===x.post) ? x.post : 'makan', ...(x.post==='lain' && x.detail ? {detail:String(x.detail).slice(0,60)} : {})}));
  d.incomes = money(raw.incomes, ()=>({}));
  if(Array.isArray(w.items)) d.worship.items = arr(w.items).map(x=>({id:safeId(x.id),name:String(x.name||'')}));
  d.worship.days = obj(w.days);
@@ -401,7 +416,7 @@ function weeksOf(c){
  return [0,1,2,3].map(i=>({n:i+1, from:iso(addDays(dateOf(c.from),7*i)), to:i<3?iso(addDays(dateOf(c.from),7*i+6)):c.to}));
 }
 let finTab = 'lap';
-const GROUP_ICON = {A:'🍽️', B:'📚', C:'🏠', D:'🎓'};
+const GROUP_ICON = {A:'🍽️', B:'📚', C:'🏠', D:'🎓', E:'🧰'};
 const openGroups = new Set();   /* kosong = semua tertutup */
 document.addEventListener('toggle', e => { const g=e.target.dataset && e.target.dataset.grp; if(g) e.target.open ? openGroups.add(g) : openGroups.delete(g); }, true);
 let period = {type:'cycle', anchor:today(), from:'', to:''};
@@ -448,9 +463,10 @@ function renderFin(){
    const used = sum(between(state.expenses, six?sem.from:r.from, six?sem.to:r.to).filter(e=>e.post===p.id));
    const cap = Math.round(p.amount*(six?6:f)), q = pct(used,cap);
    if(used>cap) over++;
+   const what = p.id==='lain' ? [...new Set(between(state.expenses,r.from,r.to).filter(e=>e.post==='lain'&&e.detail).map(e=>e.detail))].join(', ') : '';
    items += `<div class="post"><div class="between"><b>${esc(p.name)} ${p.period===6?'<span class="tag">bayar per semester</span>':''}</b><span><b>${rp(used)}</b> / ${rp(cap)}</span></div>
    ${bar(q, used>cap?'bad':q>=80?'warn':'')}
-   <div class="between"><small>${esc(p.note)}${six?` · ${span(sem.from,sem.to)}`:''}</small><small>${used>cap?'Lebih '+rp(used-cap):'Sisa '+rp(cap-used)} · ${q}%</small></div></div>`;
+   <div class="between"><small>${esc(p.note)}${six?` · ${span(sem.from,sem.to)}`:''}</small><small>${used>cap?'Lebih '+rp(used-cap):'Sisa '+rp(cap-used)} · ${q}%</small></div>${what?`<small>Untuk: ${esc(what)}</small>`:''}</div>`;
   }
   const spent=sum(exp.filter(e=>list.some(p=>p.id===e.post)));
   rows += `<details class="acc" data-grp="${g}" ${openGroups.has(g)?'open':''}><summary>
@@ -480,9 +496,10 @@ function renderFin(){
   perCycle=`<div class="card scroll"><h3>📊 Ringkasan per Siklus</h3><div data-scroll="3"><table class="tbl"><tr class="th"><td><b>Siklus</b></td><td class="num">Masuk</td><td class="num">Terpakai</td></tr>${trs}</table></div></div>`;
  }
  const nameOf=id=>(state.posts.find(p=>p.id===id)||{}).name||id;
+ const expName=t=>t.post==='lain' && t.detail ? 'Lainnya: '+t.detail : nameOf(t.post);
  const inRange = today()>=r.from && today()<=r.to;
  const history = (title, list, type, empty) => `<div class="card"><h3>${title}</h3>
-   ${list.length ? `<div data-scroll="4"><table class="tbl">${[...list].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<tr><td>${fmtDate(t.date)}<br><span class="muted">${esc(type==='incomes'?(t.note||'Dana masuk'):nameOf(t.post)+(t.note?' · '+t.note:''))}</span></td>
+   ${list.length ? `<div data-scroll="4"><table class="tbl">${[...list].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<tr><td>${fmtDate(t.date)}<br><span class="muted">${esc(type==='incomes'?(t.note||'Dana masuk'):expName(t)+(t.note?' · '+t.note:''))}</span></td>
    <td class="num" style="color:${type==='incomes'?'var(--ok)':'inherit'}">${type==='incomes'?'+':'−'}${rp(t.amount)}</td>
    <td style="width:34px">${type==='expenses'||parent?`<button class="btn alt sm" data-act="delTx" data-type="${type}" data-id="${t.id}" aria-label="Hapus">✕</button>`:''}</td></tr>`).join('')}</table></div>` : `<p class="muted">${empty}</p>`}
   </div>`;
@@ -516,6 +533,7 @@ function renderFin(){
      <label>Tanggal<input type="date" name="date" value="${inRange?today():r.from}" required></label>
      <label>Pos Anggaran<select name="post">${Object.entries(GROUPS).map(([g,t])=>`<optgroup label="${t}">${options(state.posts.filter(p=>p.group===g).map(p=>[p.id,p.name]))}</optgroup>`).join('')}</select></label>
     </div>
+    <label id="otherBox" hidden>Lainnya itu apa?<input name="detail" maxlength="60" placeholder="Contoh: obat, kado teman" autocomplete="off"></label>
     <label>Nominal (Rp)<input name="amount" data-money inputmode="numeric" placeholder="20.000" required></label>
     <label>Catatan<input name="note" maxlength="100" placeholder="Makan siang"></label>
     <button class="btn" style="width:100%">Simpan Pengeluaran</button>
@@ -536,9 +554,17 @@ function parentPanel(){
   <label style="grid-column:1/-1">Catatan<input name="note" maxlength="100" value="" placeholder="Transfer dari Ayah/Bunda / Transfer Pekanan" autocomplete="off"></label>
  </div><button class="btn gold">+ Tambah Pemasukan</button></form>
  <details><summary>Ubah plafon bulanan per pos</summary>
-  <form data-form="plafon" style="margin-top:10px"><div class="cols">
-  ${state.posts.map(p=>`<label>${esc(p.name)}<input name="${p.id}" data-money inputmode="numeric" value="${p.amount.toLocaleString('id-ID')}"></label>`).join('')}
-  </div><button class="btn">Simpan Plafon</button></form></details>
+  <form data-form="plafon" style="margin-top:10px">
+  <p class="muted">Isi nominal per bulan, atau buka “Hitung dari satuan” agar terisi otomatis (1 bulan = 30 hari = 4 pekan).</p>
+  ${Object.entries(GROUPS).map(([g,title])=>`<div class="plg">${title}</div>${state.posts.filter(p=>p.group===g).map(p=>{ const u=p.unit; return `<div class="plf" data-post="${p.id}">
+   <label>${esc(p.name)} <span class="muted">(Rp/bulan)</span><input name="${p.id}" data-money inputmode="numeric" value="${p.amount.toLocaleString('id-ID')}"></label>
+   <div class="cap">${unitCaption(p.id,u,p.amount)}</div>
+   <details><summary>🧮 Hitung dari satuan</summary><div class="calc">
+    <label>Harga ${UNIT_WORD[p.id]}<input name="u_${p.id}" data-money inputmode="numeric" placeholder="20.000" value="${u?u.price.toLocaleString('id-ID'):''}"></label>
+    <label>Berapa kali<input name="t_${p.id}" inputmode="decimal" placeholder="3" value="${u?String(u.times).replace('.',','):''}"></label>
+    <label>Per<select name="p_${p.id}">${options(Object.entries(PER).map(([k,v])=>[k,v[0]]), u?u.per:'d')}</select></label>
+   </div></details></div>`;}).join('')}`).join('')}
+  <button class="btn">Simpan Plafon</button></form></details>
  <details><summary>Siklus transfer, semester &amp; PIN</summary>
   <form data-form="parentcfg" style="margin-top:10px"><div class="cols">
    <label>Siklus bulanan mulai tanggal (1–28)<input name="startDay" type="number" min="1" max="28" value="${state.startDay}" required></label>
@@ -825,12 +851,14 @@ const FORM = {
  pin(f){ if(f.pin.value!==state.pin){ f.pin.value=''; return toast('PIN salah.'); }
   parent=true; const fn=afterPin; afterPin=null; closeModal(); renderFin(); if(fn) fn(); },
  expense(f){ const amount=digits(f.amount.value); if(!amount) return toast('Nominal harus lebih dari 0.');
-  state.expenses.push({id:uid(),date:f.date.value,post:f.post.value,amount,note:f.note.value.trim()});
+  const detail=f.post.value==='lain' ? f.elements.detail.value.trim() : '';
+  if(f.post.value==='lain' && !detail){ f.elements.detail.focus(); return toast('Sebutkan dulu pengeluaran lainnya.'); }
+  state.expenses.push({id:uid(),date:f.date.value,post:f.post.value,amount,note:f.note.value.trim(),...(detail?{detail}:{})});
   period.anchor=f.date.value; save(); renderFin(); toast('Pengeluaran dicatat.'); },
  income(f){ if(!parent) return; const amount=digits(f.amount.value); if(!amount) return toast('Nominal harus lebih dari 0.');
   state.incomes.push({id:uid(),date:f.date.value,amount,note:f.note.value.trim()});
   period.anchor=f.date.value; save(); renderFin(); toast('Pemasukan ditambahkan.'); },
- plafon(f){ if(!parent) return; state.posts.forEach(p=>p.amount=digits(f.elements[p.id].value)); save(); renderFin(); toast('Plafon diperbarui.'); },
+ plafon(f){ if(!parent) return; state.posts.forEach(p=>{ p.amount=digits(f.elements[p.id].value); p.unit=unitOf(f,p.id); }); save(); renderFin(); toast('Plafon diperbarui.'); },
  parentcfg(f){ if(!parent) return; state.semStart=+f.semStart.value; state.startDay=Math.round(num(f.startDay.value,1,28)); state.weekly=digits(f.weekly.value); if(f.pin && f.pin.value) state.pin=f.pin.value; save(); renderFin(); toast('Tersimpan.'); },
  worship(f){ const name=f.elements.name.value.trim(); if(!name) return;
   state.worship.items.push({id:uid(),name}); const d=state.worship.days[today()]; if(d) d.total=state.worship.items.length; save(); renderWor(); },
@@ -859,7 +887,19 @@ document.addEventListener('input', e => {
  else return;
  save();
 });
+const unitOf = (f,id) => { const price=digits(f.elements['u_'+id].value), times=parseFloat(f.elements['t_'+id].value.replace(',','.'));
+ return price>0 && times>0 ? {price,times:Math.min(times,1000),per:f.elements['p_'+id].value} : null; };
+document.addEventListener('input', e => {
+ const row=e.target.closest('.plf'); if(!row) return;
+ const f=e.target.form, id=row.dataset.post;
+ if(e.target.name===id) f.elements['u_'+id].value='';   /* diketik langsung: rincian satuan dilepas */
+ const u=unitOf(f,id);
+ if(u) f.elements[id].value=Math.round(u.price*u.times*PER[u.per][1]).toLocaleString('id-ID');
+ row.querySelector('.cap').textContent=unitCaption(id,u,digits(f.elements[id].value));
+});
 document.addEventListener('change', e => {
+ if(e.target.name==='post' && e.target.form && e.target.form.dataset.form==='expense'){
+  const box=$('#otherBox'), on=e.target.value==='lain'; box.hidden=!on; box.querySelector('input').required=on; if(on) box.querySelector('input').focus(); return; }
  const t=e.target, d=t.dataset;
  if(t.id==='pfrom' || t.id==='pto'){ if(!t.value) return; period[t.id.slice(1)]=t.value; if(period.from>period.to) period[t.id==='pfrom'?'to':'from']=t.value; renderFin(); }
  else if(t.id==='wdate'){ if(t.value) wDate = t.value>today()?today():t.value; renderWor(); }
@@ -886,7 +926,8 @@ const stable = v => JSON.stringify(v, (k,x) => isObj(x) ? Object.fromEntries(Obj
 /* state <-> baris database. Hanya nilai yang berbeda dari bawaan yang disimpan. */
 function flatten(st){
  const d=defaults(), out={}, put=(k,v)=>out[k]=stable(v);
- const budget = x => ({amounts:Object.fromEntries(x.posts.map(p=>[p.id,p.amount])), notes:Object.fromEntries(x.posts.filter(p=>p.note).map(p=>[p.id,p.note])), startDay:x.startDay, weekly:x.weekly, semStart:x.semStart});
+ const units = x => Object.fromEntries(x.posts.filter(p=>p.unit).map(p=>[p.id,p.unit]));
+ const budget = x => ({...(Object.keys(units(x)).length?{units:units(x)}:{}), amounts:Object.fromEntries(x.posts.filter(p=>p.group!=='E'||p.amount).map(p=>[p.id,p.amount])), notes:Object.fromEntries(x.posts.filter(p=>p.note).map(p=>[p.id,p.note])), startDay:x.startDay, weekly:x.weekly, semStart:x.semStart});
  if(stable(budget(st))!==stable(budget(d))) put('cfg:budget',budget(st));
  st.incomes.forEach(x=>put('inc:'+x.id,x));
  st.expenses.forEach(x=>put('exp:'+x.id,x));
@@ -914,7 +955,7 @@ function unflatten(map){
  const r=defaults();
  for(const k of Object.keys(map).sort()){
   const v=JSON.parse(map[k]), [t,a,...rest]=k.split(':'), b=rest.join(':');
-  if(k==='cfg:budget'){ r.posts.forEach(p=>{ p.amount=(v.amounts||{})[p.id]||0; p.note=(v.notes||{})[p.id]||''; }); r.startDay=v.startDay; r.weekly=v.weekly; r.semStart=v.semStart; }
+  if(k==='cfg:budget'){ r.posts.forEach(p=>{ p.amount=(v.amounts||{})[p.id]||0; p.note=(v.notes||{})[p.id]||''; p.unit=(v.units||{})[p.id]||null; }); r.startDay=v.startDay; r.weekly=v.weekly; r.semStart=v.semStart; }
   else if(t==='inc') r.incomes.push(v);
   else if(t==='exp') r.expenses.push(v);
   else if(k==='list:worship') r.worship.items=v;
@@ -1070,8 +1111,9 @@ ACT.eye=el=>{
 const previewAllowed = () => PREVIEW_MODE && !LIVE_HOSTS.includes(location.hostname);
 function dummyState(){
  const s=defaults(), ago=n=>iso(addDays(new Date(),-n));
- const fake={makan:1000000,bensin:200000,laundry:200000,nugas:500000,sabun:200000,buku:100000,praktikum:300000,kompetensi:200000,kos:1500000,ipl:500000,listrik:200000,air:100000,ukt:1000000,ipi:500000};
+ const fake={makan:1000000,bensin:200000,laundry:200000,nugas:500000,sabun:200000,buku:100000,praktikum:300000,kompetensi:200000,kos:1500000,ipl:500000,listrik:200000,air:100000,ukt:1000000,ipi:500000,kendaraan:150000,pakaian:200000,lain:100000};
  s.posts.forEach(p=>{ p.amount=fake[p.id]; p.note='Angka contoh'; });
+ Object.assign(s.posts[0],{amount:900000,unit:{price:10000,times:3,per:'d'}});
  for(let i=0;i<6;i++) s.expenses.push({id:'pe'+i,date:ago(i),post:['makan','bensin','makan','laundry','buku','nugas'][i],amount:[25000,75000,20000,36000,95000,30000][i],note:'Contoh'});
  for(let i=0;i<5;i++) s.incomes.push({id:'pi'+i,date:ago(i*7),amount:1000000,note:'Contoh transfer pekanan'});
  for(let i=0;i<7;i++){ const done={}; s.worship.items.slice(0,[8,7,9,6,8,10,5][i]).forEach(w=>done[w.id]=1); s.worship.days[ago(i)]={done,total:s.worship.items.length,note:''}; }

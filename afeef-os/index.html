@@ -125,7 +125,7 @@ a{color:var(--cyan-ink)}
 </main>
 <div id="login" hidden><form data-form="login" class="card">
  <h2>Masuk AFEEF-OS</h2><p class="sub">Khusus Afeef, Ayah, dan Bunda.</p>
- <label>Email<input name="email" type="email" autocomplete="username" required></label>
+ <label>Saya<select name="who" autocomplete="username" required><option value="">— pilih nama —</option><option value="ayah">Ayah</option><option value="bunda">Bunda</option><option value="afeef">Afeef</option></select></label>
  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
  <p class="alert bad" id="loginErr" hidden></p>
  <button class="btn" style="width:100%">Masuk</button>
@@ -940,9 +940,9 @@ async function doLogout(){
 }
 ACT.logout=()=>ask('Keluar dari akun di perangkat ini?', doLogout);
 FORM.login=async f=>{
- const {data,error}=await sb.auth.signInWithPassword({email:f.email.value.trim(), password:f.elements.password.value});
+ const {data,error}=await sb.auth.signInWithPassword({email:f.who.value+'@example.com', password:f.elements.password.value});
  f.elements.password.value='';
- if(error) return showLogin('Email atau password salah, atau tidak ada koneksi.');
+ if(error) return showLogin('Password salah, atau tidak ada koneksi.');
  await startSession(data.user);
 };
 window.addEventListener('online', syncNow);

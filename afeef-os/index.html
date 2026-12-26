@@ -98,6 +98,24 @@ input::placeholder,textarea::placeholder{color:#94A3B8;opacity:1}
 .hint{font-size:.72rem;color:var(--mute);text-align:center;margin-top:4px}
 a.btn{display:block;text-align:center;text-decoration:none;color:#fff}
 header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.pw{display:block;position:relative}
+.pw input{padding-right:48px}
+.pw button{position:absolute;right:2px;top:calc(50% + 1.5px);transform:translateY(-50%);width:42px;height:40px;background:none;border:0;cursor:pointer;font-size:1.1rem;opacity:.55}
+.pw button[aria-pressed=true]{opacity:1;background:#E0F5FD;border-radius:8px}
+.acc{border:1.5px solid var(--line);border-radius:14px;margin-top:10px;padding:0;background:#fff;transition:border-color .25s,box-shadow .25s}
+.acc[open]{border-color:var(--cyan);box-shadow:0 6px 18px rgba(0,168,232,.16)}
+.acc summary{display:flex;align-items:center;gap:10px;padding:11px;list-style:none;color:var(--ink);font-size:.88rem}
+.acc summary::-webkit-details-marker{display:none}
+.acc-ico{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#E0F5FD,#FBF3D5);font-size:1.25rem}
+.acc-txt{flex:1;min-width:0}.acc-txt b{display:block;color:var(--navy)}.acc-txt small{display:block;color:var(--mute);font-weight:500;font-size:.73rem}.acc-txt em{color:var(--bad);font-style:normal;font-weight:700}
+.acc-btn{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--navy));box-shadow:0 3px 10px rgba(0,168,232,.45);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s}
+.acc summary:hover .acc-btn{transform:scale(1.12)}
+.acc[open] .acc-btn{transform:rotate(180deg);background:linear-gradient(135deg,var(--navy),var(--gold));box-shadow:0 3px 12px rgba(212,175,55,.55)}
+.acc-body{padding:0 12px 6px;border-top:1px dashed var(--line);animation:drop .3s ease}
+.acc-body .post:last-child{border-bottom:0}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.acc-btn,.acc-body{transition:none;animation:none}}
+.plan{margin:6px 0 10px 18px;font-size:.84rem}.plan li{margin-bottom:4px}
 @media(min-width:760px){
  body{padding-bottom:30px}
  nav{position:sticky;top:0;bottom:auto;display:flex;justify-content:center;padding:0}
@@ -139,9 +157,10 @@ header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 <div id="login" hidden><form data-form="login" class="card">
  <h2>Masuk AFEEF-OS</h2><p class="sub">Khusus Afeef, Ayah, dan Bunda.</p>
  <label>Saya<select name="who" autocomplete="username" required><option value="">— pilih nama —</option><option value="ayah">Ayah</option><option value="bunda">Bunda</option><option value="afeef">Afeef</option></select></label>
- <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+ <label>Password<span class="pw"><input name="password" type="password" autocomplete="current-password" required><button type="button" data-act="eye" aria-label="Tampilkan password" aria-pressed="false">👁️</button></span></label>
  <p class="alert bad" id="loginErr" hidden></p>
  <button class="btn" style="width:100%">Masuk</button>
+ <button type="button" class="btn alt sm" data-act="preview" id="previewBtn" style="width:100%;margin-top:10px" hidden>🧪 Mode Preview (data contoh)</button>
 </form></div>
 <div id="modal"><div id="mbox" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
@@ -152,6 +171,11 @@ header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 /* Sinkronisasi Supabase. Kunci "publishable" memang aman dipublikasikan:
    akses data dijaga Row Level Security (lihat supabase/schema.sql).
    JANGAN pernah menaruh secret / service_role key di file ini. */
+/* MODE PREVIEW (sementara): tombol lewati login dengan data contoh untuk mengedit tampilan.
+   Tidak menyentuh Supabase atau data tersimpan, dan tidak pernah muncul di alamat online.
+   Matikan dengan mengubah menjadi false. */
+const PREVIEW_MODE = true;
+const LIVE_HOSTS = ['zakizagena.github.io'];
 const SUPABASE_URL = 'https://aaqjzxelzhyivoxxfrcn.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_8p-1B4qQGSKTT9sYuid6ng_3FzZH8fs';
 
@@ -295,12 +319,14 @@ try{
  try{ const bad = localStorage.getItem(KEY); if(bad) localStorage.setItem(KEY+'-rusak', bad); }catch(_){}
 }
 function save(){
+ if(me && me.preview){ showStore(); return; }
  try{ localStorage.setItem(KEY, JSON.stringify(state)); persistent = true; }
  catch(e){ persistent = false; }
  showStore(); schedulePush();
 }
 function showStore(){
  $('#switchBtn').hidden=!me; if(me) $('#switchBtn').textContent=`👤 ${me.name} ⇄`;
+ if(me && me.preview){ $('#store').textContent=`🧪 Mode Preview · ${me.name} · data contoh, tidak disimpan`; return; }
  if(me){ const n=pendingKeys().length;
   $('#store').textContent = `${me.name} · ` + (n||syncError ? `⏳ Belum tersinkron (${n})` : '● Tersinkron'+(lastSync?' '+lastSync:'')); return; }
  $('#store').textContent = persistent ? '● Tersimpan di perangkat ini' : '⚠ Mode sementara: data hilang saat ditutup, lakukan Export';
@@ -360,6 +386,9 @@ function cycleKey(date){
 function weeksOf(c){
  return [0,1,2,3].map(i=>({n:i+1, from:iso(addDays(dateOf(c.from),7*i)), to:i<3?iso(addDays(dateOf(c.from),7*i+6)):c.to}));
 }
+const GROUP_ICON = {A:'🍽️', B:'📚', C:'🏠', D:'🎓'};
+const openGroups = new Set();   /* kosong = semua tertutup */
+document.addEventListener('toggle', e => { const g=e.target.dataset && e.target.dataset.grp; if(g) e.target.open ? openGroups.add(g) : openGroups.delete(g); }, true);
 let period = {type:'cycle', anchor:today(), from:'', to:''};
 function semesterOf(key){
  const m=+key.slice(5), first=shiftKey(key, -((m-state.semStart+120)%6));
@@ -397,15 +426,23 @@ function renderFin(){
  const sem = semesterOf(cycleKey(r.to));
  let rows='';
  for(const [g,title] of Object.entries(GROUPS)){
-  rows += `<div class="group"><span>${title}</span></div>`;
-  for(const p of state.posts.filter(p=>p.group===g)){
+  const list=state.posts.filter(p=>p.group===g);
+  let over=0, items='';
+  for(const p of list){
    const six = p.period===6 && f<5.99;
    const used = sum(between(state.expenses, six?sem.from:r.from, six?sem.to:r.to).filter(e=>e.post===p.id));
    const cap = Math.round(p.amount*(six?6:f)), q = pct(used,cap);
-   rows += `<div class="post"><div class="between"><b>${esc(p.name)} ${p.period===6?'<span class="tag">bayar per semester</span>':''}</b><span><b>${rp(used)}</b> / ${rp(cap)}</span></div>
+   if(used>cap) over++;
+   items += `<div class="post"><div class="between"><b>${esc(p.name)} ${p.period===6?'<span class="tag">bayar per semester</span>':''}</b><span><b>${rp(used)}</b> / ${rp(cap)}</span></div>
    ${bar(q, used>cap?'bad':q>=80?'warn':'')}
    <div class="between"><small>${esc(p.note)}${six?` · ${span(sem.from,sem.to)}`:''}</small><small>${used>cap?'Lebih '+rp(used-cap):'Sisa '+rp(cap-used)} · ${q}%</small></div></div>`;
   }
+  const spent=sum(exp.filter(e=>list.some(p=>p.id===e.post)));
+  rows += `<details class="acc" data-grp="${g}" ${openGroups.has(g)?'open':''}><summary>
+   <span class="acc-ico" aria-hidden="true">${GROUP_ICON[g]}</span>
+   <span class="acc-txt"><b>${title}</b><small>${list.length} pos · terpakai ${rp(spent)}${over?` · <em>⚠ ${over} lewat plafon</em>`:''}</small></span>
+   <span class="acc-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+  </summary><div class="acc-body">${items}</div></details>`;
  }
  let breakdown='';
  if(period.type==='cycle' || period.type==='week'){
@@ -613,6 +650,17 @@ function renderCam(){
 
 /* ---------- Tab Kompetensi ---------- */
 const openLayers = new Set();
+let skiYear = 0;   /* 0 = ikuti tahun berjalan */
+const YEAR_PLAN = [
+ ['Matematika, fisika, listrik, dasar instrumentasi, programming','Python, MATLAB, Excel Advanced, SQL dasar, Git/GitHub, CAD','Technical English, presentasi, technical writing','3–5 proyek kecil: monitoring suhu, data logger, kalkulator Python, dashboard Excel, simulasi kontrol','Target IPK minimal 3.50, ideal 3.70+'],
+ ['Instrumentasi, PLC, HMI, SCADA, kontrol','Industrial networking, P&ID, proses, aktuator','2–3 proyek mayor: otomasi PLC, monitoring SCADA, kontrol suhu/pompa, sensor IoT','Mulai berperan aktif di organisasi'],
+ ['Internship dan proyek industri','Riset dan jejaring profesional','Advanced automation, OT/ICS, data analytics, industrial AI','Nilai peluang: Exposure × Responsibility × Learning × Mentorship'],
+ ['5–8 proyek berkualitas dan tugas akhir strategis','CV internasional satu halaman, LinkedIn, GitHub/portofolio','Bukti leadership dan relevansi industri','Siap melamar pekerjaan global atau studi lanjut']
+];
+function yearCard(y){
+ return `<b id="fTitle">${YEARS[y-1][0]}</b><p class="muted">Semester ${2*y-1}–${2*y}</p><ul class="plan">${YEAR_PLAN[y-1].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ ${y===state.bp.year?'<span class="tag">● Tahun berjalan</span>':`<button class="btn alt sm" data-act="setyear" data-v="${y}">Jadikan Year ${y} tahun berjalan</button>`}`;
+}
 const stageOf = (i,j) => num(state.skill.topics[i+'-'+j]||0,0,3);
 function renderSki(){
  const k=state.skill, L=state.bp.layers;
@@ -625,7 +673,10 @@ function renderSki(){
   <div class="card kpi"><small>Rata-rata 9 Layer (penilaian diri)</small><strong id="kSkill">${avg}%</strong>${bar(avg)}</div>
   <div class="card kpi"><small>Topik sampai tahap Apply</small><strong id="kApply">${applied} / ${total}</strong>${bar(pct(applied,total),'ok')}</div>
  </div>
- <div class="card"><h3>Fokus ${esc(YEARS[state.bp.year-1][0])}</h3><p class="muted">${YEARS[state.bp.year-1][1]}</p></div>
+ <div class="card"><h3>🗺️ Fokus per Tahun</h3>
+  <div class="seg">${[1,2,3,4].map(y=>`<button data-act="fyear" data-v="${y}" aria-pressed="${y===(skiYear||state.bp.year)}">Year ${y}${y===state.bp.year?' ●':''}</button>`).join('')}</div>
+  ${yearCard(skiYear||state.bp.year)}
+ </div>
  <div class="card"><h3>9-Layer Competency Stack</h3><p class="muted">Ketuk tiap level untuk mengisi topik dan bukti.</p>
   ${LAYERS.map((l,i)=>`<div class="post"><div class="between"><b>L0${i+1} · ${l[0]}</b><b id="lv${i}">${L[i]}%</b></div>${bar(L[i])}<small>${l[1]}</small>
   <details data-open="${i}" ${openLayers.has(i)?'open':''}><summary>${TOPICS[i].filter((_,j)=>stageOf(i,j)>0).length} dari ${TOPICS[i].length} topik sudah dimulai</summary>
@@ -873,7 +924,7 @@ function pendingKeys(){
 const allowed = k => me.role==='parent' || !/^(cfg|inc):/.test(k);
 const storeBase = () => { try{ localStorage.setItem(BASE_KEY, JSON.stringify(base)); }catch(e){} };
 const run = fn => queue = queue.then(fn).then(()=>{ syncError=false; }).catch(e=>{ console.warn('sync',e&&e.message); syncError=true; }).then(showStore);
-function schedulePush(){ if(!me) return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>run(push),700); }
+function schedulePush(){ if(!me || me.preview) return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>run(push),700); }
 async function push(){
  const local=flatten(state), keys=pendingKeys().filter(allowed);
  const up=keys.filter(k=>k in local), del=keys.filter(k=>!(k in local));
@@ -917,7 +968,7 @@ let stale=false;
 const typing = () => { const a=document.activeElement; return !!a && !!a.closest('main') && /INPUT|TEXTAREA|SELECT/.test(a.tagName); };
 function refresh(){ if(typing()){ stale=true; return; } stale=false; hhYear=hhYear||'1'; renderAll(); }
 document.addEventListener('focusout', ()=>setTimeout(()=>{ if(stale) refresh(); },150));
-const syncNow = () => { if(me) run(async()=>{ await pull(); await push(); }); };
+const syncNow = () => { if(me && !me.preview) run(async()=>{ await pull(); await push(); }); };
 const later = () => { clearTimeout(pullTimer); pullTimer=setTimeout(syncNow,600); };
 
 function showLogin(msg){ $('#login').hidden=false; const e=$('#loginErr'); e.hidden=!msg; e.textContent=msg||''; }
@@ -955,7 +1006,7 @@ async function doLogout(){
 }
 ACT.switchUser=()=>modal(`<h3>⇄ Ganti Pengguna</h3><p class="sub">Sekarang masuk sebagai <b>${esc(me.name)}</b>.</p>
  <form data-form="switch"><label>Ganti ke<select name="who" required>${options([['ayah','Ayah'],['bunda','Bunda'],['afeef','Afeef']].filter(o=>o[1]!==me.name))}</select></label>
- <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+ <label>Password<span class="pw"><input name="password" type="password" autocomplete="current-password" required><button type="button" data-act="eye" aria-label="Tampilkan password" aria-pressed="false">👁️</button></span></label>
  <div class="row"><button class="btn">Masuk</button><button type="button" class="btn alt" data-act="close">Batal</button></div></form>`);
 FORM.switch=async f=>{
  const email=f.who.value+'@example.com', password=f.elements.password.value;
@@ -967,6 +1018,7 @@ FORM.switch=async f=>{
 };
 ACT.logout=()=>ask('Keluar dari akun di perangkat ini?', doLogout);
 FORM.login=async f=>{
+ if(!sb) return showLogin('Layanan sinkron tidak bisa dimuat di sini. Gunakan Mode Preview atau buka alamat online.');
  const {data,error}=await sb.auth.signInWithPassword({email:f.who.value+'@example.com', password:f.elements.password.value});
  f.elements.password.value='';
  if(error) return showLogin('Password salah, atau tidak ada koneksi.');
@@ -982,6 +1034,44 @@ function renderEbk(){
  <div class="card"><a class="btn" href="${EBOOK}" target="_blank" rel="noopener">📖 Buka eBook (flipbook)</a>
  <p class="muted" style="margin-top:8px">38 halaman, sekitar 8 MB. Sebaiknya pakai Wi-Fi saat pertama kali membuka.</p></div>`;
 }
+ACT.fyear=el=>{ skiYear=+el.dataset.v; renderSki(); };
+ACT.setyear=el=>ask(`Ubah tahun berjalan menjadi Year ${el.dataset.v}?`, ()=>{ state.bp.year=+el.dataset.v; hhYear=el.dataset.v; skiYear=0; save(); renderSki(); });
+ACT.eye=el=>{
+ const i=el.previousElementSibling, show=i.type==='password';
+ i.type=show?'text':'password';
+ el.setAttribute('aria-pressed',show); el.setAttribute('aria-label',show?'Sembunyikan password':'Tampilkan password');
+};
+
+/* ---------- Mode Preview: semua angka di bawah adalah CONTOH ---------- */
+const previewAllowed = () => PREVIEW_MODE && !LIVE_HOSTS.includes(location.hostname);
+function dummyState(){
+ const s=defaults(), ago=n=>iso(addDays(new Date(),-n));
+ const fake={makan:1000000,bensin:200000,laundry:200000,nugas:500000,sabun:200000,buku:100000,praktikum:300000,kompetensi:200000,kos:1500000,ipl:500000,listrik:200000,air:100000,ukt:1000000,ipi:500000};
+ s.posts.forEach(p=>{ p.amount=fake[p.id]; p.note='Angka contoh'; });
+ for(let i=0;i<6;i++) s.expenses.push({id:'pe'+i,date:ago(i),post:['makan','bensin','makan','laundry','buku','nugas'][i],amount:[25000,75000,20000,36000,95000,30000][i],note:'Contoh'});
+ for(let i=0;i<5;i++) s.incomes.push({id:'pi'+i,date:ago(i*7),amount:1000000,note:'Contoh transfer pekanan'});
+ for(let i=0;i<7;i++){ const done={}; s.worship.items.slice(0,[8,7,9,6,8,10,5][i]).forEach(w=>done[w.id]=1); s.worship.days[ago(i)]={done,total:s.worship.items.length,note:''}; }
+ s.worship.logs[periodInfo('w',today()).key]={kajian:[today()]};
+ s.campus.ipk='3.60'; s.campus.orgs[0].status='Aktif'; s.campus.orgs[1].status='Aktif';
+ s.campus.comps=[{id:'pc1',year:academicYear(),name:'Contoh lomba',result:'Peserta',link:''}];
+ s.bp.layers=[45,30,20,10,5,15,5,10,25]; s.bp.projects[0].status=2;
+ s.skill.topics={'0-0':3,'0-4':2,'1-0':1}; s.skill.speak=1; s.skill.eng=1;
+ return s;
+}
+function enterPreview(name){
+ me={name,role:name==='Afeef'?'student':'parent',preview:true};
+ parent=me.role==='parent'; $('#login').hidden=true; renderAll();
+}
+ACT.preview=()=>{ if(!previewAllowed()) return; state=dummyState(); enterPreview('Ayah'); };
+const realSwitch=ACT.switchUser;
+ACT.switchUser=()=>{
+ if(!(me && me.preview)) return realSwitch();
+ enterPreview({Ayah:'Bunda',Bunda:'Afeef',Afeef:'Ayah'}[me.name]); toast('Preview sebagai '+me.name);
+};
+const realLogout=ACT.logout;
+ACT.logout=()=>{ if(me && me.preview) return location.reload(); realLogout(); };
+$('#previewBtn').hidden=!previewAllowed();
+
 const RENDER = {ebk:renderEbk, fin:renderFin, wor:renderWor, cam:renderCam, ski:renderSki, bp:renderBp};
 let current = 'fin';
 function showTab(id){

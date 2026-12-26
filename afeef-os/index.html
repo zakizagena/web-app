@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2B46">
+<title>AFEEF-OS — Finance, Worship, Campus &amp; Blueprint Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2B46;--cyan:#00A8E8;--cyan-ink:#006C96;--gold:#D4AF37;--bg:#F8FAFC;--card:#fff;--ink:#0F172A;--mute:#475569;--line:#E2E8F0;--ok:#0F7A4D;--warn:#92600A;--bad:#B42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:calc(76px + env(safe-area-inset-bottom));font-size:15px}
+header{background:var(--navy);color:#fff;padding:14px 16px;border-bottom:3px solid var(--gold)}
+.wrap{max-width:1100px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:1.35rem;font-weight:800;letter-spacing:.04em}
+h1 span{color:var(--cyan)}
+header p{font-size:.75rem;color:#CBD5E1}
+#store{font-size:.68rem;color:var(--gold)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:grid;grid-template-columns:repeat(5,1fr);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;color:#CBD5E1;font:600 .68rem inherit;font-family:inherit;padding:10px 1px 12px;border-top:3px solid transparent;cursor:pointer}
+nav button b{display:block;font-size:1.25rem;line-height:1.3}
+nav button[aria-selected=true]{color:#fff;border-top-color:var(--cyan);background:#163A5C}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.tab{display:none}.tab.on{display:block}
+h2{font-size:1.15rem;color:var(--navy);margin-bottom:2px;font-weight:800}
+h3{font-size:.98rem;color:var(--navy);font-weight:700;margin-bottom:8px}
+.sub{color:var(--mute);font-size:.82rem;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,43,70,.06)}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.grid>*{min-width:0}.grid .card{margin:0}.grid{margin-bottom:12px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{border-top:4px solid var(--cyan)}
+.kpi small{display:block;color:var(--mute);font-size:.74rem;font-weight:600}
+.kpi strong{display:block;font-size:1.08rem;color:var(--navy);word-break:break-word}
+.kpi em{display:block;font-style:normal;font-size:.7rem;color:var(--mute)}
+label{display:block;font-size:.76rem;font-weight:600;color:var(--mute);margin-bottom:8px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #CBD5E1;border-radius:9px;padding:9px 10px;margin-top:3px;min-width:0}
+textarea{min-height:66px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--cyan);outline-offset:1px}
+input[type=range]{padding:0;border:0;accent-color:var(--cyan-ink);height:32px}
+input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--cyan-ink);flex:none}
+.btn{font:700 .84rem inherit;font-family:inherit;border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:#fff;cursor:pointer}
+.btn.alt{background:#E2E8F0;color:var(--navy)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.sm{padding:6px 10px;font-size:.76rem}
+.btn.bad{background:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 10px}
+.bar{height:9px;background:#E2E8F0;border-radius:9px;overflow:hidden;margin:4px 0}
+.bar i{display:block;height:100%;background:var(--cyan);border-radius:9px}
+.bar i.warn{background:var(--gold)}.bar i.bad{background:var(--bad)}.bar i.ok{background:var(--ok)}
+.post{padding:9px 0;border-bottom:1px solid var(--line)}
+.post .between{font-size:.86rem}
+.post small,.muted{color:var(--mute);font-size:.76rem}
+.group{margin-top:12px;font-weight:800;color:var(--navy);font-size:.82rem;display:flex;justify-content:space-between;gap:8px}
+.tag{display:inline-block;font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:99px;background:#E0F5FD;color:var(--cyan-ink)}
+.tag.core{background:var(--gold);color:var(--navy)}
+.alert{border-radius:10px;padding:10px 12px;font-size:.84rem;margin-bottom:12px;border:1px solid}
+.alert.ok{background:#ECFDF5;border-color:#A7F3D0;color:var(--ok)}
+.alert.warn{background:#FFFBEB;border-color:#FDE68A;color:var(--warn)}
+.alert.bad{background:#FEF3F2;border-color:#FECDCA;color:var(--bad)}
+.check{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--ink);font-weight:600;margin:0;cursor:pointer}
+.check span{flex:1}
+.chart{display:flex;gap:6px;align-items:flex-end;height:150px}
+.chart button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;font:600 .66rem inherit;font-family:inherit;color:var(--mute);cursor:pointer}
+.chart i{width:100%;max-width:38px;background:var(--cyan);border-radius:5px 5px 0 0;min-height:3px}
+.chart .sel i{background:var(--navy)}
+.hero{background:var(--navy);color:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.hero b{color:var(--gold)}
+.hero p{font-size:.8rem;color:#CBD5E1}
+.big{font-size:2.2rem;font-weight:800;color:var(--navy);line-height:1.1}
+details{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+summary{cursor:pointer;font-weight:700;font-size:.82rem;color:var(--cyan-ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:.8rem}
+.tbl td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.num{text-align:right;white-space:nowrap;font-weight:700}
+a{color:var(--cyan-ink)}
+#modal{position:fixed;inset:0;background:rgba(8,20,34,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#modal.on{display:flex}
+#modal>div{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:430px;max-height:90vh;overflow:auto}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--navy);color:#fff;padding:9px 16px;border-radius:99px;font-size:.82rem;display:none;z-index:60;border:1px solid var(--gold);max-width:92vw;text-align:center}
+.seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding:3px}
+.seg button{flex:1;white-space:nowrap;font:700 .8rem inherit;font-family:inherit;border:1.5px solid #CBD5E1;background:#fff;color:var(--navy);border-radius:99px;padding:8px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.scroll{overflow-x:auto}
+#login{position:fixed;inset:0;background:var(--navy);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#login[hidden]{display:none}
+#login .card{width:100%;max-width:380px}
+@media(min-width:760px){
+ body{padding-bottom:30px}
+ nav{position:sticky;top:0;bottom:auto;display:flex;justify-content:center;padding:0}
+ nav button{padding:10px 20px;font-size:.86rem}
+ nav button b{display:inline;font-size:1rem;margin-right:6px}
+ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap head">
+  <div>
+   <h1>AFEEF<span>-OS</span></h1>
+   <p>Finance · Worship · Campus · Blueprint Hub</p>
+   <div id="store"></div>
+  </div>
+  <button class="btn gold sm" data-act="settings">⚙️ Pengaturan</button>
+ </div>
+</header>
+<nav role="tablist">
+ <button role="tab" data-tab="fin"><b>💰</b>Keuangan</button>
+ <button role="tab" data-tab="wor"><b>🕌</b>Ibadah</button>
+ <button role="tab" data-tab="cam"><b>🎓</b>Kampus</button>
+ <button role="tab" data-tab="ski"><b>🛠️</b>Kompetensi</button>
+ <button role="tab" data-tab="bp"><b>🧭</b>Blueprint</button>
+</nav>
+<main>
+ <section class="tab" id="fin"></section>
+ <section class="tab" id="wor"></section>
+ <section class="tab" id="cam"></section>
+ <section class="tab" id="ski"></section>
+ <section class="tab" id="bp"></section>
+</main>
+<div id="login" hidden><form data-form="login" class="card">
+ <h2>Masuk AFEEF-OS</h2><p class="sub">Khusus Afeef, Ayah, dan Bunda.</p>
+ <label>Email<input name="email" type="email" autocomplete="username" required></label>
+ <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+ <p class="alert bad" id="loginErr" hidden></p>
+ <button class="btn" style="width:100%">Masuk</button>
+</form></div>
+<div id="modal"><div id="mbox" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+/* Sinkronisasi Supabase. Kunci "publishable" memang aman dipublikasikan:
+   akses data dijaga Row Level Security (lihat supabase/schema.sql).
+   JANGAN pernah menaruh secret / service_role key di file ini. */
+const SUPABASE_URL = 'https://aaqjzxelzhyivoxxfrcn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8p-1B4qQGSKTT9sYuid6ng_3FzZH8fs';
+
+/* ---------- Data referensi ---------- */
+const KEY = 'afeef-os-v1';
+const GROUPS = {A:'A. Rutin', B:'B. Non-Rutin / Pengembangan Diri', C:'C. Akomodasi', D:'D. UKT + IPI'};
+// [id, grup, nama, plafon per bulan, periode bayar (bulan), keterangan] — nominal & keterangan dimuat dari database (tidak disimpan di kode)
+const POSTS = [
+ ['makan','A','Makan',0,1,''],
+ ['bensin','A','Bensin',0,1,''],
+ ['laundry','A','Laundry',0,1,''],
+ ['nugas','A','Nugas & Kegiatan Kampus',0,1,''],
+ ['sabun','A','Sabun, Odol, dll.',0,1,''],
+ ['buku','B','Buku',0,1,''],
+ ['praktikum','B','Praktikum',0,1,''],
+ ['kompetensi','B','Kompetensi',0,1,''],
+ ['kos','C','Sewa Apartemen/Kos',0,6,''],
+ ['ipl','C','IPL',0,1,''],
+ ['listrik','C','PLN Listrik',0,1,''],
+ ['air','C','PDAM Air',0,1,''],
+ ['ukt','D','UKT',0,6,''],
+ ['ipi','D','Cicilan IPI',0,6,'']
+];
+const WORSHIP = ['Shalat Subuh tepat waktu / berjamaah','Shalat Dzuhur tepat waktu / berjamaah','Shalat Ashar tepat waktu / berjamaah','Shalat Maghrib tepat waktu / berjamaah','Shalat Isya tepat waktu / berjamaah','Tilawah Al-Qur\'an harian','Dzikir pagi','Dzikir petang','Shalat Dhuha','Shalat Tahajud'];
+const ORGS = [
+ ['hima','HIMA Teknik Instrumentasi','Core: teamwork, project, leadership, jejaring jurusan'],
+ ['robot','ITS Robotics','Automation, control, embedded, sensor, kompetisi'],
+ ['cyber','UKM Cyber Security','Fondasi network & security untuk OT/ICS'],
+ ['nalar','UKM Penalaran','Riset, critical thinking, karya tulis'],
+ ['ieee','IEEE Student Branch ITS','Seminar, networking teknis, profesional'],
+ ['spe','SPE ITS Student Chapter','Exposure & jejaring industri energi'],
+ ['tdc','TDC ITS','Inovasi, pitching, technopreneurship'],
+ ['ifls','IFLS / MUN','English, presentasi, negosiasi']
+];
+const ROLES = ['Member','Staff','PIC','Coordinator','Project Leader','Manager','Technical Leader'];
+const LAYERS = [
+ ['Engineering Foundation','Math, physics, electrical, programming; Python, MATLAB, SQL, Git'],
+ ['Instrumentation Engineering','Sensor, transmitter, kalibrasi, DAQ, control valve, P&ID'],
+ ['Automation & Control','PLC, HMI, SCADA, DCS, Modbus, OPC UA'],
+ ['Advanced Control','PID, cascade, feedforward, MPC, process modeling'],
+ ['OT/ICS Cybersecurity','Arsitektur ICS, segmentasi, IEC 62443 awareness'],
+ ['Industrial Digitalization & Data','Historian, dashboard, IIoT, digital twin'],
+ ['Industrial AI','Anomaly detection, predictive maintenance, forecasting'],
+ ['Energy Domain','Oil & gas, LNG, power, renewable, process safety'],
+ ['Human & Leadership','Komunikasi, teamwork, negosiasi, decision making']
+];
+const PROJECTS = [
+ ['Industrial Temperature Control','Sensor → PID → PLC → HMI'],
+ ['PLC-Based Process Automation','PLC → Actuator → HMI → Safety'],
+ ['SCADA Monitoring System','PLC → Network → SCADA → Historian'],
+ ['Industrial Data Analytics','Python → Data → Visualization → Insight'],
+ ['Predictive Maintenance','Sensor/Historical Data → ML → Prediction'],
+ ['OT/ICS Cybersecurity Architecture','PLC → SCADA → Network → Segmentation → Security'],
+ ['Energy Optimization','Measurement → Data → Analysis → Optimization → Saving'],
+ ['Digital Twin','Physical System → Model → Simulation → Real-time Data']
+];
+const STATUS = ['Belum Mulai','Riset','Build','Dokumentasi','Selesai'];
+const CASE = ['Problem','Engineering Approach','Technology','Implementation','Result','Impact'];
+const HH = ['What can you build?','What engineering problems can you solve?','What measurable impact have you created?','What industrial experience do you have?','Who in the industry knows your capability?','Can you communicate your engineering ideas globally?','Why should a global company choose you?'];
+const YEARS = [
+ ['Year 1 — Build the Foundation','Matematika, fisika, elektro, programming. 3–5 proyek kecil.'],
+ ['Year 2 — Build the Engineer','Instrumentasi, PLC/HMI/SCADA, kontrol, networking. 2–3 proyek mayor.'],
+ ['Year 3 — Enter the Industry','Internship, riset, OT/ICS, analytics, jejaring profesional.'],
+ ['Year 4 — Become Globally Employable','Tugas akhir strategis, portofolio, CV, LinkedIn/GitHub.']
+];
+
+const TOPICS = [
+ ['Matematika & kalkulus','Statistika','Fisika','Listrik & elektronika','Programming (Python, MATLAB/Simulink)','Pengukuran','Excel Advanced & SQL','Git/GitHub'],
+ ['Sensor & transmitter','Kalibrasi','Signal conditioning & DAQ','Control valve & aktuator','P&ID dan instrument drawing','Datasheet, loop diagram, spesifikasi'],
+ ['PLC','HMI','SCADA','DCS','Industrial networking (Modbus, Profibus, Ethernet/IP, OPC UA)','Process control'],
+ ['PID','Cascade & feedforward','Ratio, split-range, override','Process dynamics & modeling','MPC & optimization'],
+ ['Arsitektur OT/ICS','Keamanan PLC/DCS/SCADA','Network segmentation','Secure remote access & monitoring','IEC 62443 awareness'],
+ ['Analitik Python & SQL','Historian & dashboard','IIoT','Digital twin','Predictive maintenance'],
+ ['Anomaly detection','Fault diagnosis','Forecasting','Optimasi proses & energi','Computer vision'],
+ ['Oil, gas & LNG','Petrokimia & industri proses','Power & renewable','Reliability & maintenance','Process safety','Efisiensi energi'],
+ ['Komunikasi & public speaking','Teamwork & leadership','Negosiasi & conflict management','Critical thinking & decision making','Project management','Professional networking']
+];
+const STAGES = ['Belum','Learn','Build','Apply'];
+const CERT_STAGES = ['Learn','Build','Apply','Certify (selesai)'];
+const CERT_AREAS = ['PLC / Automation','Industrial Networking','Cybersecurity / IEC 62443','Cloud / Data','Project Management','HSE / K3','Training industri'];
+const SPEAK = ['Belum dinilai','1 · Explain','2 · Present','3 · Defend','4 · Influence'];
+const ENGLISH = ['Belum dinilai','1 · Technical English','2 · Professional English','3 · Executive English'];
+// id, nama, frekuensi (w = pekanan, m = bulanan), target
+const PERIODIC = [['kajian','Ikut kajian sunnah','w',1],['kahfi','Baca Surah Al-Kahfi (Jumat)','w',1],['senkam','Puasa sunnah Senin/Kamis','w',1],['bidh','Puasa Ayyamul Bidh','m',3],['sedekah','Sedekah','m',1]];
+
+/* ---------- State & penyimpanan aman ---------- */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+function defaults(){
+ return {
+  app:'AFEEF-OS', v:2, pin:'1234', semStart:2, startDay:25, weekly:0,
+  skill:{topics:{}, notes:{}, certs:[], speak:0, eng:0},
+  posts: POSTS.map(p => ({id:p[0],group:p[1],name:p[2],amount:p[3],period:p[4],note:p[5]})),
+  expenses:[], incomes:[],
+  worship:{items:WORSHIP.map((name,i)=>({id:'w'+i,name})), days:{}, periodic:PERIODIC.map(p=>({id:p[0],name:p[1],freq:p[2],target:p[3],since:''})), logs:{}},
+  campus:{orgs:ORGS.map(o=>({id:o[0],name:o[1],desc:o[2],status:'Opsi',role:'Member'})), ips:{}, ipk:'', comps:[]},
+  bp:{year:1, layers:LAYERS.map(()=>0), projects:PROJECTS.map(()=>({status:0,github:'',linkedin:'',cs:{}})), hh:{}, audit:{}}
+ };
+}
+const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+const num = (x,min,max) => Math.min(max, Math.max(min, Number.isFinite(+x) ? +x : min));
+const arr = x => Array.isArray(x) ? x.filter(isObj) : [];
+const obj = x => isObj(x) ? x : {};
+const safeId = x => /^[\w-]{1,40}$/.test(x) ? String(x) : uid();
+const isDate = x => /^\d{4}-\d{2}-\d{2}$/.test(x);
+function normalize(raw){
+ const d = defaults(); if(!isObj(raw)) return d;
+ const w = obj(raw.worship), c = obj(raw.campus), b = obj(raw.bp);
+ d.pin = /^\d{4,8}$/.test(raw.pin) ? raw.pin : d.pin;
+ d.semStart = num(raw.semStart || 2,1,6);
+ d.startDay = Math.round(num(raw.startDay || 25,1,28));
+ d.weekly = num(raw.weekly || 0,0,1e12);
+ const k = obj(raw.skill);
+ d.skill = {topics:obj(k.topics), notes:obj(k.notes), speak:num(k.speak||0,0,4), eng:num(k.eng||0,0,3),
+  certs:arr(k.certs).map(x=>({id:safeId(x.id),name:String(x.name||''),area:CERT_AREAS.includes(x.area)?x.area:CERT_AREAS[0],stage:num(x.stage||0,0,3),link:String(x.link||'')}))};
+ if(Array.isArray(w.periodic)) d.worship.periodic = arr(w.periodic).map(x=>({id:safeId(x.id),name:String(x.name||''),freq:x.freq==='m'?'m':'w',target:Math.round(num(x.target||1,1,31)),since:isDate(x.since)?x.since:''}));
+ d.worship.logs = obj(w.logs);
+ d.posts.forEach(p => { const s = arr(raw.posts).find(x=>x.id===p.id); if(s){ p.amount = num(s.amount,0,1e12); if(typeof s.note==='string') p.note = s.note; } });
+ const money = (list, extra) => arr(list).filter(x=>isDate(x.date)).map(x => ({id:safeId(x.id), date:x.date, amount:num(x.amount,0,1e12), note:String(x.note||''), ...extra(x)}));
+ d.expenses = money(raw.expenses, x=>({post: d.posts.some(p=>p.id===x.post) ? x.post : 'makan'}));
+ d.incomes = money(raw.incomes, ()=>({}));
+ if(Array.isArray(w.items)) d.worship.items = arr(w.items).map(x=>({id:safeId(x.id),name:String(x.name||'')}));
+ d.worship.days = obj(w.days);
+ if(Array.isArray(c.orgs)) d.campus.orgs = arr(c.orgs).map(o=>({id:safeId(o.id),name:String(o.name||''),desc:String(o.desc||''),status:['Opsi','Aktif','Selesai'].includes(o.status)?o.status:'Opsi',role:ROLES.includes(o.role)?o.role:'Member'}));
+ d.campus.ips = obj(c.ips); d.campus.ipk = c.ipk || '';
+ d.campus.comps = arr(c.comps).map(x=>({id:safeId(x.id),year:num(x.year,2020,2100),name:String(x.name||''),result:String(x.result||''),link:String(x.link||'')}));
+ d.bp.year = num(b.year || 1,1,4);
+ if(Array.isArray(b.layers)) d.bp.layers = LAYERS.map((_,i)=>num(b.layers[i],0,100));
+ if(Array.isArray(b.projects)) d.bp.projects = d.bp.projects.map((p,i)=>{const s=obj(b.projects[i]);return {status:num(s.status,0,4),github:String(s.github||''),linkedin:String(s.linkedin||''),cs:obj(s.cs)};});
+ d.bp.hh = obj(b.hh); d.bp.audit = obj(b.audit);
+ return d;
+}
+let persistent = true, state;
+try{
+ localStorage.setItem(KEY+'-t','1'); localStorage.removeItem(KEY+'-t');
+}catch(e){ persistent = false; }
+try{
+ const s = localStorage.getItem(KEY);
+ state = normalize(s ? JSON.parse(s) : null);
+}catch(e){
+ state = defaults();
+ try{ const bad = localStorage.getItem(KEY); if(bad) localStorage.setItem(KEY+'-rusak', bad); }catch(_){}
+}
+function save(){
+ try{ localStorage.setItem(KEY, JSON.stringify(state)); persistent = true; }
+ catch(e){ persistent = false; }
+ showStore(); schedulePush();
+}
+function showStore(){
+ if(me){ const n=pendingKeys().length;
+  $('#store').textContent = `${me.name} · ` + (n||syncError ? `⏳ Belum tersinkron (${n})` : '● Tersinkron'+(lastSync?' '+lastSync:'')); return; }
+ $('#store').textContent = persistent ? '● Tersimpan di perangkat ini' : '⚠ Mode sementara: data hilang saat ditutup, lakukan Export';
+}
+
+/* ---------- Util ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => (n<0?'−':'') + 'Rp' + Math.abs(Math.round(n)).toLocaleString('id-ID');
+const digits = s => Number(String(s).replace(/\D/g,'')) || 0;
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => iso(new Date());
+const dateOf = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d||1); };
+const fmtDate = s => dateOf(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const sum = a => a.reduce((t,x)=>t+x.amount,0);
+const pct = (a,b) => b>0 ? Math.round(a/b*100) : 0;
+const bar = (p,cls) => `<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i class="${cls||''}" style="width:${Math.min(100,p)}%"></i></div>`;
+const url = s => /^https?:\/\/\S+$/i.test(s) ? `<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">Buka ↗</a>` : '';
+const options = (list, sel) => list.map(([v,t]) => `<option value="${esc(v)}" ${String(v)===String(sel)?'selected':''}>${esc(t)}</option>`).join('');
+let toastTimer;
+function toast(m){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.display='none',2600); }
+
+/* Modal buatan sendiri: alert/confirm/prompt diblokir di sandbox preview */
+function modal(html){ $('#mbox').innerHTML = html; $('#modal').classList.add('on'); const f=$('#mbox input'); if(f) f.focus(); }
+function closeModal(){ $('#modal').classList.remove('on'); $('#mbox').innerHTML=''; }
+let onYes = null;
+function ask(text, fn){ onYes = fn; modal(`<h3>Konfirmasi</h3><p class="sub">${esc(text)}</p><div class="row"><button class="btn bad" data-act="yes">Ya, lanjutkan</button><button class="btn alt" data-act="close">Batal</button></div>`); }
+
+let parent = false, afterPin = null;
+function needParent(fn){
+ if(me && me.role!=='parent') return toast('Hanya Ayah/Bunda yang bisa melakukan ini.');
+ if(parent) return fn();
+ afterPin = fn;
+ modal(`<h3>🔒 Mode Orang Tua</h3><form data-form="pin"><label>Masukkan PIN<input name="pin" type="password" inputmode="numeric" autocomplete="off" required></label><div class="row"><button class="btn">Buka</button><button type="button" class="btn alt" data-act="close">Batal</button></div></form>`);
+}
+
+/* ---------- Tab 1: Keuangan (periode anggaran mulai tanggal 25) ---------- */
+const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const dayCount = (a,b) => Math.round((dateOf(b)-dateOf(a))/864e5)+1;
+const fmtShort = s => dateOf(s).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+const span = (a,b) => `${a.slice(0,4)===b.slice(0,4)?fmtShort(a):fmtDate(a)} – ${fmtDate(b)}`;
+const monthName = k => dateOf(k+'-01').toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+const shiftKey = (k,n) => { const [y,m]=k.split('-').map(Number); return iso(new Date(y,m-1+n,1)).slice(0,7); };
+/* Siklus = tgl 25 s.d. tgl 24 bulan berikutnya, dinamai menurut bulan berakhirnya */
+function cycle(key){
+ const [y,m]=key.split('-').map(Number), S=state.startDay;
+ const a = S===1 ? new Date(y,m-1,1) : new Date(y,m-2,S);
+ return {key, from:iso(a), to:iso(new Date(a.getFullYear(), a.getMonth()+1, S-1))};
+}
+function cycleKey(date){
+ const d=dateOf(date), S=state.startDay;
+ return iso(new Date(d.getFullYear(), d.getMonth() + (S>1 && d.getDate()>=S ? 1 : 0), 1)).slice(0,7);
+}
+/* 4 pekan transfer per siklus; pekan ke-4 menampung sisa hari */
+function weeksOf(c){
+ return [0,1,2,3].map(i=>({n:i+1, from:iso(addDays(dateOf(c.from),7*i)), to:i<3?iso(addDays(dateOf(c.from),7*i+6)):c.to}));
+}
+let period = {type:'cycle', anchor:today(), from:'', to:''};
+function semesterOf(key){
+ const m=+key.slice(5), first=shiftKey(key, -((m-state.semStart+120)%6));
+ return {from:cycle(first).from, to:cycle(shiftKey(first,5)).to};
+}
+function range(){
+ const k=cycleKey(period.anchor), c=cycle(k);
+ if(period.type==='week'){ const w=weeksOf(c).find(w=>period.anchor>=w.from && period.anchor<=w.to); return {...w, label:`Pekan ${w.n} · siklus ${monthName(k)}`}; }
+ if(period.type==='sem'){ const r=semesterOf(k); return {...r, label:'Semester'}; }
+ if(period.type==='year') return {from:cycle(k.slice(0,4)+'-01').from, to:cycle(k.slice(0,4)+'-12').to, label:'Tahun anggaran '+k.slice(0,4)};
+ if(period.type==='custom') return {from:period.from, to:period.to, label:'Rentang pilihan'};
+ return {...c, label:'Siklus '+monthName(k)};
+}
+/* Berapa "bulan anggaran" yang tercakup dalam rentang */
+function factorOf(from,to){
+ let total=0, k=cycleKey(from);
+ for(let i=0;i<600;i++){
+  const c=cycle(k); if(c.from>to) break;
+  const a=from>c.from?from:c.from, b=to<c.to?to:c.to;
+  if(a<=b) total+=dayCount(a,b)/dayCount(c.from,c.to);
+  k=shiftKey(k,1);
+ }
+ return total;
+}
+const weeklyRef = () => state.weekly || Math.round(sum(state.posts.filter(p=>p.period===1))/4);
+const between = (list,a,b) => list.filter(x=>x.date>=a && x.date<=b);
+function renderFin(){
+ const r=range(), inc=between(state.incomes,r.from,r.to), exp=between(state.expenses,r.from,r.to);
+ const carry = sum(state.incomes.filter(x=>x.date<r.from)) - sum(state.expenses.filter(x=>x.date<r.from));
+ const left = carry + sum(inc) - sum(exp);
+ const f = factorOf(r.from,r.to);
+ const monthly = state.posts.filter(p=>p.period===1);
+ const usedM = sum(exp.filter(e=>monthly.some(p=>p.id===e.post)));
+ const capM = Math.round(sum(monthly)*f), absorb = pct(usedM,capM);
+ const sem = semesterOf(cycleKey(r.to));
+ let rows='';
+ for(const [g,title] of Object.entries(GROUPS)){
+  rows += `<div class="group"><span>${title}</span></div>`;
+  for(const p of state.posts.filter(p=>p.group===g)){
+   const six = p.period===6 && f<5.99;
+   const used = sum(between(state.expenses, six?sem.from:r.from, six?sem.to:r.to).filter(e=>e.post===p.id));
+   const cap = Math.round(p.amount*(six?6:f)), q = pct(used,cap);
+   rows += `<div class="post"><div class="between"><b>${esc(p.name)} ${p.period===6?'<span class="tag">bayar per semester</span>':''}</b><span><b>${rp(used)}</b> / ${rp(cap)}</span></div>
+   ${bar(q, used>cap?'bad':q>=80?'warn':'')}
+   <div class="between"><small>${esc(p.note)}${six?` · ${span(sem.from,sem.to)}`:''}</small><small>${used>cap?'Lebih '+rp(used-cap):'Sisa '+rp(cap-used)} · ${q}%</small></div></div>`;
+  }
+ }
+ let breakdown='';
+ if(period.type==='cycle' || period.type==='week'){
+  const ref=weeklyRef(), now=today();
+  breakdown = `<div class="card"><h3>📅 Transfer Pekanan — siklus ${monthName(cycleKey(period.anchor))}</h3>
+   <p class="muted">Acuan ${rp(ref)} per pekan${state.weekly?'':' (otomatis: pos bulanan ÷ 4)'}.</p>
+   ${weeksOf(cycle(cycleKey(period.anchor))).map(w=>{
+    const i=sum(between(state.incomes,w.from,w.to)), o=sum(between(state.expenses,w.from,w.to));
+    const [cls,txt] = i>=ref&&i>0?['ok','Diterima']:i>0?['warn','Kurang '+rp(ref-i)]:w.from>now?['','Terjadwal']:['warn','Belum dicatat'];
+    return `<div class="post" data-week="${w.n}"><div class="between"><b>Pekan ${w.n} · ${fmtShort(w.from)} – ${fmtShort(w.to)}</b><span class="tag" style="${cls==='warn'?'background:#FFFBEB;color:var(--warn)':cls==='ok'?'background:#ECFDF5;color:var(--ok)':''}">${txt}</span></div>
+    <div class="between"><small>Masuk ${rp(i)}</small><small>Terpakai ${rp(o)}</small></div>${bar(pct(o,i||ref), o>(i||ref)?'bad':'')}</div>`;}).join('')}</div>`;
+ } else {
+  let k=cycleKey(r.from), trs='';
+  for(let n=0;n<60 && cycle(k).from<=r.to;n++, k=shiftKey(k,1)){
+   const c=cycle(k), a=c.from>r.from?c.from:r.from, b=c.to<r.to?c.to:r.to;
+   const i=sum(between(state.incomes,a,b)), o=sum(between(state.expenses,a,b));
+   trs+=`<tr><td>${monthName(k)}<br><span class="muted">${fmtShort(a)} – ${fmtShort(b)}</span></td><td class="num" style="color:var(--ok)">${rp(i)}</td><td class="num">${rp(o)}</td></tr>`;
+  }
+  breakdown=`<div class="card scroll"><h3>📊 Ringkasan per Siklus</h3><table class="tbl"><tr><td><b>Siklus</b></td><td class="num">Masuk</td><td class="num">Terpakai</td></tr>${trs}</table></div>`;
+ }
+ const tx=[...exp.map(e=>({...e,type:'expenses'})),...inc.map(e=>({...e,type:'incomes'}))].sort((a,b)=>b.date.localeCompare(a.date));
+ const nameOf=id=>(state.posts.find(p=>p.id===id)||{}).name||id;
+ const inRange = today()>=r.from && today()<=r.to;
+ $('#fin').innerHTML = `
+ <h2>Financial Dashboard</h2>
+ <p class="sub">Siklus anggaran mulai tanggal ${state.startDay} setiap bulan, transfer pekanan.</p>
+ <div class="seg">${[['week','Pekan'],['cycle','Bulan'],['sem','Semester'],['year','Tahun'],['custom','Pilih tanggal']].map(([v,t])=>`<button data-act="ptype" data-v="${v}" aria-pressed="${period.type===v}">${t}</button>`).join('')}</div>
+ <div class="card">
+  ${period.type==='custom'
+   ? `<div class="cols"><label>Dari<input type="date" id="pfrom" value="${r.from}"></label><label>Sampai<input type="date" id="pto" value="${r.to}"></label></div>`
+   : `<div class="between"><button class="btn alt sm" data-act="pmove" data-v="-1" aria-label="Periode sebelumnya">◀</button><div style="text-align:center;flex:1"><b id="pLabel">${r.label}</b><div class="muted" id="pDates">${span(r.from,r.to)}</div></div><button class="btn alt sm" data-act="pmove" data-v="1" aria-label="Periode berikutnya">▶</button></div>
+   ${inRange?'':'<div style="text-align:center;margin-top:8px"><button class="btn sm" data-act="pnow">Ke periode sekarang</button></div>'}`}
+ </div>
+ <div class="grid kpis">
+  <div class="card kpi"><small>Total Dana Masuk</small><strong id="kIn">${rp(sum(inc))}</strong><em>periode ini</em></div>
+  <div class="card kpi"><small>Total Terpakai</small><strong id="kOut">${rp(sum(exp))}</strong><em>periode ini</em></div>
+  <div class="card kpi"><small>Sisa Saldo</small><strong id="kLeft" style="color:${left<0?'var(--bad)':'var(--navy)'}">${rp(left)}</strong><em>termasuk saldo bawaan ${rp(carry)}</em></div>
+  <div class="card kpi"><small>Serapan Anggaran</small><strong id="kPct">${absorb}%</strong>${bar(absorb,absorb>100?'bad':absorb>=80?'warn':'')}<em>dari ${rp(capM)} (pos bulanan)</em></div>
+ </div>
+ ${parent ? parentPanel() : me ? '<div class="card muted">Plafon dan pemasukan diatur oleh Ayah/Bunda.</div>' : `<div class="card between"><span class="muted">Plafon dan pemasukan dikunci.</span><button class="btn gold sm" data-act="parent">🔒 Mode Orang Tua</button></div>`}
+ ${breakdown}
+ <div class="grid two">
+  <div class="card"><h3>⚡ Input Cepat Pengeluaran</h3>
+   <form data-form="expense">
+    <div class="cols">
+     <label>Tanggal<input type="date" name="date" value="${inRange?today():r.from}" required></label>
+     <label>Pos Anggaran<select name="post">${Object.entries(GROUPS).map(([g,t])=>`<optgroup label="${t}">${options(state.posts.filter(p=>p.group===g).map(p=>[p.id,p.name]))}</optgroup>`).join('')}</select></label>
+    </div>
+    <label>Nominal (Rp)<input name="amount" data-money inputmode="numeric" placeholder="20.000" required></label>
+    <label>Catatan<input name="note" maxlength="100" placeholder="Makan siang"></label>
+    <button class="btn" style="width:100%">Simpan Pengeluaran</button>
+   </form>
+  </div>
+  <div class="card"><h3>Riwayat Transaksi</h3>
+   ${tx.length ? `<table class="tbl">${tx.map(t=>`<tr><td>${fmtDate(t.date)}<br><span class="muted">${esc(t.type==='incomes'?'Dana masuk':nameOf(t.post))}${t.note?' · '+esc(t.note):''}</span></td>
+   <td class="num" style="color:${t.type==='incomes'?'var(--ok)':'inherit'}">${t.type==='incomes'?'+':'−'}${rp(t.amount)}</td>
+   <td style="width:34px">${t.type==='expenses'||parent?`<button class="btn alt sm" data-act="delTx" data-type="${t.type}" data-id="${t.id}" aria-label="Hapus">✕</button>`:''}</td></tr>`).join('')}</table>` : '<p class="muted">Belum ada transaksi di periode ini.</p>'}
+  </div>
+ </div>
+ <div class="card"><h3>Alokasi vs Realisasi per Pos</h3>${rows}</div>`;
+}
+function parentPanel(){
+ return `<div class="card" style="border:2px solid var(--gold)">
+ <div class="between"><h3>🔓 Mode Orang Tua</h3>${me?'':'<button class="btn sm" data-act="lock">Kunci lagi</button>'}</div>
+ <form data-form="income"><div class="cols">
+  <label>Tanggal<input type="date" name="date" value="${today()}" required></label>
+  <label>Dana masuk (Rp)<input name="amount" data-money inputmode="numeric" value="${weeklyRef().toLocaleString('id-ID')}" required></label>
+  <label>Catatan<input name="note" maxlength="100" value="Transfer pekanan"></label>
+ </div><button class="btn gold">+ Tambah Pemasukan</button></form>
+ <details><summary>Ubah plafon bulanan per pos</summary>
+  <form data-form="plafon" style="margin-top:10px"><div class="cols">
+  ${state.posts.map(p=>`<label>${esc(p.name)}<input name="${p.id}" data-money inputmode="numeric" value="${p.amount.toLocaleString('id-ID')}"></label>`).join('')}
+  </div><button class="btn">Simpan Plafon</button></form></details>
+ <details><summary>Siklus transfer, semester &amp; PIN</summary>
+  <form data-form="parentcfg" style="margin-top:10px"><div class="cols">
+   <label>Siklus bulanan mulai tanggal (1–28)<input name="startDay" type="number" min="1" max="28" value="${state.startDay}" required></label>
+   <label>Acuan transfer per pekan (kosong = otomatis)<input name="weekly" data-money inputmode="numeric" value="${state.weekly?state.weekly.toLocaleString('id-ID'):''}"></label>
+   <label>Semester (siklus) mulai<select name="semStart">${options([[1,'Jan & Jul'],[2,'Feb & Agu'],[3,'Mar & Sep'],[4,'Apr & Okt'],[5,'Mei & Nov'],[6,'Jun & Des']], state.semStart)}</select></label>
+   ${me?'':'<label>PIN baru (4–8 angka, kosongkan jika tetap)<input name="pin" type="password" inputmode="numeric" pattern="\\d{4,8}" autocomplete="new-password"></label>'}
+  </div><button class="btn">Simpan</button></form></details>
+ </div>`;
+}
+
+/* ---------- Tab 2: Ibadah ---------- */
+let wDate = today();
+function score(date){
+ const day = state.worship.days[date]; if(!day) return 0;
+ const done = Object.keys(day.done||{}).length, total = day.total || state.worship.items.length;
+ return Math.min(100, pct(done,total));
+}
+let wView = 'd';
+const weekStart = s => { const d=dateOf(s); return iso(addDays(d,-((d.getDay()+6)%7))); };
+function periodInfo(freq,date){
+ if(freq==='w'){ const a=weekStart(date), b=iso(addDays(dateOf(a),6)); return {key:'w:'+a, from:a, to:b, label:span(a,b), short:fmtShort(a)}; }
+ const d=dateOf(date), a=iso(new Date(d.getFullYear(),d.getMonth(),1)), b=iso(new Date(d.getFullYear(),d.getMonth()+1,0));
+ return {key:'m:'+a.slice(0,7), from:a, to:b, label:monthName(a.slice(0,7)), short:d.toLocaleDateString('id-ID',{month:'short'})};
+}
+const logOf = (key,id) => Array.isArray((state.worship.logs[key]||{})[id]) ? state.worship.logs[key][id] : [];
+function periodScore(freq,date){
+ const p=periodInfo(freq,date), list=state.worship.periodic.filter(i=>i.freq===freq && (!i.since || i.since<=p.to));
+ return pct(list.reduce((t,i)=>t+Math.min(i.target,logOf(p.key,i.id).length),0), list.reduce((t,i)=>t+i.target,0));
+}
+function renderWor(){
+ const seg = `<div class="hero"><b>Professional Excellence + Moral Excellence = Bigger Impact</b><p>Amanah • Ihsan • Shiddiq • Sabr • Tawakkal • Adab</p></div>
+ <div class="seg">${[['d','Harian'],['w','Pekanan'],['m','Bulanan']].map(([v,t])=>`<button data-act="wview" data-v="${v}" aria-pressed="${wView===v}">${t}</button>`).join('')}</div>`;
+ if(wView!=='d') return renderPeriodic(seg);
+ const items = state.worship.items, day = state.worship.days[wDate] || {done:{}};
+ const last = [...Array(7)].map((_,i)=>{ const d=dateOf(wDate); d.setDate(d.getDate()-6+i); return iso(d); });
+ const avg = Math.round(last.reduce((t,d)=>t+score(d),0)/7);
+ const done = items.filter(i=>day.done&&day.done[i.id]).length;
+ $('#wor').innerHTML = `
+ ${seg}
+ <div class="grid two">
+  <div class="card">
+   <div class="between"><h3>Checklist Harian</h3><label style="margin:0"><input type="date" id="wdate" value="${wDate}" max="${today()}"></label></div>
+   <div class="big" id="wscore">${score(wDate)}%</div>
+   <div class="muted">Skor konsistensi · ${done} dari ${items.length} amalan</div>${bar(score(wDate),'ok')}
+   ${items.map(i=>`<label class="check"><input type="checkbox" data-worship="${i.id}" ${day.done&&day.done[i.id]?'checked':''}><span>${esc(i.name)}</span></label>`).join('')}
+  </div>
+  <div>
+   <div class="card"><h3>7 Hari Terakhir</h3>
+    <div class="chart">${last.map(d=>`<button class="${d===wDate?'sel':''}" data-act="wpick" data-date="${d}" aria-label="${fmtDate(d)}: ${score(d)} persen">${score(d)}%<i style="height:${score(d)*.72}%"></i>${dateOf(d).toLocaleDateString('id-ID',{weekday:'short'})}</button>`).join('')}</div>
+    <p class="muted" style="margin-top:8px">Rata-rata 7 hari: <b>${avg}%</b></p>
+   </div>
+   <div class="card"><h3>Muhasabah hari ini</h3>
+    <textarea data-dayNote placeholder="Satu hal yang disyukuri, satu hal yang diperbaiki…">${esc(day.note||'')}</textarea>
+    <p class="muted">Skor adalah alat bantu istiqamah untuk diri sendiri, bukan ukuran nilai ibadah.</p>
+   </div>
+   <div class="card"><details style="border:0;margin:0;padding:0"><summary>Atur daftar amalan harian</summary>
+    ${items.map(i=>`<div class="between post"><span>${esc(i.name)}</span><button class="btn alt sm" data-act="delW" data-id="${i.id}" aria-label="Hapus">✕</button></div>`).join('')}
+    <form data-form="worship" style="margin-top:10px"><label>Tambah amalan<input name="name" maxlength="60" required></label><button class="btn sm">Tambah</button></form>
+   </details></div>
+  </div>
+ </div>`;
+}
+function renderPeriodic(seg){
+ const f=wView, p=periodInfo(f,wDate), word=f==='w'?'pekan':'bulan';
+ const items=state.worship.periodic.filter(i=>i.freq===f);
+ const history=[3,2,1,0].map(n=>{ const d=dateOf(wDate);
+  return iso(f==='w' ? addDays(d,-7*n) : new Date(d.getFullYear(),d.getMonth()-n,1)); });
+ $('#wor').innerHTML = `${seg}
+ <div class="grid two">
+  <div class="card">
+   <div class="between"><h3>Target ${f==='w'?'Pekanan':'Bulanan'}</h3><label style="margin:0">Tanggal pelaksanaan<input type="date" id="wdate" value="${wDate}" max="${today()}"></label></div>
+   <div class="muted">${p.label}${f==='w'?' (Senin–Ahad)':''}</div>
+   <div class="big" id="pscore">${periodScore(f,wDate)}%</div>${bar(periodScore(f,wDate),'ok')}
+   ${items.length?items.map(i=>{ const log=logOf(p.key,i.id), ok=log.length>=i.target; return `<div class="post"><div class="between"><b>${ok?'✅ ':''}${esc(i.name)}</b><span class="tag">${log.length} / ${i.target}× per ${word}</span></div>
+    ${bar(pct(log.length,i.target), ok?'ok':'')}
+    <div class="between"><small>${log.length?'Tercatat: '+log.slice().sort().map(fmtShort).map(esc).join(', '):'Belum tercatat'}</small>
+    <span class="row">${log.length?`<button class="btn alt sm" data-act="unlog" data-id="${i.id}" aria-label="Batalkan ${esc(i.name)}">−</button>`:''}<button class="btn sm" data-act="log" data-id="${i.id}" aria-label="Catat ${esc(i.name)}">✓ Catat</button></span></div></div>`; }).join(''):'<p class="muted">Belum ada target.</p>'}
+  </div>
+  <div>
+   <div class="card"><h3>4 ${word} terakhir</h3><div class="chart">${history.map(d=>`<button class="${periodInfo(f,d).key===p.key?'sel':''}" data-act="wpick" data-date="${d}">${periodScore(f,d)}%<i style="height:${periodScore(f,d)*.72}%"></i>${periodInfo(f,d).short}</button>`).join('')}</div></div>
+   <div class="card"><h3>Atur target pekanan &amp; bulanan</h3>
+    ${state.worship.periodic.map(i=>`<div class="between post"><span>${esc(i.name)}<br><small>${i.target}× per ${i.freq==='w'?'pekan':'bulan'}</small></span><button class="btn alt sm" data-act="delP" data-id="${i.id}" aria-label="Hapus">✕</button></div>`).join('')}
+    <form data-form="periodic" style="margin-top:10px"><label>Nama target<input name="name" maxlength="60" required></label>
+     <div class="cols"><label>Periode<select name="freq">${options([['w','Pekanan'],['m','Bulanan']],f)}</select></label><label>Berapa kali<input name="target" type="number" min="1" max="31" value="1" required></label></div>
+     <button class="btn sm">Tambah target</button></form>
+   </div>
+  </div>
+ </div>`;
+}
+function dayObj(){ return state.worship.days[wDate] || (state.worship.days[wDate] = {done:{},total:state.worship.items.length,note:''}); }
+
+/* ---------- Tab 3: Kampus ---------- */
+const academicYear = () => { const d=new Date(); return d.getMonth()>=7 ? d.getFullYear() : d.getFullYear()-1; };
+const compAY = c => c.year;
+function renderCam(){
+ const c = state.campus, active = c.orgs.filter(o=>o.status==='Aktif').length, ay = academicYear();
+ const ipk = parseFloat(c.ipk), has = ipk > 0;
+ const thisYear = c.comps.filter(x=>compAY(x)===ay).length;
+ const warn = active>3 ? ['bad',`Ada ${active} komitmen aktif. Ini melewati batas 3. Pertimbangkan melepas satu agar akademik dan istirahat tetap terjaga.`]
+  : active===3 ? ['warn','3 komitmen aktif: sudah di batas atas. Jangan tambah dulu.']
+  : ['ok',`${active} komitmen aktif. Dalam batas sehat (maksimal 2–3).`];
+ $('#cam').innerHTML = `
+ <h2>Campus &amp; Organization</h2><p class="sub">Few organizations. Deep involvement. Measurable impact.</p>
+ <div class="alert ${warn[0]}" id="orgWarn">${warn[1]}</div>
+ <div class="grid two">
+  <div class="card"><h3>🎯 Target IPK</h3>
+   <label>IPK kumulatif saat ini<input type="number" id="ipk" min="0" max="4" step="0.01" value="${esc(c.ipk)}" placeholder="0.00"></label>
+   ${bar(has?pct(ipk,4):0, !has?'':ipk>=3.7?'ok':ipk>=3.5?'':'warn')}
+   <p class="muted">${!has?'Belum diisi.':ipk>=3.7?'Target ideal 3.70+ tercapai. Alhamdulillah.':ipk>=3.5?`Minimum 3.50 tercapai. Kurang ${(3.7-ipk).toFixed(2)} menuju ideal.`:`Kurang ${(3.5-ipk).toFixed(2)} menuju minimum 3.50.`}</p>
+   <details><summary>Catatan IP per semester</summary><div class="cols" style="margin-top:8px">${[1,2,3,4,5,6,7,8].map(s=>`<label>Semester ${s}<input type="number" min="0" max="4" step="0.01" data-ips="${s}" value="${esc(c.ips[s]||'')}"></label>`).join('')}</div></details>
+  </div>
+  <div class="card"><h3>🏆 Kompetisi Bermakna</h3>
+   <div class="alert ${thisYear?'ok':'warn'}">Tahun akademik ${ay}/${ay+1}: ${thisYear?`${thisYear} kompetisi tercatat, target terpenuhi.`:'belum ada. Target minimal 1.'}</div>
+   ${c.comps.map(x=>`<div class="post between"><span><b>${esc(x.name)}</b><br><small>${x.year}/${x.year+1}${x.result?' · '+esc(x.result):''} ${url(x.link)}</small></span><button class="btn alt sm" data-act="delComp" data-id="${x.id}" aria-label="Hapus">✕</button></div>`).join('')}
+   <form data-form="comp" style="margin-top:10px">
+    <label>Nama kompetisi / challenge<input name="name" maxlength="90" required></label>
+    <div class="cols"><label>Tahun akademik<select name="year">${options([0,1,2,3,4].map(i=>[ay+i-1,`${ay+i-1}/${ay+i}`]), ay)}</select></label>
+    <label>Hasil / peran<input name="result" maxlength="60"></label></div>
+    <label>Tautan bukti<input name="link" type="url" placeholder="https://"></label>
+    <button class="btn sm">Tambah</button></form>
+  </div>
+ </div>
+ <div class="card"><h3>Organisasi &amp; Komitmen</h3>
+  <p class="muted">Daftar ini pilihan, bukan kewajiban. Cek status dan rekrutmen lewat kanal resmi.</p>
+  ${c.orgs.map(o=>`<div class="post"><div><b>${esc(o.name)}</b> ${o.id==='hima'?'<span class="tag core">CORE</span>':''}<br><small>${esc(o.desc)}</small></div>
+   <div class="cols"><label>Status<select data-org="${o.id}" data-key="status">${options(['Opsi','Aktif','Selesai'].map(v=>[v,v]), o.status)}</select></label>
+   <label>Peran<select data-org="${o.id}" data-key="role">${options(ROLES.map(v=>[v,v]), o.role)}</select></label></div>
+   ${ORGS.some(x=>x[0]===o.id)?'':`<button class="btn alt sm" data-act="delOrg" data-id="${o.id}">Hapus</button>`}</div>`).join('')}
+  <form data-form="org" style="margin-top:12px"><label>Tambah komitmen lain (proyek, magang, pekerjaan sampingan)<input name="name" maxlength="70" required></label><button class="btn sm">Tambah</button></form>
+ </div>`;
+}
+
+/* ---------- Tab Kompetensi ---------- */
+const openLayers = new Set();
+const stageOf = (i,j) => num(state.skill.topics[i+'-'+j]||0,0,3);
+function renderSki(){
+ const k=state.skill, L=state.bp.layers;
+ const avg=Math.round(L.reduce((a,v)=>a+v,0)/9);
+ const total=TOPICS.reduce((t,l)=>t+l.length,0);
+ const applied=TOPICS.reduce((t,l,i)=>t+l.filter((_,j)=>stageOf(i,j)===3).length,0);
+ $('#ski').innerHTML = `
+ <h2>Kompetensi</h2><p class="sub">Don't chase certificates; chase capability. Alur: Learn → Build → Apply.</p>
+ <div class="grid kpis">
+  <div class="card kpi"><small>Rata-rata 9 Layer (penilaian diri)</small><strong id="kSkill">${avg}%</strong>${bar(avg)}</div>
+  <div class="card kpi"><small>Topik sampai tahap Apply</small><strong id="kApply">${applied} / ${total}</strong>${bar(pct(applied,total),'ok')}</div>
+ </div>
+ <div class="card"><h3>Fokus ${esc(YEARS[state.bp.year-1][0])}</h3><p class="muted">${YEARS[state.bp.year-1][1]}</p></div>
+ <div class="card"><h3>9-Layer Competency Stack</h3><p class="muted">Ketuk tiap level untuk mengisi topik dan bukti.</p>
+  ${LAYERS.map((l,i)=>`<div class="post"><div class="between"><b>L0${i+1} · ${l[0]}</b><b id="lv${i}">${L[i]}%</b></div>${bar(L[i])}<small>${l[1]}</small>
+  <details data-open="${i}" ${openLayers.has(i)?'open':''}><summary>${TOPICS[i].filter((_,j)=>stageOf(i,j)>0).length} dari ${TOPICS[i].length} topik sudah dimulai</summary>
+   <label style="margin-top:10px">Penilaian diri (naikkan hanya jika ada bukti)<input type="range" min="0" max="100" step="5" value="${L[i]}" data-layer="${i}"></label>
+   ${TOPICS[i].map((t,j)=>`<label>${esc(t)}<select data-topic="${i}-${j}">${options(STAGES.map((v,n)=>[n,v]),stageOf(i,j))}</select></label>`).join('')}
+   <label>Bukti (tautan proyek, lab, catatan)<textarea data-evid="${i}">${esc(k.notes[i]||'')}</textarea></label>
+  </details></div>`).join('')}
+ </div>
+ <div class="grid two">
+  <div class="card"><h3>🎤 Komunikasi &amp; English</h3>
+   <label>Public speaking<select id="speak">${options(SPEAK.map((v,n)=>[n,v]),k.speak)}</select></label>
+   <label>English<select id="eng">${options(ENGLISH.map((v,n)=>[n,v]),k.eng)}</select></label>
+   <p class="muted">Target lulus: penjelasan teknis 5 menit hingga presentasi engineering 15 menit dalam bahasa Inggris.</p>
+  </div>
+  <div class="card"><h3>📜 Sertifikasi</h3><p class="muted">Learn → Build → Apply → Certify.</p>
+   ${k.certs.map(c=>`<div class="post"><div class="between"><span><b>${esc(c.name)}</b><br><small>${esc(c.area)} ${url(c.link)}</small></span><button class="btn alt sm" data-act="delCert" data-id="${c.id}" aria-label="Hapus">✕</button></div>
+    <label>Tahap<select data-cert="${c.id}">${options(CERT_STAGES.map((v,n)=>[n,v]),c.stage)}</select></label></div>`).join('')}
+   <form data-form="cert" style="margin-top:10px"><label>Nama pelatihan / sertifikasi<input name="name" maxlength="90" required></label>
+    <label>Bidang<select name="area">${options(CERT_AREAS.map(v=>[v,v]))}</select></label>
+    <label>Tautan bukti<input name="link" type="url" placeholder="https://"></label><button class="btn sm">Tambah</button></form>
+  </div>
+ </div>`;
+}
+document.addEventListener('toggle', e => { const i=e.target.dataset && e.target.dataset.open; if(i!==undefined) e.target.open ? openLayers.add(+i) : openLayers.delete(+i); }, true);
+
+/* ---------- Tab 4: Blueprint ---------- */
+let hhYear = String(state.bp.year);
+function renderBp(){
+ const b = state.bp;
+ const layerAvg = Math.round(b.layers.reduce((a,v)=>a+v,0)/9);
+ const doneP = b.projects.filter(p=>p.status===4).length;
+ const hh = b.hh[hhYear] || {}, au = b.audit[hhYear] || {};
+ const answered = HH.filter((_,i)=>hh[i] && hh[i].score>0);
+ const hhAvg = answered.length ? (HH.reduce((t,_,i)=>t+((hh[i]||{}).score|0),0)/answered.length).toFixed(1) : '–';
+ $('#bp').innerHTML = `
+ <div class="hero"><b>Visi Utama: World Class Instrumentation, Automation &amp; Energy Professional</b><p>BUILD DEPTH → PROOF → EXPOSURE → NETWORK → LEADERSHIP → IMPACT</p></div>
+ <div class="card"><label>Saya sedang di<select id="year">${options(YEARS.map((y,i)=>[i+1,y[0]]), b.year)}</select></label><p class="muted">${YEARS[b.year-1][1]}</p></div>
+ <div class="grid kpis">
+  <div class="card kpi"><small>Rata-rata 9 Layer</small><strong id="kLayer">${layerAvg}%</strong>${bar(layerAvg)}</div>
+  <div class="card kpi"><small>Golden Portfolio</small><strong id="kProj">${doneP} / 8 selesai</strong>${bar(pct(doneP,8),'ok')}</div>
+ </div>
+ <div class="card between"><span class="muted">Rincian 9 layer sekarang ada di tab Kompetensi.</span><button class="btn sm" data-tab="ski">🛠️ Buka Kompetensi</button></div>
+ <h3>The Golden Portfolio</h3>
+ <p class="muted" style="margin-bottom:8px">Praktik listrik, PLC, dan jaringan industri hanya di lab/simulasi atau dengan supervisi dan izin.</p>
+ <div class="grid two">${PROJECTS.map((p,i)=>{const s=b.projects[i];return `<div class="card"><div class="between"><b>0${i+1}. ${p[0]}</b>${s.status===4?'<span class="tag core">SELESAI</span>':''}</div><div class="muted">${p[1]}</div>
+  <label style="margin-top:8px">Status<select data-proj="${i}" data-key="status">${options(STATUS.map((v,k)=>[k,v]), s.status)}</select></label>${bar(s.status*25, s.status===4?'ok':'')}
+  <label>Bukti GitHub ${url(s.github)}<input type="url" data-proj="${i}" data-key="github" value="${esc(s.github)}" placeholder="https://github.com/…"></label>
+  <label>Bukti LinkedIn ${url(s.linkedin)}<input type="url" data-proj="${i}" data-key="linkedin" value="${esc(s.linkedin)}" placeholder="https://linkedin.com/…"></label>
+  <details><summary>Dokumentasi: Problem → Impact</summary>${CASE.map((k,j)=>`<label style="margin-top:8px">${k}<textarea data-case="${i}" data-key="${j}">${esc(s.cs[j]||'')}</textarea></label>`).join('')}</details></div>`;}).join('')}</div>
+ <div class="card"><div class="between"><h3>🔍 Head Hunter Test</h3><label style="margin:0">Akhir tahun<select id="hhyear">${options([1,2,3,4].map(v=>[v,'Year '+v]), hhYear)}</select></label></div>
+  <p class="muted">Skor 1 = belum bisa menjawab, 5 = jawaban jelas dengan bukti dan impact. Rata-rata: <b id="hhAvg">${hhAvg}</b></p>
+  ${HH.map((q,i)=>`<div class="post"><b>${i+1}. ${q}</b><label style="margin-top:6px">Jawaban &amp; bukti<textarea data-hh="${i}">${esc((hh[i]||{}).text||'')}</textarea></label>
+  <label>Skor diri<select data-hhs="${i}">${options([[0,'Belum dinilai'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']], (hh[i]||{}).score||0)}</select></label></div>`).join('')}
+ </div>
+ <div class="card"><h3>📊 Annual Development Audit — Year ${hhYear}</h3>
+  <p class="muted">Tinjau akademik, teknis, proyek, organisasi, industri, komunikasi, personal brand, karakter.</p>
+  ${[['s','3 kekuatan'],['g','3 gap utama'],['p','3 prioritas tahun depan']].map(([k,t])=>`<label>${t}<textarea data-audit="${k}">${esc(au[k]||'')}</textarea></label>`).join('')}
+ </div>`;
+}
+
+/* ---------- Pengaturan & backup ---------- */
+function settings(){
+ modal(`<h3>⚙️ Pengaturan &amp; Backup</h3>
+ <p class="sub">${me?`Masuk sebagai <b>${esc(me.name)}</b> (${me.role==='parent'?'orang tua':'mahasiswa'}). Data tersinkron antar-perangkat.`:'Data tersimpan hanya di browser ini.'} Export rutin, misalnya tiap akhir pekan. File backup berisi catatan keuangan dan ibadah, jadi simpan di tempat pribadi.</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn" data-act="export">⬇ Export JSON</button></div>
+ <textarea id="json" placeholder="Hasil export muncul di sini. Untuk import, tempel isi JSON di sini."></textarea>
+ <label style="margin-top:10px">Atau pilih file backup<input type="file" id="file" accept=".json,application/json"></label>
+ <div class="row">${!me?'<button class="btn alt" data-act="import">⬆ Import (PIN)</button><button class="btn bad" data-act="reset">Reset data (PIN)</button>':(me.role==='parent'?'<button class="btn alt" data-act="import">⬆ Import</button>':'')+'<button class="btn bad" data-act="logout">Keluar</button>'}<button class="btn alt" data-act="close">Tutup</button></div>`);
+}
+function backupText(){ const {pin, ...data} = state; return JSON.stringify(data,null,1); }
+function doExport(){
+ const text = backupText(); $('#json').value = text; $('#json').select();
+ try{
+  const a = document.createElement('a'), u = URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  a.href=u; a.download='afeef-os-backup-'+today()+'.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);
+ }catch(e){}
+ toast('Jika file tidak terunduh, salin teks di kotak.');
+}
+function doImport(text){
+ let raw;
+ try{ raw = JSON.parse(text); }catch(e){ return toast('JSON tidak valid.'); }
+ if(!isObj(raw) || raw.app!=='AFEEF-OS') return toast('Ini bukan file backup AFEEF-OS.');
+ needParent(()=>ask(me?'Catatan dari backup yang belum ada akan ditambahkan. Data yang sudah ada tidak diubah.':'Import akan mengganti semua data di perangkat ini.', ()=>{
+  state = me ? unflatten({...flatten(normalize(raw)), ...flatten(state)}) : normalize({...raw, pin:state.pin}); hhYear=String(state.bp.year); save(); renderAll(); toast('Backup berhasil dipulihkan.');
+ }));
+}
+
+/* ---------- Event ---------- */
+const ACT = {
+ settings, close:closeModal,
+ yes(){ const f=onYes; onYes=null; closeModal(); if(f) f(); },
+ parent(){ needParent(renderFin); },
+ ptype(el){ const r=range(); period.type=el.dataset.v; if(period.type==='custom'){ period.from=r.from; period.to=r.to; } renderFin(); },
+ pmove(el){ const r=range(); period.anchor=iso(addDays(dateOf(+el.dataset.v>0?r.to:r.from), +el.dataset.v)); renderFin(); },
+ pnow(){ period.anchor=today(); renderFin(); },
+ lock(){ parent=false; renderFin(); },
+ delTx(el){ const {type,id}=el.dataset; if(type==='incomes' && !parent) return; ask('Hapus transaksi ini?', ()=>{ state[type]=state[type].filter(x=>x.id!==id); save(); renderFin(); }); },
+ wpick(el){ wDate=el.dataset.date; renderWor(); },
+ wview(el){ wView=el.dataset.v; renderWor(); },
+ log(el){ const k=periodInfo(wView,wDate).key, id=el.dataset.id, l=logOf(k,id);
+  if(l.includes(wDate)) return toast('Tanggal ini sudah tercatat.');
+  (state.worship.logs[k]||(state.worship.logs[k]={}))[id]=[...l,wDate]; save(); renderWor(); },
+ unlog(el){ const k=periodInfo(wView,wDate).key, id=el.dataset.id, l=logOf(k,id).slice().sort();
+  l.pop(); state.worship.logs[k][id]=l; save(); renderWor(); },
+ delP(el){ ask('Hapus target ini?', ()=>{ state.worship.periodic=state.worship.periodic.filter(x=>x.id!==el.dataset.id); save(); renderWor(); }); },
+ delCert(el){ ask('Hapus catatan sertifikasi ini?', ()=>{ state.skill.certs=state.skill.certs.filter(x=>x.id!==el.dataset.id); save(); renderSki(); }); },
+ delW(el){ ask('Hapus amalan ini dari daftar?', ()=>{
+   const id=el.dataset.id; state.worship.items=state.worship.items.filter(x=>x.id!==id);
+   const d=state.worship.days[today()]; if(d){ delete d.done[id]; d.total=state.worship.items.length; }
+   save(); renderWor(); }); },
+ delComp(el){ ask('Hapus catatan kompetisi ini?', ()=>{ state.campus.comps=state.campus.comps.filter(x=>x.id!==el.dataset.id); save(); renderCam(); }); },
+ delOrg(el){ ask('Hapus komitmen ini?', ()=>{ state.campus.orgs=state.campus.orgs.filter(x=>x.id!==el.dataset.id); save(); renderCam(); }); },
+ export:doExport,
+ import(){ doImport($('#json').value); },
+ reset(){ needParent(()=>ask('Semua data akan dihapus permanen. Sudah Export?', ()=>{ const pin=state.pin; state=defaults(); state.pin=pin; save(); renderAll(); toast('Data direset.'); })); }
+};
+document.addEventListener('click', e => {
+ const tab = e.target.closest('[data-tab]'); if(tab) return showTab(tab.dataset.tab);
+ const a = e.target.closest('[data-act]'); if(a) ACT[a.dataset.act](a);
+});
+const FORM = {
+ pin(f){ if(f.pin.value!==state.pin){ f.pin.value=''; return toast('PIN salah.'); }
+  parent=true; const fn=afterPin; afterPin=null; closeModal(); renderFin(); if(fn) fn(); },
+ expense(f){ const amount=digits(f.amount.value); if(!amount) return toast('Nominal harus lebih dari 0.');
+  state.expenses.push({id:uid(),date:f.date.value,post:f.post.value,amount,note:f.note.value.trim()});
+  period.anchor=f.date.value; save(); renderFin(); toast('Pengeluaran dicatat.'); },
+ income(f){ if(!parent) return; const amount=digits(f.amount.value); if(!amount) return toast('Nominal harus lebih dari 0.');
+  state.incomes.push({id:uid(),date:f.date.value,amount,note:f.note.value.trim()});
+  period.anchor=f.date.value; save(); renderFin(); toast('Pemasukan ditambahkan.'); },
+ plafon(f){ if(!parent) return; state.posts.forEach(p=>p.amount=digits(f.elements[p.id].value)); save(); renderFin(); toast('Plafon diperbarui.'); },
+ parentcfg(f){ if(!parent) return; state.semStart=+f.semStart.value; state.startDay=Math.round(num(f.startDay.value,1,28)); state.weekly=digits(f.weekly.value); if(f.pin && f.pin.value) state.pin=f.pin.value; save(); renderFin(); toast('Tersimpan.'); },
+ worship(f){ const name=f.elements.name.value.trim(); if(!name) return;
+  state.worship.items.push({id:uid(),name}); const d=state.worship.days[today()]; if(d) d.total=state.worship.items.length; save(); renderWor(); },
+ comp(f){ state.campus.comps.push({id:uid(),year:+f.year.value,name:f.elements.name.value.trim(),result:f.result.value.trim(),link:f.link.value.trim()}); save(); renderCam(); toast('Kompetisi dicatat.'); },
+ periodic(f){ const name=f.elements.name.value.trim(); if(!name) return;
+  state.worship.periodic.push({id:uid(),name,freq:f.freq.value,target:Math.round(num(f.elements.target.value,1,31)),since:today()}); wView=f.freq.value; save(); renderWor(); },
+ cert(f){ const name=f.elements.name.value.trim(); if(!name) return;
+  state.skill.certs.push({id:uid(),name,area:f.area.value,stage:0,link:f.link.value.trim()}); save(); renderSki(); },
+ org(f){ const name=f.elements.name.value.trim(); if(!name) return; state.campus.orgs.push({id:uid(),name,desc:'Komitmen tambahan',status:'Opsi',role:'Member'}); save(); renderCam(); }
+};
+document.addEventListener('submit', e => { e.preventDefault(); const k=e.target.dataset.form; if(FORM[k]) FORM[k](e.target); });
+
+/* Teks disimpan saat diketik, tanpa render ulang */
+document.addEventListener('input', e => {
+ const t=e.target, d=t.dataset;
+ if(d.money!==undefined){ const n=digits(t.value); t.value = t.value.trim()===''?'':n.toLocaleString('id-ID'); return; }
+ if(d.daynote!==undefined) dayObj().note=t.value;
+ else if(d.layer!==undefined){ state.bp.layers[d.layer]=+t.value; $('#lv'+d.layer).textContent=t.value+'%';
+  const avg=Math.round(state.bp.layers.reduce((a,v)=>a+v,0)/9); $('#kSkill').textContent=avg+'%'; $('#kSkill').nextElementSibling.firstElementChild.style.width=avg+'%';
+  const head=$('#lv'+d.layer).closest('.post').querySelector('.bar i'); head.style.width=t.value+'%'; }
+ else if(d.evid!==undefined) state.skill.notes[d.evid]=t.value;
+ else if(d.case!==undefined) state.bp.projects[d.case].cs[d.key]=t.value;
+ else if(d.proj!==undefined && d.key!=='status') state.bp.projects[d.proj][d.key]=t.value.trim();
+ else if(d.hh!==undefined){ const y=state.bp.hh[hhYear]||(state.bp.hh[hhYear]={}); (y[d.hh]||(y[d.hh]={score:0})).text=t.value; }
+ else if(d.audit!==undefined){ (state.bp.audit[hhYear]||(state.bp.audit[hhYear]={}))[d.audit]=t.value; }
+ else return;
+ save();
+});
+document.addEventListener('change', e => {
+ const t=e.target, d=t.dataset;
+ if(t.id==='pfrom' || t.id==='pto'){ if(!t.value) return; period[t.id.slice(1)]=t.value; if(period.from>period.to) period[t.id==='pfrom'?'to':'from']=t.value; renderFin(); }
+ else if(t.id==='wdate'){ if(t.value) wDate = t.value>today()?today():t.value; renderWor(); }
+ else if(d.worship){ const day=dayObj(); if(t.checked) day.done[d.worship]=1; else delete day.done[d.worship];
+  day.total=state.worship.items.length; save(); renderWor(); }
+ else if(d.topic){ state.skill.topics[d.topic]=+t.value; save(); renderSki(); }
+ else if(t.id==='speak' || t.id==='eng'){ state.skill[t.id]=+t.value; save(); }
+ else if(d.cert){ state.skill.certs.find(c=>c.id===d.cert).stage=+t.value; save(); }
+ else if(t.id==='ipk'){ const v=parseFloat(t.value); state.campus.ipk = v>=0&&v<=4 ? t.value : ''; save(); renderCam(); }
+ else if(d.ips){ const v=parseFloat(t.value); state.campus.ips[d.ips] = v>=0&&v<=4 ? t.value : ''; save(); }
+ else if(d.org){ state.campus.orgs.find(o=>o.id===d.org)[d.key]=t.value; save(); renderCam(); }
+ else if(t.id==='year'){ state.bp.year=+t.value; hhYear=t.value; save(); renderBp(); }
+ else if(t.id==='hhyear'){ hhYear=t.value; renderBp(); }
+ else if(d.proj!==undefined && d.key==='status'){ state.bp.projects[d.proj].status=+t.value; save(); renderBp(); }
+ else if(d.hhs!==undefined){ const y=state.bp.hh[hhYear]||(state.bp.hh[hhYear]={}); (y[d.hhs]||(y[d.hhs]={text:''})).score=+t.value; save(); renderBp(); }
+ else if(t.id==='file' && t.files[0]){ const r=new FileReader(); r.onload=()=>{ $('#json').value=r.result; toast('File dibaca. Tekan Import.'); }; r.readAsText(t.files[0]); }
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+/* ---------- Sinkronisasi ---------- */
+const BASE_KEY = 'afeef-os-base', OWNER_KEY = 'afeef-os-owner';
+let sb=null, me=null, base={}, lastSync='', syncError=false, pushTimer, pullTimer, queue=Promise.resolve(), channel=null, started=false;
+const stable = v => JSON.stringify(v, (k,x) => isObj(x) ? Object.fromEntries(Object.keys(x).sort().map(n=>[n,x[n]])) : x);
+/* state <-> baris database. Hanya nilai yang berbeda dari bawaan yang disimpan. */
+function flatten(st){
+ const d=defaults(), out={}, put=(k,v)=>out[k]=stable(v);
+ const budget = x => ({amounts:Object.fromEntries(x.posts.map(p=>[p.id,p.amount])), notes:Object.fromEntries(x.posts.filter(p=>p.note).map(p=>[p.id,p.note])), startDay:x.startDay, weekly:x.weekly, semStart:x.semStart});
+ if(stable(budget(st))!==stable(budget(d))) put('cfg:budget',budget(st));
+ st.incomes.forEach(x=>put('inc:'+x.id,x));
+ st.expenses.forEach(x=>put('exp:'+x.id,x));
+ [['list:worship',st.worship.items,d.worship.items],['list:periodic',st.worship.periodic,d.worship.periodic],['list:orgs',st.campus.orgs,d.campus.orgs]]
+  .forEach(([k,a,b])=>{ if(stable(a)!==stable(b)) put(k,a); });
+ for(const [date,v] of Object.entries(st.worship.days)) if(Object.keys(v.done||{}).length || v.note) put('day:'+date,v);
+ for(const [k,items] of Object.entries(st.worship.logs)) for(const [id,l] of Object.entries(items)) if(Array.isArray(l)&&l.length) put('log:'+k+':'+id,l);
+ st.campus.comps.forEach(x=>put('comp:'+x.id,x));
+ for(const [n,v] of Object.entries(st.campus.ips)) if(v) put('ips:'+n,v);
+ if(st.campus.ipk) put('cmp:ipk',st.campus.ipk);
+ st.skill.certs.forEach(x=>put('cert:'+x.id,x));
+ for(const [k,v] of Object.entries(st.skill.topics)) if(v) put('topic:'+k,v);
+ for(const [k,v] of Object.entries(st.skill.notes)) if(v) put('note:'+k,v);
+ if(st.skill.speak) put('cmp:speak',st.skill.speak);
+ if(st.skill.eng) put('cmp:eng',st.skill.eng);
+ st.bp.layers.forEach((v,i)=>{ if(v) put('layer:'+i,v); });
+ st.bp.projects.forEach((p,i)=>{ for(const f of ['status','github','linkedin']) if(p[f]) put(`proj:${i}:${f}`,p[f]);
+  for(const [j,v] of Object.entries(p.cs)) if(v) put(`case:${i}:${j}`,v); });
+ if(st.bp.year!==1) put('bp:year',st.bp.year);
+ for(const [y,q] of Object.entries(st.bp.hh)) for(const [i,v] of Object.entries(q)) if(v.text||v.score) put(`hh:${y}:${i}`,v);
+ for(const [y,a] of Object.entries(st.bp.audit)) for(const [k,v] of Object.entries(a)) if(v) put(`audit:${y}:${k}`,v);
+ return out;
+}
+function unflatten(map){
+ const r=defaults();
+ for(const k of Object.keys(map).sort()){
+  const v=JSON.parse(map[k]), [t,a,...rest]=k.split(':'), b=rest.join(':');
+  if(k==='cfg:budget'){ r.posts.forEach(p=>{ p.amount=(v.amounts||{})[p.id]||0; p.note=(v.notes||{})[p.id]||''; }); r.startDay=v.startDay; r.weekly=v.weekly; r.semStart=v.semStart; }
+  else if(t==='inc') r.incomes.push(v);
+  else if(t==='exp') r.expenses.push(v);
+  else if(k==='list:worship') r.worship.items=v;
+  else if(k==='list:periodic') r.worship.periodic=v;
+  else if(k==='list:orgs') r.campus.orgs=v;
+  else if(t==='day') r.worship.days[a]=v;
+  else if(t==='log'){ const id=rest.pop(), pk=[a,...rest].join(':'); (r.worship.logs[pk]||(r.worship.logs[pk]={}))[id]=v; }
+  else if(t==='comp') r.campus.comps.push(v);
+  else if(t==='ips') r.campus.ips[a]=v;
+  else if(k==='cmp:ipk') r.campus.ipk=v;
+  else if(t==='cert') r.skill.certs.push(v);
+  else if(t==='topic') r.skill.topics[a]=v;
+  else if(t==='note') r.skill.notes[a]=v;
+  else if(k==='cmp:speak') r.skill.speak=v;
+  else if(k==='cmp:eng') r.skill.eng=v;
+  else if(t==='layer') r.bp.layers[a]=v;
+  else if(t==='proj') r.bp.projects[a][b]=v;
+  else if(t==='case') r.bp.projects[a].cs[b]=v;
+  else if(k==='bp:year') r.bp.year=v;
+  else if(t==='hh') (r.bp.hh[a]||(r.bp.hh[a]={}))[b]=v;
+  else if(t==='audit') (r.bp.audit[a]||(r.bp.audit[a]={}))[b]=v;
+ }
+ r.pin=state.pin;
+ return normalize(r);
+}
+function pendingKeys(){
+ const local=flatten(state);
+ return [...new Set([...Object.keys(local),...Object.keys(base)])].filter(k=>local[k]!==base[k] && (!me || allowed(k)));
+}
+const allowed = k => me.role==='parent' || !/^(cfg|inc):/.test(k);
+const storeBase = () => { try{ localStorage.setItem(BASE_KEY, JSON.stringify(base)); }catch(e){} };
+const run = fn => queue = queue.then(fn).then(()=>{ syncError=false; }).catch(e=>{ console.warn('sync',e&&e.message); syncError=true; }).then(showStore);
+function schedulePush(){ if(!me) return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>run(push),700); }
+async function push(){
+ const local=flatten(state), keys=pendingKeys().filter(allowed);
+ const up=keys.filter(k=>k in local), del=keys.filter(k=>!(k in local));
+ for(let i=0;i<up.length;i+=200){
+  const part=up.slice(i,i+200);
+  const {error}=await sb.from('afeef_items').upsert(part.map(k=>({key:k,value:JSON.parse(local[k])})));
+  if(error) throw error;
+  part.forEach(k=>base[k]=local[k]); storeBase();
+ }
+ for(let i=0;i<del.length;i+=100){
+  const part=del.slice(i,i+100);
+  const {error}=await sb.from('afeef_items').delete().in('key',part);
+  if(error) throw error;
+  part.forEach(k=>delete base[k]); storeBase();
+ }
+ if(keys.length) lastSync=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
+async function pull(firstLink){
+ const remote={};
+ for(let from=0;;from+=1000){
+  const {data,error}=await sb.from('afeef_items').select('key,value').order('key').range(from,from+999);
+  if(error) throw error;
+  data.forEach(r=>remote[r.key]=stable(r.value));
+  if(data.length<1000) break;
+ }
+ const local=flatten(state);
+ let merged;
+ if(firstLink){ merged={...local,...remote}; }   /* data lama perangkat ikut terunggah, database menang */
+ else { merged={...remote};
+  for(const k of pendingKeys()){ if(k in local) merged[k]=local[k]; else delete merged[k]; } }
+ for(const k of Object.keys(merged)) if(!allowed(k)){ if(k in remote) merged[k]=remote[k]; else delete merged[k]; }
+ base=remote; storeBase();
+ const changed = stable(flatten(state))!==stable(merged);
+ state=unflatten(merged);
+ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+ lastSync=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ if(changed || firstLink) refresh();
+}
+/* Jangan render ulang saat orang sedang mengetik */
+let stale=false;
+const typing = () => { const a=document.activeElement; return !!a && !!a.closest('main') && /INPUT|TEXTAREA|SELECT/.test(a.tagName); };
+function refresh(){ if(typing()){ stale=true; return; } stale=false; hhYear=hhYear||'1'; renderAll(); }
+document.addEventListener('focusout', ()=>setTimeout(()=>{ if(stale) refresh(); },150));
+const syncNow = () => { if(me) run(async()=>{ await pull(); await push(); }); };
+const later = () => { clearTimeout(pullTimer); pullTimer=setTimeout(syncNow,600); };
+
+function showLogin(msg){ $('#login').hidden=false; const e=$('#loginErr'); e.hidden=!msg; e.textContent=msg||''; }
+async function startSession(user){
+ if(started) return; started=true;
+ let prof=null;
+ try{ prof=JSON.parse(localStorage.getItem('afeef-os-me')); }catch(e){}
+ const {data,error}=await sb.from('afeef_members').select('name,role').eq('user_id',user.id).maybeSingle();
+ if(data) prof={...data,id:user.id};
+ else if(!error || !prof || prof.id!==user.id){
+  started=false; if(!error) await sb.auth.signOut();
+  return showLogin(error?'Gagal memuat akun. Cek koneksi lalu coba lagi.':'Akun ini belum terdaftar sebagai anggota keluarga.');
+ }
+ let owner=null;
+ try{ owner=localStorage.getItem(OWNER_KEY); base=JSON.parse(localStorage.getItem(BASE_KEY))||{}; localStorage.setItem('afeef-os-me',JSON.stringify(prof)); }catch(e){ base={}; }
+ me=prof; parent=me.role==='parent'; $('#login').hidden=true;
+ try{ localStorage.setItem(OWNER_KEY,'cloud'); }catch(e){}
+ renderAll();
+ await run(async()=>{ await pull(!owner); await push(); });
+ channel=sb.channel('afeef').on('postgres_changes',{event:'*',schema:'public',table:'afeef_items'},later).subscribe(st=>{ if(st==='SUBSCRIBED') later(); });
+}
+async function initSync(){
+ if(!SUPABASE_URL) return;
+ if(!window.supabase){ return showLogin('Tidak bisa memuat layanan sinkron. Periksa koneksi internet, lalu muat ulang.'); }
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ showLogin();
+ const {data}=await sb.auth.getSession();
+ if(data.session) await startSession(data.session.user);
+}
+async function doLogout(){
+ if(pendingKeys().length){ await run(push); if(pendingKeys().length) return toast('Masih ada data belum terkirim. Sambungkan internet dulu.'); }
+ await sb.auth.signOut();
+ try{ [KEY,BASE_KEY,OWNER_KEY,'afeef-os-me'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+ location.reload();
+}
+ACT.logout=()=>ask('Keluar dari akun di perangkat ini?', doLogout);
+FORM.login=async f=>{
+ const {data,error}=await sb.auth.signInWithPassword({email:f.email.value.trim(), password:f.elements.password.value});
+ f.elements.password.value='';
+ if(error) return showLogin('Email atau password salah, atau tidak ada koneksi.');
+ await startSession(data.user);
+};
+window.addEventListener('online', syncNow);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncNow(); });
+setInterval(()=>{ if(!document.hidden) syncNow(); }, 60000);
+
+const RENDER = {fin:renderFin, wor:renderWor, cam:renderCam, ski:renderSki, bp:renderBp};
+let current = 'fin';
+function showTab(id){
+ current=id;
+ if(me) parent = me.role==='parent';
+ else if(id!=='fin') parent=false; /* otomatis terkunci saat pindah tab */
+ document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on', s.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===id));
+ RENDER[id](); window.scrollTo(0,0);
+}
+function renderAll(){ RENDER[current](); showStore(); }
+showStore(); showTab('fin'); initSync();
+</script>
+</body>
+</html>

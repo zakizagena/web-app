@@ -17,8 +17,8 @@ h1{font-size:1.35rem;font-weight:800;letter-spacing:.04em}
 h1 span{color:var(--cyan)}
 header p{font-size:.75rem;color:#CBD5E1}
 #store{font-size:.68rem;color:var(--gold)}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:grid;grid-template-columns:repeat(5,1fr);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-nav button{background:none;border:0;color:#CBD5E1;font:600 .68rem inherit;font-family:inherit;padding:10px 1px 12px;border-top:3px solid transparent;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:grid;grid-template-columns:1fr .9fr 1fr 1.4fr 1.25fr .9fr;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;color:#CBD5E1;font:600 .6rem inherit;font-family:inherit;padding:10px 0 12px;min-width:0;border-top:3px solid transparent;cursor:pointer}
 nav button b{display:block;font-size:1.25rem;line-height:1.3}
 nav button[aria-selected=true]{color:#fff;border-top-color:var(--cyan);background:#163A5C}
 main{max-width:1100px;margin:0 auto;padding:14px}
@@ -88,10 +88,20 @@ a{color:var(--cyan-ink)}
 #login{position:fixed;inset:0;background:var(--navy);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 #login[hidden]{display:none}
 #login .card{width:100%;max-width:380px}
+input::placeholder,textarea::placeholder{color:#94A3B8;opacity:1}
+.datebox{display:block;position:relative}
+.datebox input{color:transparent;min-height:45px;cursor:pointer}
+.datebox input::-webkit-datetime-edit{opacity:0}
+.datebox span{position:absolute;left:11px;top:calc(50% + 1.5px);transform:translateY(-50%);pointer-events:none;color:var(--ink);font-size:16px;font-weight:500;white-space:nowrap}
+[data-scroll].scrolls{overflow-y:auto;overscroll-behavior:contain;border-bottom:2px solid var(--cyan);padding-right:4px}
+[data-scroll].scrolls tr.th td{position:sticky;top:0;background:#fff}
+.hint{font-size:.72rem;color:var(--mute);text-align:center;margin-top:4px}
+a.btn{display:block;text-align:center;text-decoration:none;color:#fff}
+header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 @media(min-width:760px){
  body{padding-bottom:30px}
  nav{position:sticky;top:0;bottom:auto;display:flex;justify-content:center;padding:0}
- nav button{padding:10px 20px;font-size:.86rem}
+ nav button{padding:10px 16px;font-size:.86rem}
  nav button b{display:inline;font-size:1rem;margin-right:6px}
  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
  .two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
@@ -106,7 +116,8 @@ a{color:var(--cyan-ink)}
    <p>Finance · Worship · Campus · Blueprint Hub</p>
    <div id="store"></div>
   </div>
-  <button class="btn gold sm" data-act="settings">⚙️ Pengaturan</button>
+  <div class="side"><button class="btn gold sm" data-act="settings">⚙️ Pengaturan</button>
+  <button class="btn alt sm" id="switchBtn" data-act="switchUser" hidden></button></div>
  </div>
 </header>
 <nav role="tablist">
@@ -115,6 +126,7 @@ a{color:var(--cyan-ink)}
  <button role="tab" data-tab="cam"><b>🎓</b>Kampus</button>
  <button role="tab" data-tab="ski"><b>🛠️</b>Kompetensi</button>
  <button role="tab" data-tab="bp"><b>🧭</b>Blueprint</button>
+ <button role="tab" data-tab="ebk"><b>📖</b>eBook</button>
 </nav>
 <main>
  <section class="tab" id="fin"></section>
@@ -122,6 +134,7 @@ a{color:var(--cyan-ink)}
  <section class="tab" id="cam"></section>
  <section class="tab" id="ski"></section>
  <section class="tab" id="bp"></section>
+ <section class="tab" id="ebk"></section>
 </main>
 <div id="login" hidden><form data-form="login" class="card">
  <h2>Masuk AFEEF-OS</h2><p class="sub">Khusus Afeef, Ayah, dan Bunda.</p>
@@ -287,6 +300,7 @@ function save(){
  showStore(); schedulePush();
 }
 function showStore(){
+ $('#switchBtn').hidden=!me; if(me) $('#switchBtn').textContent=`👤 ${me.name} ⇄`;
  if(me){ const n=pendingKeys().length;
   $('#store').textContent = `${me.name} · ` + (n||syncError ? `⏳ Belum tersinkron (${n})` : '● Tersinkron'+(lastSync?' '+lastSync:'')); return; }
  $('#store').textContent = persistent ? '● Tersimpan di perangkat ini' : '⚠ Mode sementara: data hilang saat ditutup, lakukan Export';
@@ -301,7 +315,8 @@ const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today = () => iso(new Date());
 const dateOf = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d||1); };
-const fmtDate = s => dateOf(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmtDate = s => { const [y,m,d]=s.split('-'); return `${d}-${BLN[m-1]}-${y}`; };
 const sum = a => a.reduce((t,x)=>t+x.amount,0);
 const pct = (a,b) => b>0 ? Math.round(a/b*100) : 0;
 const bar = (p,cls) => `<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i class="${cls||''}" style="width:${Math.min(100,p)}%"></i></div>`;
@@ -327,8 +342,8 @@ function needParent(fn){
 /* ---------- Tab 1: Keuangan (periode anggaran mulai tanggal 25) ---------- */
 const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
 const dayCount = (a,b) => Math.round((dateOf(b)-dateOf(a))/864e5)+1;
-const fmtShort = s => dateOf(s).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
-const span = (a,b) => `${a.slice(0,4)===b.slice(0,4)?fmtShort(a):fmtDate(a)} – ${fmtDate(b)}`;
+const fmtShort = s => fmtDate(s).slice(0,-5);
+const span = (a,b) => `${fmtDate(a)} s.d. ${fmtDate(b)}`;
 const monthName = k => dateOf(k+'-01').toLocaleDateString('id-ID',{month:'long',year:'numeric'});
 const shiftKey = (k,n) => { const [y,m]=k.split('-').map(Number); return iso(new Date(y,m-1+n,1)).slice(0,7); };
 /* Siklus = tgl 25 s.d. tgl 24 bulan berikutnya, dinamai menurut bulan berakhirnya */
@@ -397,11 +412,11 @@ function renderFin(){
   const ref=weeklyRef(), now=today();
   breakdown = `<div class="card"><h3>📅 Transfer Pekanan — siklus ${monthName(cycleKey(period.anchor))}</h3>
    <p class="muted">Acuan ${rp(ref)} per pekan${state.weekly?'':' (otomatis: pos bulanan ÷ 4)'}.</p>
-   ${weeksOf(cycle(cycleKey(period.anchor))).map(w=>{
+   <div data-scroll="3">${weeksOf(cycle(cycleKey(period.anchor))).map(w=>{
     const i=sum(between(state.incomes,w.from,w.to)), o=sum(between(state.expenses,w.from,w.to));
     const [cls,txt] = i>=ref&&i>0?['ok','Diterima']:i>0?['warn','Kurang '+rp(ref-i)]:w.from>now?['','Terjadwal']:['warn','Belum dicatat'];
     return `<div class="post" data-week="${w.n}"><div class="between"><b>Pekan ${w.n} · ${fmtShort(w.from)} – ${fmtShort(w.to)}</b><span class="tag" style="${cls==='warn'?'background:#FFFBEB;color:var(--warn)':cls==='ok'?'background:#ECFDF5;color:var(--ok)':''}">${txt}</span></div>
-    <div class="between"><small>Masuk ${rp(i)}</small><small>Terpakai ${rp(o)}</small></div>${bar(pct(o,i||ref), o>(i||ref)?'bad':'')}</div>`;}).join('')}</div>`;
+    <div class="between"><small>Masuk ${rp(i)}</small><small>Terpakai ${rp(o)}</small></div>${bar(pct(o,i||ref), o>(i||ref)?'bad':'')}</div>`;}).join('')}</div></div>`;
  } else {
   let k=cycleKey(r.from), trs='';
   for(let n=0;n<60 && cycle(k).from<=r.to;n++, k=shiftKey(k,1)){
@@ -409,7 +424,7 @@ function renderFin(){
    const i=sum(between(state.incomes,a,b)), o=sum(between(state.expenses,a,b));
    trs+=`<tr><td>${monthName(k)}<br><span class="muted">${fmtShort(a)} – ${fmtShort(b)}</span></td><td class="num" style="color:var(--ok)">${rp(i)}</td><td class="num">${rp(o)}</td></tr>`;
   }
-  breakdown=`<div class="card scroll"><h3>📊 Ringkasan per Siklus</h3><table class="tbl"><tr><td><b>Siklus</b></td><td class="num">Masuk</td><td class="num">Terpakai</td></tr>${trs}</table></div>`;
+  breakdown=`<div class="card scroll"><h3>📊 Ringkasan per Siklus</h3><div data-scroll="3"><table class="tbl"><tr class="th"><td><b>Siklus</b></td><td class="num">Masuk</td><td class="num">Terpakai</td></tr>${trs}</table></div></div>`;
  }
  const tx=[...exp.map(e=>({...e,type:'expenses'})),...inc.map(e=>({...e,type:'incomes'}))].sort((a,b)=>b.date.localeCompare(a.date));
  const nameOf=id=>(state.posts.find(p=>p.id===id)||{}).name||id;
@@ -445,9 +460,9 @@ function renderFin(){
    </form>
   </div>
   <div class="card"><h3>Riwayat Transaksi</h3>
-   ${tx.length ? `<table class="tbl">${tx.map(t=>`<tr><td>${fmtDate(t.date)}<br><span class="muted">${esc(t.type==='incomes'?'Dana masuk':nameOf(t.post))}${t.note?' · '+esc(t.note):''}</span></td>
+   ${tx.length ? `<div data-scroll="4"><table class="tbl">${tx.map(t=>`<tr><td>${fmtDate(t.date)}<br><span class="muted">${esc(t.type==='incomes'?'Dana masuk':nameOf(t.post))}${t.note?' · '+esc(t.note):''}</span></td>
    <td class="num" style="color:${t.type==='incomes'?'var(--ok)':'inherit'}">${t.type==='incomes'?'+':'−'}${rp(t.amount)}</td>
-   <td style="width:34px">${t.type==='expenses'||parent?`<button class="btn alt sm" data-act="delTx" data-type="${t.type}" data-id="${t.id}" aria-label="Hapus">✕</button>`:''}</td></tr>`).join('')}</table>` : '<p class="muted">Belum ada transaksi di periode ini.</p>'}
+   <td style="width:34px">${t.type==='expenses'||parent?`<button class="btn alt sm" data-act="delTx" data-type="${t.type}" data-id="${t.id}" aria-label="Hapus">✕</button>`:''}</td></tr>`).join('')}</table></div>` : '<p class="muted">Belum ada transaksi di periode ini.</p>'}
   </div>
  </div>
  <div class="card"><h3>Alokasi vs Realisasi per Pos</h3>${rows}</div>`;
@@ -457,8 +472,8 @@ function parentPanel(){
  <div class="between"><h3>🔓 Mode Orang Tua</h3>${me?'':'<button class="btn sm" data-act="lock">Kunci lagi</button>'}</div>
  <form data-form="income"><div class="cols">
   <label>Tanggal<input type="date" name="date" value="${today()}" required></label>
-  <label>Dana masuk (Rp)<input name="amount" data-money inputmode="numeric" value="${weeklyRef().toLocaleString('id-ID')}" required></label>
-  <label>Catatan<input name="note" maxlength="100" value="Transfer pekanan"></label>
+  <label>Dana masuk (Rp)<input name="amount" data-money inputmode="numeric" value="" placeholder="1.000.000" autocomplete="off" required></label>
+  <label style="grid-column:1/-1">Catatan<input name="note" maxlength="100" value="" placeholder="Transfer dari Ayah/Bunda / Transfer Pekanan" autocomplete="off"></label>
  </div><button class="btn gold">+ Tambah Pemasukan</button></form>
  <details><summary>Ubah plafon bulanan per pos</summary>
   <form data-form="plafon" style="margin-top:10px"><div class="cols">
@@ -913,7 +928,7 @@ async function startSession(user){
  const {data,error}=await sb.from('afeef_members').select('name,role').eq('user_id',user.id).maybeSingle();
  if(data) prof={...data,id:user.id};
  else if(!error || !prof || prof.id!==user.id){
-  started=false; if(!error) await sb.auth.signOut();
+  started=false; if(!error) await sb.auth.signOut({scope:'local'});
   return showLogin(error?'Gagal memuat akun. Cek koneksi lalu coba lagi.':'Akun ini belum terdaftar sebagai anggota keluarga.');
  }
  let owner=null;
@@ -934,10 +949,22 @@ async function initSync(){
 }
 async function doLogout(){
  if(pendingKeys().length){ await run(push); if(pendingKeys().length) return toast('Masih ada data belum terkirim. Sambungkan internet dulu.'); }
- await sb.auth.signOut();
+ await sb.auth.signOut({scope:'local'});
  try{ [KEY,BASE_KEY,OWNER_KEY,'afeef-os-me'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
  location.reload();
 }
+ACT.switchUser=()=>modal(`<h3>⇄ Ganti Pengguna</h3><p class="sub">Sekarang masuk sebagai <b>${esc(me.name)}</b>.</p>
+ <form data-form="switch"><label>Ganti ke<select name="who" required>${options([['ayah','Ayah'],['bunda','Bunda'],['afeef','Afeef']].filter(o=>o[1]!==me.name))}</select></label>
+ <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+ <div class="row"><button class="btn">Masuk</button><button type="button" class="btn alt" data-act="close">Batal</button></div></form>`);
+FORM.switch=async f=>{
+ const email=f.who.value+'@example.com', password=f.elements.password.value;
+ f.elements.password.value='';
+ if(pendingKeys().length){ await run(push); if(pendingKeys().length) return toast('Masih ada data belum terkirim. Sambungkan internet dulu.'); }
+ const {error}=await sb.auth.signInWithPassword({email,password});
+ if(error) return toast('Password salah, atau tidak ada koneksi.');
+ location.reload();
+};
 ACT.logout=()=>ask('Keluar dari akun di perangkat ini?', doLogout);
 FORM.login=async f=>{
  const {data,error}=await sb.auth.signInWithPassword({email:f.who.value+'@example.com', password:f.elements.password.value});
@@ -949,7 +976,13 @@ window.addEventListener('online', syncNow);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncNow(); });
 setInterval(()=>{ if(!document.hidden) syncNow(); }, 60000);
 
-const RENDER = {fin:renderFin, wor:renderWor, cam:renderCam, ski:renderSki, bp:renderBp};
+const EBOOK = 'the-afeef-blueprint-flipbook.html';
+function renderEbk(){
+ $('#ebk').innerHTML = `<h2>eBook Blueprint</h2><p class="sub">The Afeef Blueprint — Road Map Study &amp; Pengembangan Diri.</p>
+ <div class="card"><a class="btn" href="${EBOOK}" target="_blank" rel="noopener">📖 Buka eBook (flipbook)</a>
+ <p class="muted" style="margin-top:8px">38 halaman, sekitar 8 MB. Sebaiknya pakai Wi-Fi saat pertama kali membuka.</p></div>`;
+}
+const RENDER = {ebk:renderEbk, fin:renderFin, wor:renderWor, cam:renderCam, ski:renderSki, bp:renderBp};
 let current = 'fin';
 function showTab(id){
  current=id;
@@ -960,7 +993,26 @@ function showTab(id){
  RENDER[id](); window.scrollTo(0,0);
 }
 function renderAll(){ RENDER[current](); showStore(); }
-showStore(); showTab('fin'); initSync();
+/* Tampilan tanggal dd-Mmm-yyyy dan daftar yang bisa digulir */
+function enhance(){
+ document.querySelectorAll('main input[type=date]').forEach(i=>{
+  if(i.parentElement.classList.contains('datebox')) return;
+  const w=document.createElement('span'), t=document.createElement('span');
+  w.className='datebox'; i.before(w); w.append(i,t); t.textContent=i.value?fmtDate(i.value):'dd-mmm-yyyy';
+ });
+ document.querySelectorAll('[data-scroll]').forEach(el=>{
+  if(el.classList.contains('scrolls') || !el.offsetHeight) return;
+  const n=+el.dataset.scroll, items=el.querySelectorAll(':scope > .post, tr:not(.th)');
+  if(items.length<=n) return;
+  el.style.maxHeight=(items[n].getBoundingClientRect().top-el.getBoundingClientRect().top)+'px';
+  el.classList.add('scrolls');
+  el.insertAdjacentHTML('afterend',`<div class="hint">↕ Geser untuk melihat semua (${items.length})</div>`);
+ });
+}
+new MutationObserver(enhance).observe($('main'),{childList:true,subtree:true});
+document.addEventListener('input', e=>{ const i=e.target; if(i.type==='date' && i.nextElementSibling) i.nextElementSibling.textContent=i.value?fmtDate(i.value):'dd-mmm-yyyy'; });
+document.addEventListener('click', e=>{ if(e.target.matches('.datebox input')){ try{ e.target.showPicker(); }catch(_){} } });
+showStore(); showTab('fin'); enhance(); initSync();
 </script>
 </body>
 </html>

@@ -136,7 +136,7 @@ header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .chips button{white-space:nowrap;border:1px solid #CBD5E1;background:#fff;color:var(--mute);border-radius:99px;padding:5px 11px;font:600 .74rem inherit;font-family:inherit;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .period{padding:9px 12px}
-#otherBox[hidden]{display:none}
+#otherBox[hidden],#fromBox[hidden]{display:none}
 .plg{font-weight:800;font-size:.82rem;margin:14px 0 8px;color:var(--navy)}
 .plf{border-bottom:1px solid #E2E8F0;padding-bottom:6px;margin-bottom:10px}
 .plf>label{margin-bottom:2px}
@@ -433,6 +433,7 @@ function cycleKey(date){
 function weeksOf(c){
  return [0,1,2,3].map(i=>({n:i+1, from:iso(addDays(dateOf(c.from),7*i)), to:i<3?iso(addDays(dateOf(c.from),7*i+6)):c.to}));
 }
+const FROM_LIST = ['Bunda - Transfer','Bunda - Cash','Ayah - Transfer','Ayah - Cash'];
 let finTab = 'lap';
 let plafonOpen = false;
 const GROUP_ICON = {A:'🍽️', B:'📚', C:'🏠', D:'🎓', E:'🧰'};
@@ -519,7 +520,7 @@ function renderFin(){
  const expName=t=>t.post==='lain' && t.detail ? 'Lainnya: '+t.detail : nameOf(t.post);
  const inRange = today()>=r.from && today()<=r.to;
  const history = (title, list, type, empty) => `<div class="card"><h3>${title}</h3>
-   ${list.length ? `<div data-scroll="4"><table class="tbl">${[...list].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<tr><td>${fmtDate(t.date)}<br><span class="muted">${esc(type==='incomes'?(t.note||'Dana masuk'):expName(t)+(t.note?' · '+t.note:''))}</span></td>
+   ${list.length ? `<div data-scroll="${type==='incomes'?3:4}"><table class="tbl">${[...list].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<tr><td>${fmtDate(t.date)}<br><span class="muted">${esc(type==='incomes'?(t.note||'Dana masuk'):expName(t)+(t.note?' · '+t.note:''))}</span></td>
    <td class="num" style="color:${type==='incomes'?'var(--ok)':'inherit'}">${type==='incomes'?'+':'−'}${rp(t.amount)}</td>
    <td style="width:34px">${type==='expenses'||parent?`<button class="btn alt sm" data-act="delTx" data-type="${type}" data-id="${t.id}" aria-label="Hapus">✕</button>`:''}</td></tr>`).join('')}</table></div>` : `<p class="muted">${empty}</p>`}
   </div>`;
@@ -589,7 +590,8 @@ function parentPanel(){
  <form data-form="income"><div class="cols txn">
   <label>Tanggal<input type="date" name="date" value="${today()}" required></label>
   <label>Dana masuk (Rp)<input name="amount" data-money inputmode="numeric" value="" placeholder="1.000.000" autocomplete="off" required></label>
-  <label style="grid-column:1/-1">Catatan<input name="note" maxlength="100" value="" placeholder="Transfer dari Ayah/Bunda / Transfer Pekanan" autocomplete="off"></label>
+  <label style="grid-column:1/-1">Dari siapa<select name="from">${options([...FROM_LIST.map(v=>[v,v]),['other','Lainnya…']], me && me.name==='Ayah' ? 'Ayah - Transfer' : 'Bunda - Transfer')}</select></label>
+  <label id="fromBox" style="grid-column:1/-1" hidden>Dari siapa??<input name="fromOther" maxlength="100" placeholder="Contoh: Kakek - Cash, Om Budi, Beasiswa" autocomplete="off"></label>
  </div><button class="btn gold">+ Tambah Pemasukan</button></form>
  <details id="plafonBox" ${plafonOpen?'open':''}><summary>Ubah plafon bulanan per pos</summary>
   <form data-form="plafon" style="margin-top:10px">
@@ -894,7 +896,9 @@ const FORM = {
   state.expenses.push({id:uid(),date:f.date.value,post:f.post.value,amount,note:f.note.value.trim(),...(detail?{detail}:{})});
   period.anchor=f.date.value; save(); renderFin(); toast('Pengeluaran dicatat.'); },
  income(f){ if(!parent) return; const amount=digits(f.amount.value); if(!amount) return toast('Nominal harus lebih dari 0.');
-  state.incomes.push({id:uid(),date:f.date.value,amount,note:f.note.value.trim()});
+  const other=f.elements.from.value==='other', note=other ? f.elements.fromOther.value.trim() : f.elements.from.value;
+  if(!note){ f.elements.fromOther.focus(); return toast('Isi dulu dana ini dari siapa.'); }
+  state.incomes.push({id:uid(),date:f.date.value,amount,note});
   period.anchor=f.date.value; save(); renderFin(); toast('Pemasukan ditambahkan.'); },
  plafon(f){ if(!parent) return; state.posts.forEach(p=>{ p.amount=digits(f.elements[p.id].value); p.unit=unitOf(f,p.id); }); save(); renderFin(); toast('Plafon diperbarui.'); },
  parentcfg(f){ if(!parent) return; state.semStart=+f.semStart.value; state.startDay=Math.round(num(f.startDay.value,1,28)); state.weekly=digits(f.weekly.value); if(f.pin && f.pin.value) state.pin=f.pin.value; save(); renderFin(); toast('Tersimpan.'); },
@@ -947,6 +951,8 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('toggle', e => { if(e.target.id==='plafonBox') plafonOpen=e.target.open; if(e.target.open) enhance(); }, true);
 document.addEventListener('change', e => {
+ if(e.target.name==='from' && e.target.form && e.target.form.dataset.form==='income'){
+  const box=$('#fromBox'), on=e.target.value==='other'; box.hidden=!on; box.querySelector('input').required=on; if(on) box.querySelector('input').focus(); return; }
  if(e.target.name==='post' && e.target.form && e.target.form.dataset.form==='expense'){
   const box=$('#otherBox'), on=e.target.value==='lain'; box.hidden=!on; box.querySelector('input').required=on; if(on) box.querySelector('input').focus(); return; }
  const t=e.target, d=t.dataset;

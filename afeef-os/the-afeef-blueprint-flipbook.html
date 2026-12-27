@@ -4,8 +4,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0F2B46;color:#fff;font:14px system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;overflow:hidden}
-#stage.zoomed{overflow:auto}#stage.zoomed #book{cursor:grab;touch-action:pan-x pan-y}
-#stage{flex:1;min-height:0;width:100%;display:flex;perspective:2400px;container-type:size}
+#stage.zoomed{overflow:auto}#stage.zoomed #book{cursor:grab;transition:none}
+#stage{touch-action:none;overscroll-behavior:contain;flex:1;min-height:0;width:100%;display:flex;perspective:2400px;container-type:size}
 #book{position:relative;flex:none;margin:auto;width:calc(min(100cqw,100cqh * .7067) * var(--z,1));aspect-ratio:210/297;cursor:pointer;touch-action:none;transition:transform .5s;perspective:2400px}
 #book.spread{width:calc(min(100cqw,100cqh * 1.4141) * var(--z,1));aspect-ratio:420/297}
 #book.cover{transform:translateX(-25%)}
@@ -27,7 +27,7 @@ button:disabled{opacity:.4;cursor:default}
 <nav>
 <button id="prev">‹ Sebelumnya</button><span id="no" aria-live="polite"></span><button id="next">Berikutnya ›</button>
 <select id="jump" aria-label="Lompat ke bagian"></select>
-<button id="zout" aria-label="Perkecil">A−</button><button id="zfit" title="Kembali ke ukuran pas layar">100%</button><button id="zin" aria-label="Perbesar">A+</button>
+<button id="zout" aria-label="Perkecil">−</button><button id="zfit" title="Reset ke ukuran pas layar" aria-label="Reset zoom">Reset 100%</button><button id="zin" aria-label="Perbesar">+</button>
 <button id="full">Layar penuh</button>
 </nav>
 <script>
@@ -40,18 +40,19 @@ TOC.forEach(([t,n])=>$('jump').add(new Option(t,n-1)));
 const norm=n=>{n=Math.max(0,Math.min(P.length-1,n)); return spread&&n>0?n+(n%2):n;};
 const leftOf=v=>v>0?v-1:null;
 function set(img,n){ if(n===null||n>=P.length){img.removeAttribute('src'); img.style.visibility='hidden'; img.alt='';} else {img.src=P[n]; img.style.visibility=''; img.alt='Halaman '+(n+1);} }
-function ui(){ book.classList.toggle('spread',spread); book.classList.toggle('cover',spread&&i===0&&z===0);
+function ui(){ book.classList.toggle('spread',spread); book.classList.toggle('cover',spread&&i===0&&z===1);
   $('no').textContent=(spread&&i>0&&i<P.length?i+'\u2013'+(i+1):spread&&i>0?i:i+1)+' / '+P.length;
   $('prev').disabled=i===0; $('next').disabled=i>=P.length-1;
   let s=0; TOC.forEach(([,n])=>{if(norm(n-1)<=i&&s===0||n-1<=i)s=n-1}); $('jump').value=s; }
 function show(){ set(L,spread?leftOf(i):null); set(R,i); ui(); }
 function turn(n){
   const to=norm(n); if(busy||to===i) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ i=to; show(); return; }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ zoom(1); i=to; show(); return; }
+  zoom(1);   /* pindah halaman: zoom kembali normal */
   busy=true; const fwd=to>i, a=Math.min(i,to), b=Math.max(i,to);
   set(F,a); set(B,spread?leftOf(b):null); B.style.visibility='';
   set(R,b); if(spread) set(L,leftOf(a));
-  book.classList.toggle('cover',spread&&to===0&&z===0); stage.scrollTo(0,0);
+  book.classList.toggle('cover',spread&&to===0&&z===1); stage.scrollTo(0,0);
   leaf.style.display='block';
   const f=[{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}];
   if(!spread){ f[1].opacity=0; f.splice(1,0,{transform:'rotateY(-90deg)',opacity:1,offset:.5}); f[0].opacity=1; }
@@ -63,18 +64,40 @@ $('prev').onclick=prev; $('next').onclick=next;
 $('jump').onchange=e=>{turn(+e.target.value); e.target.blur();};
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 let start=null;
-const Z=[1,1.25,1.5,1.75,2,2.5]; let z=0, drag=null;
-function zoom(n){
-  const k=Math.max(0,Math.min(Z.length-1,n)); if(k===z||busy) return;
-  const cx=stage.scrollLeft/stage.scrollWidth, cy=stage.scrollTop/stage.scrollHeight, was=z; z=k;
-  book.style.setProperty('--z',Z[z]); stage.classList.toggle('zoomed',z>0); ui();
-  stage.scrollLeft=was?cx*stage.scrollWidth:0; stage.scrollTop=cy*stage.scrollHeight;
-  $('zfit').textContent=Math.round(Z[z]*100)+'%'; $('zout').disabled=z===0; $('zin').disabled=z===Z.length-1;
+/* Zoom: satu logika untuk semua halaman (cubit, tombol, keyboard) */
+const MIN=1, MAX=3, STEP=.25; let z=1, drag=null;
+function zoom(v,cx,cy){
+  v=Math.max(MIN,Math.min(MAX,v)); if(v<1.02) v=1; if(busy) return;
+  const box=stage.getBoundingClientRect(); if(cx===undefined){ cx=box.left+box.width/2; cy=box.top+box.height/2; }
+  let r=book.getBoundingClientRect(); const fx=(cx-r.left)/r.width, fy=(cy-r.top)/r.height;
+  z=v; book.style.setProperty('--z',z); stage.classList.toggle('zoomed',z>1); ui();
+  if(z>1){ r=book.getBoundingClientRect(); stage.scrollLeft+=r.left+fx*r.width-cx; stage.scrollTop+=r.top+fy*r.height-cy; }
+  else stage.scrollTo(0,0);
+  $('zfit').textContent='Reset '+Math.round(z*100)+'%'; $('zout').disabled=z===MIN; $('zin').disabled=z===MAX;
 }
-$('zin').onclick=()=>zoom(z+1); $('zout').onclick=()=>zoom(z-1); $('zfit').onclick=()=>zoom(0); $('zout').disabled=true;
-book.ondblclick=()=>{ if(z) zoom(0); };
+$('zin').onclick=()=>zoom(z+STEP); $('zout').onclick=()=>zoom(z-STEP); $('zfit').onclick=()=>zoom(1); $('zout').disabled=true;
+/* Sentuh: dua jari = zoom, satu jari saat diperbesar = geser isi halaman */
+let pinch=null, pan=null;
+const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
+const move=(x,y)=>{ if(pan){ stage.scrollLeft-=x-pan[0]; stage.scrollTop-=y-pan[1]; } pan=[x,y]; };
+function touch(e){
+  const t=e.touches;
+  if(t.length>=2){ start=null; pinch={d:dist(t),z}; pan=mid(t); }
+  else { pinch=null; pan=t.length?[t[0].clientX,t[0].clientY]:null; }
+}
+stage.addEventListener('touchstart',touch,{passive:true});
+stage.addEventListener('touchend',touch,{passive:true});
+stage.addEventListener('touchcancel',touch,{passive:true});
+stage.addEventListener('touchmove',e=>{
+  e.preventDefault(); const t=e.touches;
+  if(t.length>=2&&pinch){ const [x,y]=mid(t); if(z>1) move(x,y); else pan=[x,y]; zoom(pinch.z*dist(t)/pinch.d,x,y); }
+  else if(t.length===1&&z>1) move(t[0].clientX,t[0].clientY);
+},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+book.ondblclick=()=>{ if(z>1) zoom(1); };
 book.onpointerdown=e=>{
-  if(z){ if(e.pointerType==='mouse'){drag=[e.clientX+stage.scrollLeft,e.clientY+stage.scrollTop]; book.setPointerCapture(e.pointerId);} return; }
+  if(z>1){ if(e.pointerType==='mouse'){drag=[e.clientX+stage.scrollLeft,e.clientY+stage.scrollTop]; book.setPointerCapture(e.pointerId);} return; }
   start=e.clientX; book.setPointerCapture(e.pointerId);};
 book.onpointermove=e=>{ if(drag){stage.scrollLeft=drag[0]-e.clientX; stage.scrollTop=drag[1]-e.clientY;} };
 book.onpointercancel=()=>{start=null; drag=null;};
@@ -82,7 +105,7 @@ book.onpointerup=e=>{ drag=null; if(start===null)return; const dx=e.clientX-star
   if(Math.abs(dx)>40) return dx<0?next():prev();
   const r=book.getBoundingClientRect(); e.clientX<r.left+r.width*(spread?.5:.33)?prev():next(); };
 addEventListener('keydown',e=>{ if(e.target.tagName==='SELECT')return;
-  if(e.key==='+'||e.key==='=')zoom(z+1); if(e.key==='-')zoom(z-1);
+  if(e.key==='+'||e.key==='=')zoom(z+STEP); if(e.key==='-')zoom(z-STEP);
   if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();next();}
   if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();} });
 new ResizeObserver(()=>{ const w=stage.clientWidth>stage.clientHeight*1.05; if(w!==spread&&!busy){spread=w; i=norm(i); show();} }).observe(stage);

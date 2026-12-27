@@ -130,6 +130,7 @@ header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .plf>label{margin-bottom:2px}
 .plf .cap{font-size:.72rem;color:#64748B;margin-bottom:2px}
 .plf summary{font-size:.74rem;padding:4px 0}
+.saved{font-size:.72rem;font-weight:700;color:var(--ok)}.saved.half{color:var(--warn)}
 .calc{display:grid;grid-template-columns:1.5fr .9fr 1fr;gap:0 8px;align-items:end}
 .hero-bal{background:var(--navy);color:#fff;text-align:center;border:0}
 .hero-bal small,.hero-bal em{display:block;font-style:normal;color:#CBD5E1;font-size:.76rem}
@@ -416,6 +417,7 @@ function weeksOf(c){
  return [0,1,2,3].map(i=>({n:i+1, from:iso(addDays(dateOf(c.from),7*i)), to:i<3?iso(addDays(dateOf(c.from),7*i+6)):c.to}));
 }
 let finTab = 'lap';
+let plafonOpen = false;
 const GROUP_ICON = {A:'🍽️', B:'📚', C:'🏠', D:'🎓', E:'🧰'};
 const openGroups = new Set();   /* kosong = semua tertutup */
 document.addEventListener('toggle', e => { const g=e.target.dataset && e.target.dataset.grp; if(g) e.target.open ? openGroups.add(g) : openGroups.delete(g); }, true);
@@ -553,18 +555,18 @@ function parentPanel(){
   <label>Dana masuk (Rp)<input name="amount" data-money inputmode="numeric" value="" placeholder="1.000.000" autocomplete="off" required></label>
   <label style="grid-column:1/-1">Catatan<input name="note" maxlength="100" value="" placeholder="Transfer dari Ayah/Bunda / Transfer Pekanan" autocomplete="off"></label>
  </div><button class="btn gold">+ Tambah Pemasukan</button></form>
- <details><summary>Ubah plafon bulanan per pos</summary>
+ <details id="plafonBox" ${plafonOpen?'open':''}><summary>Ubah plafon bulanan per pos</summary>
   <form data-form="plafon" style="margin-top:10px">
-  <p class="muted">Isi nominal per bulan, atau buka “Hitung dari satuan” agar terisi otomatis (1 bulan = 30 hari = 4 pekan).</p>
+  <p class="muted">Isi nominal per bulan, atau buka “Hitung dari satuan” agar terisi otomatis (1 bulan = 30 hari = 4 pekan). <b>Tersimpan otomatis</b> begitu Anda pindah isian.</p>
   ${Object.entries(GROUPS).map(([g,title])=>`<div class="plg">${title}</div>${state.posts.filter(p=>p.group===g).map(p=>{ const u=p.unit; return `<div class="plf" data-post="${p.id}">
    <label>${esc(p.name)} <span class="muted">(Rp/bulan)</span><input name="${p.id}" data-money inputmode="numeric" value="${p.amount.toLocaleString('id-ID')}"></label>
-   <div class="cap">${unitCaption(p.id,u,p.amount)}</div>
+   <div class="cap">${unitCaption(p.id,u,p.amount)}</div><div class="saved" role="status"></div>
    <details><summary>🧮 Hitung dari satuan</summary><div class="calc">
     <label>Harga ${UNIT_WORD[p.id]}<input name="u_${p.id}" data-money inputmode="numeric" placeholder="20.000" value="${u?u.price.toLocaleString('id-ID'):''}"></label>
     <label>Berapa kali<input name="t_${p.id}" inputmode="decimal" placeholder="3" value="${u?String(u.times).replace('.',','):''}"></label>
     <label>Per<select name="p_${p.id}">${options(Object.entries(PER).map(([k,v])=>[k,v[0]]), u?u.per:'d')}</select></label>
    </div></details></div>`;}).join('')}`).join('')}
-  <button class="btn">Simpan Plafon</button></form></details>
+  </form></details>
  <details><summary>Siklus transfer, semester &amp; PIN</summary>
   <form data-form="parentcfg" style="margin-top:10px"><div class="cols">
    <label>Siklus bulanan mulai tanggal (1–28)<input name="startDay" type="number" min="1" max="28" value="${state.startDay}" required></label>
@@ -896,7 +898,18 @@ document.addEventListener('input', e => {
  const u=unitOf(f,id);
  if(u) f.elements[id].value=Math.round(u.price*u.times*PER[u.per][1]).toLocaleString('id-ID');
  row.querySelector('.cap').textContent=unitCaption(id,u,digits(f.elements[id].value));
+ row.querySelector('.saved').textContent='';
 });
+/* Plafon disimpan otomatis per pos, tanpa tombol dan tanpa render ulang */
+document.addEventListener('change', e => {
+ const row=e.target.closest('.plf'); if(!row || !parent) return;
+ const f=e.target.form, id=row.dataset.post, p=state.posts.find(x=>x.id===id), u=unitOf(f,id), mark=row.querySelector('.saved');
+ const half = !u && (f.elements['u_'+id].value.trim()!=='' || f.elements['t_'+id].value.trim()!=='');
+ p.amount=digits(f.elements[id].value); p.unit=u; save();
+ mark.className='saved'+(half?' half':'');
+ mark.textContent=half ? 'Isi “Harga” dan “Berapa kali” agar dihitung.' : '✓ Tersimpan';
+});
+document.addEventListener('toggle', e => { if(e.target.id==='plafonBox') plafonOpen=e.target.open; }, true);
 document.addEventListener('change', e => {
  if(e.target.name==='post' && e.target.form && e.target.form.dataset.form==='expense'){
   const box=$('#otherBox'), on=e.target.value==='lain'; box.hidden=!on; box.querySelector('input').required=on; if(on) box.querySelector('input').focus(); return; }

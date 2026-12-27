@@ -93,6 +93,18 @@ input::placeholder,textarea::placeholder{color:#94A3B8;opacity:1}
 .datebox input{color:transparent;min-height:45px;cursor:pointer}
 .datebox input::-webkit-datetime-edit{opacity:0}
 .datebox span{position:absolute;left:11px;top:calc(50% + 1.5px);transform:translateY(-50%);pointer-events:none;color:var(--ink);font-size:16px;font-weight:500;white-space:nowrap}
+.cols.txn{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.cols>label,.datebox{min-width:0}
+.datebox input{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%}
+.txn .datebox input{padding-left:8px;padding-right:4px}
+.txn .datebox span{left:9px;font-size:15px}
+@media(max-width:380px){.txn .datebox input::-webkit-calendar-picker-indicator{opacity:0;width:0;margin:0}}
+.acc-fig{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:2px}
+.acc-fig strong{font-size:.8rem;color:var(--navy)}.acc-fig strong.bad{color:var(--bad)}
+.acc-txt .bar{height:6px;margin:3px 0 0}
+.acc summary .acc-ico{width:34px;height:34px;font-size:1.05rem}
+.acc summary .acc-btn{width:28px;height:28px}
+.hist{margin:0 0 10px}
 [data-scroll].scrolls{overflow-y:auto;overscroll-behavior:contain;border-bottom:2px solid var(--cyan);padding-right:4px}
 [data-scroll].scrolls tr.th td{position:sticky;top:0;background:#fff}
 .hint{font-size:.72rem;color:var(--mute);text-align:center;margin-top:4px}
@@ -459,21 +471,22 @@ function renderFin(){
  let rows='';
  for(const [g,title] of Object.entries(GROUPS)){
   const list=state.posts.filter(p=>p.group===g);
-  let over=0, items='';
+  let over=0, gUsed=0, gCap=0, items='';
   for(const p of list){
    const six = p.period===6 && f<5.99;
    const used = sum(between(state.expenses, six?sem.from:r.from, six?sem.to:r.to).filter(e=>e.post===p.id));
    const cap = Math.round(p.amount*(six?6:f)), q = pct(used,cap);
    if(used>cap) over++;
+   gUsed+=used; gCap+=cap;
    const what = p.id==='lain' ? [...new Set(between(state.expenses,r.from,r.to).filter(e=>e.post==='lain'&&e.detail).map(e=>e.detail))].join(', ') : '';
    items += `<div class="post"><div class="between"><b>${esc(p.name)} ${p.period===6?'<span class="tag">bayar per semester</span>':''}</b><span><b>${rp(used)}</b> / ${rp(cap)}</span></div>
    ${bar(q, used>cap?'bad':q>=80?'warn':'')}
    <div class="between"><small>${esc(p.note)}${six?` · ${span(sem.from,sem.to)}`:''}</small><small>${used>cap?'Lebih '+rp(used-cap):'Sisa '+rp(cap-used)} · ${q}%</small></div>${what?`<small>Untuk: ${esc(what)}</small>`:''}</div>`;
   }
-  const spent=sum(exp.filter(e=>list.some(p=>p.id===e.post)));
+  const gq=pct(gUsed,gCap);
   rows += `<details class="acc" data-grp="${g}" ${openGroups.has(g)?'open':''}><summary>
    <span class="acc-ico" aria-hidden="true">${GROUP_ICON[g]}</span>
-   <span class="acc-txt"><b>${title}</b><small>${list.length} pos · terpakai ${rp(spent)}${over?` · <em>⚠ ${over} lewat plafon</em>`:''}</small></span>
+   <span class="acc-txt"><b>${title}</b><span class="acc-fig"><small>${rp(gUsed)} / ${rp(gCap)}</small><strong class="${gUsed>gCap?'bad':''}">${gq}%</strong></span>${bar(gq, gUsed>gCap?'bad':gq>=80?'warn':'')}${over?`<small><em>⚠ ${over} pos lewat plafon</em></small>`:''}</span>
    <span class="acc-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
   </summary><div class="acc-body">${items}</div></details>`;
  }
@@ -505,6 +518,11 @@ function renderFin(){
    <td class="num" style="color:${type==='incomes'?'var(--ok)':'inherit'}">${type==='incomes'?'+':'−'}${rp(t.amount)}</td>
    <td style="width:34px">${type==='expenses'||parent?`<button class="btn alt sm" data-act="delTx" data-type="${type}" data-id="${t.id}" aria-label="Hapus">✕</button>`:''}</td></tr>`).join('')}</table></div>` : `<p class="muted">${empty}</p>`}
   </div>`;
+ const fold = (id, icon, title, list, type) => `<details class="acc hist" data-grp="${id}" ${openGroups.has(id)?'open':''}><summary>
+   <span class="acc-ico" aria-hidden="true">${icon}</span>
+   <span class="acc-txt"><b>${title}</b><small>${list.length} transaksi · ${rp(sum(list))}</small></span>
+   <span class="acc-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+  </summary><div class="acc-body">${list.length ? `<div data-scroll="3">${[...list].reverse().sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<div class="post"><div class="between"><b>${fmtDate(t.date)}</b><b style="color:${type==='incomes'?'var(--ok)':'inherit'}">${type==='incomes'?'+':'−'}${rp(t.amount)}</b></div><small class="muted">${esc(type==='incomes'?(t.note||'Dana masuk'):expName(t)+(t.note?' · '+t.note:''))}</small></div>`).join('')}</div>` : '<p class="muted">Belum ada catatan di periode ini.</p>'}</div></details>`;
  const periodBox = `<div class="card period">
   ${period.type==='custom'
    ? `<div class="cols"><label>Dari<input type="date" id="pfrom" value="${r.from}"></label><label>Sampai<input type="date" id="pto" value="${r.to}"></label></div>`
@@ -521,6 +539,8 @@ function renderFin(){
    <div class="card kpi"><small>Terpakai</small><strong id="kOut">${rp(sum(exp))}</strong></div>
   </div>
   <div class="card"><div class="between"><b>Serapan Anggaran</b><b id="kPct">${absorb}%</b></div>${bar(absorb,absorb>100?'bad':absorb>=80?'warn':'')}<div class="muted">dari ${rp(capM)} (pos bulanan)</div></div>
+  ${fold('hin','📥','Riwayat Pemasukan',inc,'incomes')}
+  ${fold('hout','📤','Riwayat Pengeluaran',exp,'expenses')}
   ${perCycle}
   <div class="card"><h3>Alokasi vs Realisasi per Pos</h3>${rows}</div>`;
  else if(finTab==='in') body = `
@@ -531,7 +551,7 @@ function renderFin(){
  else body = `
   <div class="card"><h3>⚡ Input Cepat Pengeluaran</h3>
    <form data-form="expense">
-    <div class="cols">
+    <div class="cols txn">
      <label>Tanggal<input type="date" name="date" value="${inRange?today():r.from}" required></label>
      <label>Pos Anggaran<select name="post">${Object.entries(GROUPS).map(([g,t])=>`<optgroup label="${t}">${options(state.posts.filter(p=>p.group===g).map(p=>[p.id,p.name]))}</optgroup>`).join('')}</select></label>
     </div>
@@ -549,8 +569,8 @@ function renderFin(){
 }
 function parentPanel(){
  return `<div class="card" style="border:2px solid var(--gold)">
- <div class="between"><h3>🔓 Mode Orang Tua</h3>${me?'':'<button class="btn sm" data-act="lock">Kunci lagi</button>'}</div>
- <form data-form="income"><div class="cols">
+ <div class="between"><h3>🔓 Mode Orang Tua (Transfer)</h3>${me?'':'<button class="btn sm" data-act="lock">Kunci lagi</button>'}</div>
+ <form data-form="income"><div class="cols txn">
   <label>Tanggal<input type="date" name="date" value="${today()}" required></label>
   <label>Dana masuk (Rp)<input name="amount" data-money inputmode="numeric" value="" placeholder="1.000.000" autocomplete="off" required></label>
   <label style="grid-column:1/-1">Catatan<input name="note" maxlength="100" value="" placeholder="Transfer dari Ayah/Bunda / Transfer Pekanan" autocomplete="off"></label>
@@ -909,7 +929,7 @@ document.addEventListener('change', e => {
  mark.className='saved'+(half?' half':'');
  mark.textContent=half ? 'Isi “Harga” dan “Berapa kali” agar dihitung.' : '✓ Tersimpan';
 });
-document.addEventListener('toggle', e => { if(e.target.id==='plafonBox') plafonOpen=e.target.open; }, true);
+document.addEventListener('toggle', e => { if(e.target.id==='plafonBox') plafonOpen=e.target.open; if(e.target.open) enhance(); }, true);
 document.addEventListener('change', e => {
  if(e.target.name==='post' && e.target.form && e.target.form.dataset.form==='expense'){
   const box=$('#otherBox'), on=e.target.value==='lain'; box.hidden=!on; box.querySelector('input').required=on; if(on) box.querySelector('input').focus(); return; }

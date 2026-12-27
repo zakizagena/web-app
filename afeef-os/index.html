@@ -148,6 +148,11 @@ header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .hero-bal small,.hero-bal em{display:block;font-style:normal;color:#CBD5E1;font-size:.76rem}
 .hero-bal strong{display:block;font-size:1.9rem;font-weight:800}.hero-bal strong.neg{color:#FCA5A5}
 .kpis.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fin .kpis.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#fin .kpis.three .kpi{padding:10px 7px;min-width:0}
+#fin .kpis.three small{display:block;white-space:nowrap;font-size:.7rem}
+#fin .kpis.three strong{display:block;font-size:clamp(.7rem,3.5vw,1.1rem);white-space:nowrap;letter-spacing:-.02em}
+.tag.ok{background:#ECFDF5;color:var(--ok)}.tag.warn{background:#FFFBEB;color:var(--warn)}.tag.bad{background:#FEF2F2;color:var(--bad)}
 @media(min-width:760px){
  #fin{max-width:720px;margin:0 auto}
  .kpis.three{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -529,12 +534,22 @@ function renderFin(){
    : `<div class="between" style="flex-wrap:nowrap"><button class="btn alt sm" data-act="pmove" data-v="-1" aria-label="Periode sebelumnya">◀</button><div style="text-align:center;flex:1"><b id="pLabel">${r.label}</b><div class="muted" id="pDates">${span(r.from,r.to)}</div></div><button class="btn alt sm" data-act="pmove" data-v="1" aria-label="Periode berikutnya">▶</button></div>
    ${inRange?'':'<div style="text-align:center;margin-top:8px"><button class="btn sm" data-act="pnow">Ke periode sekarang</button></div>'}`}
  </div>`;
+ const budgetWeek = Math.round(sum(monthly)/4);
+ const weeklyOut = `<div class="card"><h3>📅 Pengeluaran Pekanan — siklus ${monthName(cycleKey(period.anchor))}</h3>
+   <p class="muted">Anggaran ${rp(budgetWeek)} per pekan (pos bulanan ÷ 4). Pos semesteran dicatat terpisah.</p>
+   <div data-scroll="3">${weeksOf(cycle(cycleKey(period.anchor))).map(w=>{
+    const list=between(state.expenses,w.from,w.to);
+    const o=sum(list.filter(e=>monthly.some(p=>p.id===e.post))), other=sum(list)-o, q=pct(o,budgetWeek);
+    const [cls,txt] = w.from>today()?['','Belum mulai']:o>budgetWeek?['bad','Lewat '+rp(o-budgetWeek)]:q>=80?['warn','Hampir habis']:['ok','Aman'];
+    return `<div class="post" data-wout="${w.n}"><div class="between"><b>Pekan ${w.n} · ${fmtShort(w.from)} – ${fmtShort(w.to)}</b><span class="tag ${cls}">${txt}</span></div>
+    <div class="between"><small>Terpakai ${rp(o)} / ${rp(budgetWeek)}</small><small><b>${q}%</b></small></div>${bar(q, cls==='bad'?'bad':cls==='warn'?'warn':'')}${other?`<small class="muted">+ ${rp(other)} pos semesteran</small>`:''}</div>`;}).join('')}</div></div>`;
  let body;
  if(finTab==='lap') body = `
   <div class="chips">${[['week','Pekan'],['cycle','Bulan'],['sem','Semester'],['year','Tahun'],['custom','Pilih tanggal']].map(([v,t])=>`<button data-act="ptype" data-v="${v}" aria-pressed="${period.type===v}">${t}</button>`).join('')}</div>
   ${periodBox}
   <div class="card hero-bal"><small>Sisa Saldo</small><strong id="kLeft" class="${left<0?'neg':''}">${rp(left)}</strong><em>termasuk saldo bawaan ${rp(carry)}</em></div>
   <div class="grid kpis three">
+   <div class="card kpi"><small>Alokasi</small><strong id="kBud">${rp(capM)}</strong></div>
    <div class="card kpi"><small>Dana Masuk</small><strong id="kIn">${rp(sum(inc))}</strong></div>
    <div class="card kpi"><small>Terpakai</small><strong id="kOut">${rp(sum(exp))}</strong></div>
   </div>
@@ -546,8 +561,8 @@ function renderFin(){
  else if(finTab==='in') body = `
   ${periodBox}
   ${parent ? parentPanel() : me ? '<div class="card muted">Plafon dan pemasukan diatur oleh Ayah/Bunda.</div>' : `<div class="card between"><span class="muted">Plafon dan pemasukan dikunci.</span><button class="btn gold sm" data-act="parent">🔒 Mode Orang Tua</button></div>`}
-  ${weekly}
-  ${history('Riwayat Transfer Masuk', inc, 'incomes', 'Belum ada dana masuk di periode ini.')}`;
+  ${history('Riwayat Transfer Masuk', inc, 'incomes', 'Belum ada dana masuk di periode ini.')}
+  ${weekly}`;
  else body = `
   <div class="card"><h3>⚡ Input Cepat Pengeluaran</h3>
    <form data-form="expense">
@@ -562,7 +577,8 @@ function renderFin(){
    </form>
   </div>
   ${periodBox}
-  ${history(`Riwayat Pengeluaran · ${rp(sum(exp))}`, exp, 'expenses', 'Belum ada pengeluaran di periode ini.')}`;
+  ${history(`Riwayat Pengeluaran · ${rp(sum(exp))}`, exp, 'expenses', 'Belum ada pengeluaran di periode ini.')}
+  ${weeklyOut}`;
  $('#fin').innerHTML = `
  <div class="fintabs" role="tablist" aria-label="Menu keuangan">${[['lap','📊','Laporan'],['in','📥','Pemasukan'],['out','📤','Pengeluaran']].map(([v,ic,t])=>`<button role="tab" data-act="fintab" data-v="${v}" aria-selected="${finTab===v}"><span aria-hidden="true">${ic}</span>${t}</button>`).join('')}</div>
  ${body}`;

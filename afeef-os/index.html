@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F2B46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AFEEF-OS">
 <title>AFEEF-OS — Finance, Worship, Campus &amp; Blueprint Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -118,7 +124,18 @@ input::placeholder,textarea::placeholder{color:#94A3B8;opacity:1}
 [data-scroll].scrolls tr.th td{position:sticky;top:0;background:#fff}
 .hint{font-size:.72rem;color:var(--mute);text-align:center;margin-top:4px}
 a.btn{display:block;text-align:center;text-decoration:none;color:#fff}
-header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+header .side{display:grid;grid-template-columns:auto auto;gap:6px;align-content:start}
+header .side b{font-weight:inherit}
+header .side button{white-space:nowrap;padding-left:9px;padding-right:9px}
+#bye{position:fixed;inset:0;z-index:100;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#bye[hidden]{display:none}
+@media(max-width:600px){
+ header .head{flex-wrap:wrap}
+ header .side{grid-template-columns:repeat(4,minmax(0,1fr));flex:1 0 100%;gap:5px;margin-top:8px}
+ header .side button{font-size:.68rem;padding:5px 1px}
+ header .side b{display:block;font-size:1rem;line-height:1.25}
+}
+.steps{margin:0 0 12px 18px;font-size:.85rem;line-height:1.6}
 .pw{display:block;position:relative}
 .pw input{padding-right:48px}
 .pw button{position:absolute;right:2px;top:calc(50% + 1.5px);transform:translateY(-50%);width:42px;height:40px;background:none;border:0;cursor:pointer;font-size:1.1rem;opacity:.55}
@@ -181,8 +198,10 @@ header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
    <p>Finance · Worship · Campus · Blueprint Hub</p>
    <div id="store"></div>
   </div>
-  <div class="side"><button class="btn gold sm" data-act="settings">⚙️ Pengaturan</button>
-  <button class="btn alt sm" id="switchBtn" data-act="switchUser" hidden></button></div>
+  <div class="side"><button class="btn gold sm" data-act="settings"><b aria-hidden="true">⚙️</b> Pengaturan</button>
+  <button class="btn alt sm" id="switchBtn" data-act="switchUser" hidden></button>
+  <button class="btn alt sm" data-act="install"><b aria-hidden="true">📲</b> Pasang</button>
+  <button class="btn alt sm" data-act="exitApp"><b aria-hidden="true">⏻</b> Exit</button></div>
  </div>
 </header>
 <nav role="tablist">
@@ -209,6 +228,7 @@ header .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
  <button class="btn" style="width:100%">Masuk</button>
  <button type="button" class="btn alt sm" data-act="preview" id="previewBtn" style="width:100%;margin-top:10px" hidden>🧪 Mode Preview (data contoh)</button>
 </form></div>
+<div id="bye" hidden><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:16px" onerror="this.remove()"><h2>AFEEF-OS ditutup</h2><p>Aman untuk menutup tab atau aplikasi ini.</p><button class="btn gold" data-act="reopen">Buka lagi</button></div>
 <div id="modal"><div id="mbox" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
 
@@ -384,7 +404,7 @@ function save(){
  showStore(); schedulePush();
 }
 function showStore(){
- $('#switchBtn').hidden=!me; if(me) $('#switchBtn').textContent=`👤 ${me.name} ⇄`;
+ $('#switchBtn').hidden=!me; if(me) $('#switchBtn').innerHTML=`<b aria-hidden="true">👤</b> ${esc(me.name)} ⇄`;
  if(me && me.preview){ $('#store').textContent=`🧪 Mode Preview · ${me.name} · data contoh, tidak disimpan`; return; }
  if(me){ const n=pendingKeys().length;
   $('#store').textContent = `${me.name} · ` + (n||syncError ? `⏳ Belum tersinkron (${n})` : '● Tersinkron'+(lastSync?' '+lastSync:'')); return; }
@@ -1203,10 +1223,11 @@ async function initSync(){
  if(data.session) await startSession(data.session.user);
 }
 async function doLogout(){
- if(pendingKeys().length){ await run(push); if(pendingKeys().length) return toast('Masih ada data belum terkirim. Sambungkan internet dulu.'); }
+ if(pendingKeys().length){ await run(push); if(pendingKeys().length) return toast('Masih ada data belum terkirim. Sambungkan internet dulu.'), false; }
  await sb.auth.signOut({scope:'local'});
  try{ [KEY,BASE_KEY,OWNER_KEY,'afeef-os-me'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
  location.reload();
+ return true;
 }
 ACT.switchUser=()=>modal(`<h3>⇄ Ganti Pengguna</h3><p class="sub">Sekarang masuk sebagai <b>${esc(me.name)}</b>.</p>
  <form data-form="switch"><label>Ganti ke<select name="who" required>${options([['ayah','Ayah'],['bunda','Bunda'],['afeef','Afeef']].filter(o=>o[1]!==me.name))}</select></label>
@@ -1308,6 +1329,39 @@ ACT.switchUser=()=>{
 const realLogout=ACT.logout;
 ACT.logout=()=>{ if(me && me.preview) return location.reload(); realLogout(); };
 $('#previewBtn').hidden=!previewAllowed();
+
+/* Pasang ke layar utama / desktop, bagikan link, dan keluar dari aplikasi */
+let installEvent=null;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvent=e; });
+window.addEventListener('appinstalled', ()=>{ installEvent=null; closeModal(); toast('AFEEF-OS sudah terpasang.'); });
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+function installSteps(){
+ const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints>1);
+ const steps = ios ? ['Buka alamat ini di <b>Safari</b>.','Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).','Pilih <b>Tambahkan ke Layar Utama</b>, lalu <b>Tambah</b>.','Buka dari ikon baru. Mungkin perlu login sekali lagi.']
+  : /Android/.test(ua) ? ['Buka alamat ini di <b>Chrome</b>.','Ketuk menu <b>⋮</b> di kanan atas.','Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.']
+  : ['<b>Chrome / Edge:</b> klik ikon instal di ujung kolom alamat, atau cari “Instal” di menu <b>⋮</b>.','<b>Safari (Mac):</b> menu File → <b>Add to Dock</b>.'];
+ return `<ol class="steps">${steps.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+}
+ACT.install=()=>modal(`<h3>📲 Pasang AFEEF-OS</h3>${isStandalone()?'<p class="sub">Sudah terpasang di perangkat ini.</p>':installEvent?'<p class="sub">Tambahkan ikon AFEEF-OS ke layar utama atau desktop.</p><button class="btn" data-act="installNow" style="width:100%;margin-bottom:10px">Pasang Sekarang</button>':installSteps()}
+ <div class="row"><button class="btn alt" data-act="shareLink">🔗 Bagikan link</button><button class="btn alt" data-act="close">Tutup</button></div>`);
+ACT.installNow=async()=>{ const ev=installEvent; if(!ev) return; installEvent=null; closeModal(); ev.prompt(); await ev.userChoice; };
+ACT.shareLink=async()=>{
+ const url=location.origin+location.pathname;
+ try{ if(navigator.share) return await navigator.share({title:'AFEEF-OS',url}); await navigator.clipboard.writeText(url); toast('Link disalin.'); }
+ catch(e){ if(e.name!=='AbortError') toast('Salin manual: '+url); }
+};
+ACT.exitApp=()=>modal(`<h3>⏻ Keluar Aplikasi</h3><p class="sub">Data Anda tetap tersimpan.${me&&!me.preview?' Pilih <b>Logout</b> bila perangkat ini dipakai orang lain.':''}</p>
+ <div class="row"><button class="btn" data-act="exitNow">Tutup Aplikasi</button>${me?'<button class="btn bad" data-act="exitLogout">Logout &amp; tutup</button>':''}<button class="btn alt" data-act="close">Batal</button></div>`);
+function showBye(){ window.close(); $('#bye').hidden=false; }   /* browser sering menolak close(): tampilkan layar penutup */
+ACT.exitNow=()=>{ closeModal(); if(me && !me.preview) run(push); if(!me) parent=false; showBye(); };
+ACT.exitLogout=async()=>{ closeModal();
+ if(me && me.preview) return location.reload();
+ try{ sessionStorage.setItem('afeef-os-bye','1'); }catch(e){}
+ if(await doLogout()) return;          /* berhasil: halaman dimuat ulang lalu layar penutup tampil */
+ try{ sessionStorage.removeItem('afeef-os-bye'); }catch(e){}
+};
+ACT.reopen=()=>{ $('#bye').hidden=true; if(me) syncNow(); else showTab(current); };
+try{ if(sessionStorage.getItem('afeef-os-bye')){ sessionStorage.removeItem('afeef-os-bye'); showBye(); } }catch(e){}
 
 const RENDER = {ebk:renderEbk, fin:renderFin, wor:renderWor, cam:renderCam, ski:renderSki, bp:renderBp};
 let current = 'fin';

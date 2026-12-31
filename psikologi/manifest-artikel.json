@@ -1,0 +1,45 @@
+{
+  "artikel": [
+    {
+      "slug": "01-titik-nadir-pasrah-dan-melepaskan",
+      "file": "artikel/01-titik-nadir-pasrah-dan-melepaskan.html",
+      "judul": "Di Titik Nadir: Pasrah, Melepaskan, lalu Kembali Menjalani",
+      "kategori": "psikologi-islam",
+      "topik_utama": "Titik nadir, kelelahan eksistensial, pasrah (taslim/tawakkal), dan kembali menikmati sisa nikmat serta tanggung jawab",
+      "fokus_tambahan": "Sabar, ikhlas, dan melepaskan; beda kelelahan atau putus asa sesaat, kebiasaan mengeluh, dan kondisi klinis",
+      "tag_penyakit_hati": [
+        "keputusasaan",
+        "keluh-kesah",
+        "ego"
+      ],
+      "ringkasan": "Yang dilepas adalah genggaman pada hasil; yang tetap dipegang adalah Allah, ikhtiar, dan amanah. Bahan edukasi, bukan diagnosis.",
+      "status_verifikasi": "Nomor ayat dan hadits sudah dicek; kutipan Ibnul Qayyim melalui sumber sekunder; tafsir dan syarah belum ditelaah per butir.",
+      "tanggal": "2026-12-31",
+      "estimasi_baca": "25–30 menit",
+      "daftar_rujukan": {
+        "islam": [
+          "[Sudah dicek (31 Desember 2026)] Ayat: QS. 2:45, 2:153, 2:155–157, 2:216, 2:286; 9:118; 12:86–87; 13:28; 15:97–99; 39:53; 40:44; 51:56; 57:22–23; 65:2–3; 81:28–29; 94:5–6; 98:5. Nomor dan makna dicocokkan dengan terjemahan Indonesia pada paket data quran-json 3.1.2.",
+          "[Sudah dicek (31 Desember 2026)] HR. Muslim 2675, 2999; HR. Al-Bukhari 1303, 1968, 6412, 7405 (sunnah.com).",
+          "[Sudah dicek (31 Desember 2026)] HR. Al-Bukhari 5641–5642, 6369; HR. Muslim 2664, 2963; HR. At-Tirmidzi 2517.",
+          "[Sudah dicek (31 Desember 2026)] Ibnu Rajab, Jami' al-'Ulum wal-Hikam (teks syarah hadits ke-49); Ibnu Taimiyah, Majmu' al-Fatawa jilid 10, tentang ridha dan sabar (Wikisource).",
+          "[Dicek hanya melalui kutipan sumber sekunder] Ibnul Qayyim, Zad al-Ma'ad, tentang mengambil sebab.",
+          "[Dicek hanya melalui kutipan sumber sekunder] Ibnul Qayyim, Madarij as-Salikin, tentang sabar; tingkatan sabar dikutip pada jilid 2, hlm. 450.",
+          "[Belum dicek] Penjelasan tafsir ayat per ayat dan syarah hadits belum ditelaah satu per satu."
+        ],
+        "psikologi": [
+          "A-Tjak, J. G. L., dkk. (2015). A meta-analysis of the efficacy of acceptance and commitment therapy. Psychotherapy and Psychosomatics, 84(1), 30–36. doi:10.1159/000365764",
+          "Ano, G. G., & Vasconcelles, E. B. (2005). Religious coping and psychological adjustment to stress. Journal of Clinical Psychology, 61(4), 461–480. doi:10.1002/jclp.20049",
+          "Barlow, M. A., Wrosch, C., & McGrath, J. J. (2020). Goal adjustment capacities and quality of life: A meta-analytic review. Journal of Personality.",
+          "Cregg, D. R., & Cheavens, J. S. (2021). Gratitude interventions: Effective self-help? Journal of Happiness Studies, 22, 413–445. doi:10.1007/s10902-020-00236-6",
+          "Ekers, D., dkk. (2014). Behavioural activation for depression. PLoS ONE, 9(6), e100100. doi:10.1371/journal.pone.0100100",
+          "Ford, B. Q., dkk. (2018). The psychological health benefits of accepting negative emotions and thoughts. JPSP, 115(6), 1075–1092. doi:10.1037/pspp0000157",
+          "Öst, L.-G. (2014). The efficacy of Acceptance and Commitment Therapy: An updated systematic review and meta-analysis. Behaviour Research and Therapy, 61, 105–121. doi:10.1016/j.brat.2014.07.018",
+          "Riddell, H., dkk. (2025). A meta-analytic review and conceptual model of goal adjustment. Nature Human Behaviour. doi:10.1038/s41562-025-02312-4",
+          "Siddaway, A. P., dkk. (2015). A meta-analysis of perceptions of defeat and entrapment. Journal of Affective Disorders, 184, 149–159. doi:10.1016/j.jad.2015.05.046",
+          "Spendelow, J. S., Simonds, L. M., & Avery, R. E. (2017). The relationship between co-rumination and internalizing problems. Clinical Psychology & Psychotherapy, 24(2), 512–527. doi:10.1002/cpp.2023",
+          "World Health Organization. Depressive disorder (lembar fakta, 2025); Burn-out an \"occupational phenomenon\" (2019)."
+        ]
+      }
+    }
+  ]
+}
